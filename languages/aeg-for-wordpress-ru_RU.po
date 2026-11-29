@@ -1,0 +1,2410 @@
+# AEG for WordPress — Russian translation (ru_RU).
+# Scope during development: Site Dictionary and the post editor box.
+# WordPress loads aeg-for-wordpress-ru_RU.l10n.php; keep both files in sync
+# (Loco Translate can edit this .po and regenerate the compiled files).
+msgid ""
+msgstr ""
+"Project-Id-Version: AEG for WordPress 1.0.0-alpha29\n"
+"PO-Revision-Date: 2026-11-15 12:00+0300\n"
+"Language: ru_RU\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Domain: aeg-for-wordpress\n"
+
+msgid "A JSON object, for example {\"key\": \"value\"}. The fields above take precedence over the same keys here. Invalid JSON is not saved."
+msgstr "Объект JSON, например {\"key\": \"value\"}. Если такой же ключ задан в полях выше, действует значение из поля. JSON с ошибкой не сохраняется."
+
+msgid "AEG Entity Summary"
+msgstr "AEG: сущности и проверки"
+
+msgid "AEG Site Dictionary"
+msgstr "Словарь сайта AEG"
+
+msgid "Actions"
+msgstr "Действия"
+
+msgid "Active"
+msgstr "Активна"
+
+msgid "Add new entry"
+msgstr "Новая запись"
+
+msgid "Additional properties (for developers)"
+msgstr "Дополнительные свойства (для разработчиков)"
+
+msgid "Additional properties: the JSON is not valid (%s). Check the quotes and braces."
+msgstr "Дополнительные свойства: ошибка в JSON (%s). Проверьте кавычки и скобки."
+
+msgid "Armed forces"
+msgstr "Вооружённые силы"
+
+msgid "Belarus"
+msgstr "Беларусь"
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Canonical"
+msgstr "Название"
+
+msgid "Canonical name"
+msgstr "Основное название"
+
+msgid "Changes reach the markup of an article after the article is updated (the Update button)."
+msgstr "Изменения попадут в разметку статьи после её обновления (кнопка «Обновить»)."
+
+msgid "City"
+msgstr "Город"
+
+msgid "Company"
+msgstr "Компания"
+
+msgid "Country"
+msgstr "Страна"
+
+msgid "Country code"
+msgstr "Код страны"
+
+msgid "Country: enter a two-letter code, for example BY."
+msgstr "Страна: введите код из двух латинских букв, например BY."
+
+msgid "Delete"
+msgstr "Удалить"
+
+msgid "Delete this entry?"
+msgstr "Удалить эту запись?"
+
+msgid "Deprecated"
+msgstr "Устарела"
+
+msgid "Description"
+msgstr "Описание"
+
+msgid "Detected Entities:"
+msgstr "Найдено сущностей:"
+
+msgid "Dictionary"
+msgstr "Словарь"
+
+msgid "Dictionary entry deleted."
+msgstr "Запись словаря удалена."
+
+msgid "Dictionary entry saved."
+msgstr "Запись словаря сохранена."
+
+msgid "Edit"
+msgstr "Изменить"
+
+msgid "Edit entry"
+msgstr "Редактирование записи"
+
+msgid "Educational institution"
+msgstr "Учебное заведение"
+
+msgid "Entity Contexts"
+msgstr "Роль сущностей в статье"
+
+msgid "Existing entries"
+msgstr "Записи словаря"
+
+msgid "Failed to delete dictionary entry."
+msgstr "Не удалось удалить запись словаря."
+
+msgid "Failed to save dictionary entry."
+msgstr "Не удалось сохранить запись словаря."
+
+msgid "For example 53.9045 and 27.5615 — copy them from Yandex Maps or Google Maps."
+msgstr "Например, 53.9045 и 27.5615 — скопируйте их из Яндекс Карт или Google Maps."
+
+msgid "For example: Minister of Defence of the Republic of Belarus."
+msgstr "Например: Министр обороны Республики Беларусь."
+
+msgid "Full Report"
+msgstr "Полный отчёт"
+
+msgid "Government body, ministry, agency"
+msgstr "Государственный орган, министерство, ведомство"
+
+msgid "Kazakhstan"
+msgstr "Казахстан"
+
+msgid "Latitude"
+msgstr "Широта"
+
+msgid "Latitude: a number from -90 to 90, for example 53.9045."
+msgstr "Широта: число от -90 до 90, например 53.9045."
+
+msgid "Latvia"
+msgstr "Латвия"
+
+msgid "Link to the image: Media → open the image → Copy URL."
+msgstr "Ссылка на картинку: Медиафайлы → откройте картинку → «Скопировать URL»."
+
+msgid "Lithuania"
+msgstr "Литва"
+
+msgid "Logo"
+msgstr "Логотип"
+
+msgid "Logo: enter a valid image link (https://…)."
+msgstr "Логотип: введите правильную ссылку на картинку (https://…)."
+
+msgid "Longitude"
+msgstr "Долгота"
+
+msgid "Longitude: a number from -180 to 180, for example 27.5615."
+msgstr "Долгота: число от -180 до 180, например 27.5615."
+
+msgid "Media, newsroom"
+msgstr "СМИ, редакция"
+
+msgid "Military unit, formation"
+msgstr "Воинская часть, соединение"
+
+msgid "No entries found."
+msgstr "Записей пока нет."
+
+msgid "No validation data yet. Save the post to see AEG analysis."
+msgstr "Данных проверки пока нет. Сохраните запись, чтобы увидеть анализ AEG."
+
+msgid "Not specified"
+msgstr "Не указан"
+
+msgid "Only for \"Other (own link)\": a link to the type, for example a Wikidata page."
+msgstr "Только для варианта «Другое (своя ссылка)»: ссылка на тип, например страница Wikidata."
+
+msgid "Organization type"
+msgstr "Тип организации"
+
+msgid "Organization type: enter a valid link (https://…) or choose a type from the list."
+msgstr "Тип организации: введите правильную ссылку (https://…) или выберите тип из списка."
+
+msgid "Organizations"
+msgstr "Организации"
+
+msgid "Other (own link)"
+msgstr "Другое (своя ссылка)"
+
+msgid "Own type link"
+msgstr "Ссылка на свой тип"
+
+msgid "Pages about this very object: its Wikipedia article, Wikidata item, official website."
+msgstr "Страницы именно об этом объекте: статья в Википедии, запись в Wikidata, официальный сайт."
+
+msgid "People"
+msgstr "Персоны"
+
+msgid "Place type"
+msgstr "Тип места"
+
+msgid "Places"
+msgstr "Места"
+
+msgid "Poland"
+msgstr "Польша"
+
+msgid "Political party"
+msgstr "Политическая партия"
+
+msgid "Position"
+msgstr "Должность"
+
+msgid "Public organization, association, movement"
+msgstr "Общественная организация, объединение, движение"
+
+msgid "Quality:"
+msgstr "Качество:"
+
+msgid "Region"
+msgstr "Регион, область"
+
+
+msgid "Run Validator Report"
+msgstr "Запустить проверку"
+
+msgid "Russia"
+msgstr "Россия"
+
+msgid "Same As URLs (comma, semicolon, or newline separated)"
+msgstr "Ссылки на этот же объект (через запятую, точку с запятой или с новой строки)"
+
+msgid "Save entry"
+msgstr "Сохранить запись"
+
+msgid "Sports organization"
+msgstr "Спортивная организация"
+
+msgid "Status"
+msgstr "Статус"
+
+msgid "TECH-003 (Meta Description):"
+msgstr "TECH-003 (мета-описание):"
+
+msgid "TECH-007 (FAQ):"
+msgstr "TECH-007 (вопросы и ответы):"
+
+msgid "TECH-011 (Heading Hierarchy):"
+msgstr "TECH-011 (структура заголовков):"
+
+msgid "The entry was not saved. Fix the fields above and save again — what you entered is kept in the form."
+msgstr "Запись не сохранена. Исправьте поля, указанные выше, и сохраните ещё раз — введённые данные остались в форме."
+
+msgid "Two letters: BY — Belarus, RU — Russia, UA — Ukraine. For a city or region: the country it belongs to."
+msgstr "Две латинские буквы: BY — Беларусь, RU — Россия, UA — Украина. Для города или региона — страна, к которой он относится."
+
+msgid "Ukraine"
+msgstr "Украина"
+
+msgid "Update entry"
+msgstr "Обновить запись"
+
+msgid "Variants"
+msgstr "Варианты"
+
+msgid "Variants (comma, semicolon, or newline separated)"
+msgstr "Варианты написания (через запятую, точку с запятой или с новой строки)"
+
+msgid "You do not have permission to access this page."
+msgstr "У вас нет прав для доступа к этой странице."
+
+msgid "about (main topic)"
+msgstr "about (главная тема)"
+
+msgid "an object in curly braces {…} is expected"
+msgstr "ожидается объект в фигурных скобках {…}"
+
+msgid "mentions (referenced)"
+msgstr "mentions (упоминается)"
+
+msgid "Page type"
+msgstr "Тип страницы"
+
+msgid "Regular page"
+msgstr "Обычная страница"
+
+msgid "Article"
+msgstr "Статья"
+
+msgid "About us, about the company"
+msgstr "О нас, о компании"
+
+msgid "Contacts"
+msgstr "Контакты"
+
+msgid "Section, list"
+msgstr "Раздел, список"
+
+msgid "How search engines and AI systems should understand this page. Saved when you click Update."
+msgstr "Как поисковые системы и ИИ должны понимать эту страницу. Сохраняется кнопкой «Обновить»."
+
+msgid "Site Organization"
+msgstr "Организация сайта"
+
+msgid "Organization"
+msgstr "Организация"
+
+msgid "The organization that publishes this site: in the markup it is the publisher of every article. Every field is optional: an empty field takes the value shown under it."
+msgstr "Организация, которая выпускает этот сайт: в разметке она издатель каждой статьи. Все поля необязательные: если поле пустое, берётся значение, указанное под ним."
+
+msgid "Yoast SEO is active: leave the fields empty, and AEG takes the same values as Yoast, so the two markup blocks agree."
+msgstr "На сайте работает Yoast SEO: оставьте поля пустыми — AEG возьмёт те же значения, что и Yoast, и два блока разметки не будут противоречить друг другу."
+
+msgid "Organization (publisher)"
+msgstr "Организация (издатель)"
+
+msgid "Organization name"
+msgstr "Название организации"
+
+msgid "Other name of the organization"
+msgstr "Другое название организации"
+
+msgid "A square image of at least 112×112 pixels: Media → open the image → Copy URL."
+msgstr "Квадратная картинка не меньше 112×112 пикселей: Медиафайлы → откройте картинку → «Скопировать URL»."
+
+msgid "Links to the organization pages"
+msgstr "Ссылки на страницы организации"
+
+msgid "One link per line: pages of this very organization — social networks, Wikipedia, Wikidata."
+msgstr "По одной ссылке в строке: страницы именно этой организации — соцсети, Википедия, Wikidata."
+
+msgid "Website"
+msgstr "Сайт"
+
+msgid "Website name"
+msgstr "Название сайта"
+
+msgid "Other name of the website"
+msgstr "Другое название сайта"
+
+msgid "Save"
+msgstr "Сохранить"
+
+#, php-format
+msgid "Links: not valid addresses — %s."
+msgstr "Ссылки: неверные адреса — %s."
+
+msgid "Settings not saved. Fix the fields and save again: what you entered is kept in the form."
+msgstr "Настройки не сохранены. Исправьте поля и сохраните ещё раз — введённые данные остались в форме."
+
+msgid "Settings saved. The markup of all pages is refreshed the next time they are opened."
+msgstr "Настройки сохранены. Разметка всех страниц обновится при следующем открытии."
+
+msgid "none"
+msgstr "нет"
+
+msgid "Now in the markup"
+msgstr "Сейчас в разметке"
+
+msgid "Site address"
+msgstr "Адрес сайта"
+
+msgid "If empty: not set."
+msgstr "Если пусто: не задано."
+
+#, php-format
+msgid "If empty: %1$s (%2$s)."
+msgstr "Если пусто: %1$s (%2$s)."
+
+msgid "this page"
+msgstr "эта страница"
+
+msgid "Yoast SEO settings"
+msgstr "настройки Yoast SEO"
+
+msgid "WordPress settings"
+msgstr "настройки WordPress"
+
+msgid "Links"
+msgstr "Ссылки"
+
+msgid "supplements the built-in entry"
+msgstr "дополняет встроенную запись"
+
+#, php-format
+msgid "\"%s\" is also in the built-in AEG dictionary."
+msgstr "«%s» есть и во встроенном словаре AEG."
+
+msgid "A field you fill takes precedence; an empty field takes the built-in value below. Variants of both entries are recognized."
+msgstr "Заполненное поле важнее; пустое поле берёт встроенное значение из списка ниже. Распознаются варианты написания обеих записей."
+
+msgid "Edited by hand: the dictionary does not change it. Empty the field to give it back to the dictionary."
+msgstr "Изменено вручную: Словарь это значение не меняет. Очистите поле, чтобы значение снова бралось из Словаря."
+
+msgid "From the dictionary: it follows the Site Dictionary when a post that mentions this entity is updated. A value changed here becomes manual, and the dictionary no longer changes it."
+msgstr "Из Словаря: обновляется вслед за Словарём сайта, когда обновляется запись, где упомянута эта сущность. Если изменить значение здесь, оно станет ручным, и Словарь его больше не меняет."
+
+msgid "Bulk validation"
+msgstr "Массовая проверка"
+
+msgid "Run bulk validation (published posts)"
+msgstr "Запустить массовую проверку (опубликованные записи)"
+
+msgid "The bulk check was cancelled. The previous report, if any, is kept."
+msgstr "Массовая проверка отменена. Прежний отчёт, если он был, сохранён."
+
+msgid "The posts are checked in portions while this page is open; on a large site this takes a while."
+msgstr "Записи проверяются порциями, пока эта страница открыта; на большом сайте это занимает время."
+
+#, php-format
+msgid "Checked: %1$d of %2$d posts"
+msgstr "Проверено: %1$d из %2$d записей"
+
+msgid "The check runs in portions while this page is open. If you close the page, the check stops and continues from the same post next time."
+msgstr "Проверка идёт порциями, пока эта страница открыта. Если закрыть страницу, проверка остановится и в следующий раз продолжится с той же записи."
+
+msgid "Paused. Press Continue to go on from the same post."
+msgstr "Пауза. Нажмите «Продолжить», чтобы продолжить с той же записи."
+
+msgid "Another tab is running this check; waiting…"
+msgstr "Эту проверку уже выполняет другая вкладка, ждём…"
+
+msgid "Connection problem; trying again in a few seconds…"
+msgstr "Сбой связи, повтор через несколько секунд…"
+
+msgid "The check stopped after several failed attempts. Press Continue to try again."
+msgstr "Проверка остановлена после нескольких неудачных попыток. Нажмите «Продолжить», чтобы попробовать снова."
+
+msgid "Done. Loading the report…"
+msgstr "Готово. Загружается отчёт…"
+
+msgid "Pause"
+msgstr "Пауза"
+
+msgid "Continue"
+msgstr "Продолжить"
+
+msgid "Cancel the check"
+msgstr "Отменить проверку"
+
+msgid "Entities in all posts"
+msgstr "Сущности во всех записях"
+
+#, php-format
+msgid "Search finished: posts: %1$d, with entities: %2$d, links: %3$d. Clear the page cache (WP Fastest Cache and the like) so that visitors see the new markup."
+msgstr "Поиск завершён: записей: %1$d, со сущностями: %2$d, связей: %3$d. Очистите кэш страниц (WP Fastest Cache и т. п.), чтобы посетители увидели новую разметку."
+
+msgid "The search was cancelled. Entities found so far are kept."
+msgstr "Поиск отменён. Уже найденные сущности сохранены."
+
+msgid "AEG finds entities when a post is saved. To apply the dictionary to all published posts and pages without opening each one, run the search: the markup of every post is rebuilt. The main topic / mention choices are kept."
+msgstr "AEG находит сущности, когда запись сохраняют. Чтобы применить Словарь ко всем опубликованным записям и страницам, не открывая каждую, запустите поиск: разметка каждой записи пересоберётся. Выбор «главная тема / упоминается» сохраняется."
+
+#, php-format
+msgid "Last search: %1$s — posts: %2$d, with entities: %3$d, links: %4$d."
+msgstr "Последний поиск: %1$s — записей: %2$d, со сущностями: %3$d, связей: %4$d."
+
+msgid "Find entities in all posts"
+msgstr "Найти сущности во всех записях"
+
+#, php-format
+msgid "Processed: %1$d of %2$d posts"
+msgstr "Обработано: %1$d из %2$d записей"
+
+msgid "The search runs in portions while this page is open. If you close the page, it stops and continues from the same post next time."
+msgstr "Поиск идёт порциями, пока эта страница открыта. Если закрыть страницу, он остановится и в следующий раз продолжится с той же записи."
+
+msgid "Another tab is running this search; waiting…"
+msgstr "Этот поиск уже выполняет другая вкладка, ждём…"
+
+msgid "The search stopped after several failed attempts. Press Continue to try again."
+msgstr "Поиск остановлен после нескольких неудачных попыток. Нажмите «Продолжить», чтобы попробовать снова."
+
+msgid "Done. Loading the result…"
+msgstr "Готово. Загружается результат…"
+
+msgid "Cancel the search"
+msgstr "Отменить поиск"
+
+msgid "Russian case forms are found automatically (Minsk also finds \"in Minsk\" and \"of Minsk\"). Add other spellings here: abbreviations, short and English names."
+msgstr "Падежные формы AEG находит сам: Минск — это и «в Минске», и «Минска». Сюда вписывайте другие написания: сокращения, краткое и английское название."
+
+msgid "People from post titles"
+msgstr "Люди из заголовков записей"
+
+msgid "If the site has a post about each person and its title is the full name — surname, first name and patronymic, also after a rank or a word like \"Died\" — AEG can add these people to the Dictionary. Choose the category of such posts, tick the people and add them."
+msgstr "Если на сайте о каждом человеке есть запись и её заголовок — полное имя (фамилия, имя и отчество, можно после звания или слова «Умер»), AEG может добавить этих людей в Словарь. Выберите рубрику с такими записями, отметьте людей и добавьте их."
+
+msgid "— Choose a category —"
+msgstr "— Выберите рубрику —"
+
+msgid "Show people"
+msgstr "Показать людей"
+
+msgid "Nobody is ticked: nothing was added."
+msgstr "Никто не отмечен: ничего не добавлено."
+
+msgid "Added to the Dictionary: %1$d. Already there: %2$d."
+msgstr "Добавлено в Словарь: %1$d. Уже были в Словаре: %2$d."
+
+msgid "Not saved: %d (see the AEG log)."
+msgstr "Не сохранено: %d (подробности в журнале AEG)."
+
+msgid "Now press \"Find entities in all posts\" above: the new people will be found in the existing posts."
+msgstr "Теперь нажмите «Найти сущности во всех записях» вверху страницы: новые люди найдутся в уже опубликованных записях."
+
+msgid "No full names (surname, first name and patronymic) were recognized in the titles of this category."
+msgstr "В заголовках записей этой рубрики не найдено полных имён (фамилия, имя и отчество)."
+
+msgid "Recognized people: %1$d, new: %2$d, already in the Dictionary: %3$d."
+msgstr "Распознано людей: %1$d, новых: %2$d, уже в Словаре: %3$d."
+
+msgid "Name in the Dictionary"
+msgstr "Имя в Словаре"
+
+msgid "Post"
+msgstr "Запись"
+
+msgid "already in the Dictionary"
+msgstr "уже в Словаре"
+
+msgid "Add the ticked people to the Dictionary"
+msgstr "Добавить отмеченных в Словарь"
+
+msgid "Titles without a recognized name: %d (such people are added by hand)"
+msgstr "Заголовки без распознанного имени: %d (таких людей добавляют вручную)"
+
+msgid "Bulk validation finished: posts checked: %1$d, AI-ready: %2$d, errors: %3$d, warnings: %4$d, notices: %5$d. The report is below."
+msgstr "Массовая проверка завершена: проверено записей: %1$d, готовы для ИИ: %2$d, ошибок: %3$d, предупреждений: %4$d, замечаний: %5$d. Отчёт — ниже."
+
+msgid "The entity \"%1$s\" is renamed to \"%2$s\": its links to posts, description, links and roles in posts are kept. Clear the page cache so that visitors see the new name."
+msgstr "Сущность «%1$s» переименована в «%2$s»: её связи с записями, описание, ссылки и роли в записях сохранены. Очистите кэш страниц, чтобы посетители увидели новое имя."
+
+msgid "The entity \"%1$s\" is merged into \"%2$s\", which already existed: links to posts and roles in posts moved to it, the old one is marked as merged. Clear the page cache so that visitors see the new name."
+msgstr "Сущность «%1$s» объединена с уже существующей «%2$s»: связи с записями и роли в записях перенесены, старая отмечена как объединённая. Очистите кэш страниц, чтобы посетители увидели новое имя."
+
+msgid "The entity \"%1$s\" could not be renamed to \"%2$s\" automatically. After \"Find entities in all posts\" merge them in AEG → Entities (Merge)."
+msgstr "Не удалось автоматически переименовать сущность «%1$s» в «%2$s». После «Найти сущности во всех записях» объедините их в AEG → Entities (Merge)."
+
+msgid "do not link to this post"
+msgstr "не связывать с этой записью"
+
+msgid "Role of each entity in this article: about = main topic, mentions = referenced, \"do not link\" = a wrong find, removed from this post only. Saved when you click Update."
+msgstr "Роль каждой сущности в статье: about — главная тема, mentions — упоминается, «не связывать» — ошибочная находка, убирается только из этой записи. Сохраняется кнопкой «Обновить»."
+
+msgid "not used: the built-in entry applies"
+msgstr "не используется: действует встроенная запись"
+
+msgid "not used when entities are found"
+msgstr "не используется при поиске сущностей"
+
+msgid "chosen manually"
+msgstr "выбрано вручную"
+
+msgid "Identifier in the markup"
+msgstr "Идентификатор в разметке"
+
+msgid "The @id of this entity in the markup of every page. It is set once and stays the same when the entity is renamed."
+msgstr "@id этой сущности в разметке всех страниц. Задаётся один раз и не меняется при переименовании сущности."
+
+msgid "Change it only to match a hand-written markup graph (for example country-belarus): the address changes on every page that shows the entity."
+msgstr "Меняйте, только чтобы совпасть с разметкой, написанной вручную (например, country-belarus): адрес изменится на всех страницах, где есть эта сущность."
+
+msgid "Lower-case Latin letters, digits and hyphens; first the category: person, organization, place, country, event, thing or definedterm."
+msgstr "Строчные латинские буквы, цифры и дефисы; в начале категория: person, organization, place, country, event, thing или definedterm."
+
+msgid "The identifier in the markup was not changed: use lower-case Latin letters, digits and hyphens, starting with the category (person, organization, place, country, event, thing or definedterm), for example country-belarus."
+msgstr "Идентификатор в разметке не изменён: используйте строчные латинские буквы, цифры и дефисы, в начале — категория (person, organization, place, country, event, thing или definedterm), например country-belarus."
+
+msgid "The identifier in the markup was not changed: another entity already uses it."
+msgstr "Идентификатор в разметке не изменён: он уже занят другой сущностью."
+
+msgid "The identifier in the markup was not changed. Please try again."
+msgstr "Идентификатор в разметке не изменён. Попробуйте ещё раз."
+
+msgid "Page about this entity"
+msgstr "Страница о сущности"
+
+msgid "A page of this site entirely about this entity, for example a person's profile or an organization's page. It goes into the markup as url. Leave the field empty when there is no such page."
+msgstr "Страница этого сайта, целиком посвящённая сущности, например профиль человека или страница организации. Попадает в разметку как url. Оставьте поле пустым, если такой страницы нет."
+
+msgid "No published post has this entity as its only main topic (about), so there is nothing to suggest."
+msgstr "Нет опубликованных записей, где эта сущность — единственная главная тема (about), поэтому предложить нечего."
+
+msgid "Posts where this entity is the only main topic (about) — check that the page is really about it before you choose it:"
+msgstr "Записи, где эта сущность — единственная главная тема (about). Прежде чем выбрать, проверьте, что страница действительно о ней:"
+
+msgid "Use this page"
+msgstr "Подставить"
+
+msgid "The button only fills the field; the page is saved with the entry."
+msgstr "Кнопка только заполняет поле; адрес сохранится вместе с записью (кнопка «Обновить запись»)."
+
+msgid "Page about this entity: enter the address of a page of this site (https://…)."
+msgstr "Страница о сущности: укажите адрес страницы этого сайта (https://…)."
+
+msgid "The page about this entity is in the markup of every post with this entity."
+msgstr "Страница о сущности добавлена в разметку всех записей с этой сущностью."
+
+msgid "The page about this entity is removed from the markup of every post with this entity."
+msgstr "Страница о сущности убрана из разметки всех записей с этой сущностью."
+
+msgid "no Wikidata link"
+msgstr "нет ссылки на Wikidata"
+
+msgid "No Wikidata link. For AI systems it is the main sign of what this object is: find the object on wikidata.org and add a link like https://www.wikidata.org/wiki/Q2280."
+msgstr "Нет ссылки на Wikidata. Для ИИ это главный признак того, что это за объект: найдите его на wikidata.org и добавьте ссылку вида https://www.wikidata.org/wiki/Q2280."
+
+msgid "The links filled in here replace the built-in ones, so the built-in Wikidata link %s is not used now. Add it to this field."
+msgstr "Ссылки, заполненные здесь, заменяют встроенные, поэтому встроенная ссылка на Wikidata %s сейчас не используется. Добавьте её в это поле."
+
+msgid "Things"
+msgstr "Предметы"
+
+msgid "Object, equipment, device, product model"
+msgstr "Предмет, техника, оборудование, модель товара"
+
+msgid "Vehicle (car, aircraft, ship…)"
+msgstr "Транспортное средство (автомобиль, самолёт, корабль…)"
+
+msgid "Work of art (painting, sculpture…)"
+msgstr "Произведение искусства (картина, скульптура…)"
+
+msgid "Book"
+msgstr "Книга"
+
+msgid "Other work (film, song, document…)"
+msgstr "Другое произведение (фильм, песня, документ…)"
+
+msgid "Machine"
+msgstr "Машина, механизм"
+
+msgid "Device"
+msgstr "Устройство"
+
+msgid "Tool"
+msgstr "Инструмент"
+
+msgid "Computer"
+msgstr "Компьютер"
+
+msgid "Smartphone"
+msgstr "Смартфон"
+
+msgid "Software"
+msgstr "Программное обеспечение"
+
+msgid "Video game"
+msgstr "Компьютерная игра"
+
+msgid "Vehicle"
+msgstr "Транспортное средство"
+
+msgid "Car"
+msgstr "Автомобиль"
+
+msgid "Motorcycle"
+msgstr "Мотоцикл"
+
+msgid "Bicycle"
+msgstr "Велосипед"
+
+msgid "Bus"
+msgstr "Автобус"
+
+msgid "Train"
+msgstr "Поезд"
+
+msgid "Ship"
+msgstr "Корабль, судно"
+
+msgid "Aircraft"
+msgstr "Воздушное судно"
+
+msgid "Airplane"
+msgstr "Самолёт"
+
+msgid "Helicopter"
+msgstr "Вертолёт"
+
+msgid "Weapon"
+msgstr "Оружие"
+
+msgid "Tank"
+msgstr "Танк"
+
+msgid "Work of art"
+msgstr "Произведение искусства"
+
+msgid "Painting"
+msgstr "Картина"
+
+msgid "Sculpture"
+msgstr "Скульптура"
+
+msgid "Film"
+msgstr "Фильм"
+
+msgid "Music album"
+msgstr "Музыкальный альбом"
+
+msgid "Food"
+msgstr "Продукт питания"
+
+msgid "Product"
+msgstr "Товар, продукт"
+
+msgid "Kind of object: enter a valid link (https://…) or choose a kind from the list."
+msgstr "Вид предмета: укажите правильную ссылку (https://…) или выберите вид из списка."
+
+msgid "Type in the markup"
+msgstr "Тип в разметке"
+
+msgid "A product that is sold is marked up by the shop plugin (WooCommerce, the SEO plugin) on its product page; here — the object the articles tell about."
+msgstr "Товар, который продаётся на сайте, размечает плагин магазина (WooCommerce, SEO-плагин) на странице товара; здесь — предмет, о котором рассказывают записи."
+
+msgid "Kind of object"
+msgstr "Вид предмета"
+
+msgid "What this object is, for search engines and AI (Wikidata class). The model itself (for example a tank model) goes to the links field above as its own Wikidata item."
+msgstr "Что это за предмет — для поисковых систем и ИИ (класс Wikidata). Саму модель (например, модель танка) укажите выше в поле ссылок — её собственной записью Wikidata."
+
+msgid "Own kind link"
+msgstr "Ссылка на свой вид"
+
+msgid "Only for \"Other (own link)\": a link to the kind of object, for example a Wikidata class page (https://www.wikidata.org/wiki/Q…)."
+msgstr "Только для «Другое (своя ссылка)»: ссылка на вид предмета, например страница класса Wikidata (https://www.wikidata.org/wiki/Q…)."
+
+msgid "Additional markup: too long (up to %d characters)."
+msgstr "Дополнительная разметка: слишком длинно (не больше %d символов)."
+
+msgid "Additional markup: the JSON is not valid (%s). Check the quotes, commas and braces."
+msgstr "Дополнительная разметка: ошибка в JSON (%s). Проверьте кавычки, запятые и скобки."
+
+msgid "Additional markup: an object in curly braces {…} is expected."
+msgstr "Дополнительная разметка: нужен объект в фигурных скобках {…}."
+
+msgid "Additional markup: \"%s\" is not used here — price, rating and reviews belong to the product page of a shop (WooCommerce, the SEO plugin)."
+msgstr "Дополнительная разметка: «%s» здесь не используется — цена, рейтинг и отзывы размечаются на странице товара в магазине (WooCommerce, SEO-плагин)."
+
+msgid "Additional markup: \"@id\", \"@type\" and \"@context\" are set by AEG. Name a related object instead: {\"@type\": \"Person\", \"name\": \"…\"}."
+msgstr "Дополнительная разметка: «@id», «@type» и «@context» задаёт AEG. Связанный объект укажите по имени: {\"@type\": \"Person\", \"name\": \"…\"}."
+
+msgid "Additional markup: \"%s\" is filled by its own field or by AEG — use that field."
+msgstr "Дополнительная разметка: «%s» заполняется своим полем формы или самим AEG — используйте это поле."
+
+msgid "Additional markup: \"%1$s\" does not fit the type %2$s. Allowed: %3$s."
+msgstr "Дополнительная разметка: «%1$s» не подходит к типу %2$s. Можно: %3$s."
+
+msgid "Additional markup: nesting deeper than %d levels is not kept."
+msgstr "Дополнительная разметка: вложенность глубже %d уровней не сохраняется."
+
+msgid "Additional markup: nested type \"%1$s\" is not supported. Allowed: %2$s."
+msgstr "Дополнительная разметка: вложенный тип «%1$s» не поддерживается. Можно: %2$s."
+
+msgid "The additional markup is updated in every post where this entity is the main topic."
+msgstr "Дополнительная разметка обновлена во всех записях, где эта сущность — главная тема."
+
+msgid "The additional markup is removed from every post with this entity."
+msgstr "Дополнительная разметка убрана из всех записей с этой сущностью."
+
+msgid "Additional markup"
+msgstr "Дополнительная разметка"
+
+msgid "Fine-tuning, rarely needed: Schema.org properties that have no field above, as a JSON object (see the example in the empty field). Shown in the markup only where this entity is the main topic of the post (about). Not allowed: name, description, links and other fields of this form, @id, price, rating and reviews."
+msgstr "Тонкая настройка, нужна редко: свойства Schema.org, для которых выше нет поля, в виде объекта JSON (образец — в пустом поле). Выводится в разметке только там, где сущность — главная тема записи (about). Нельзя: название, описание, ссылки и другие поля этой формы, @id, цену, рейтинг и отзывы."
+
+msgid "Allowed for %1$s: %2$s."
+msgstr "Для %1$s можно: %2$s."
+
+msgid "The list depends on \"Type in the markup\": characteristics (additionalProperty) and the manufacturer are allowed for a vehicle; the creator, date and material — for a work of art, a book or another work. Change the type and save the entry to see its list."
+msgstr "Список зависит от поля «Тип в разметке»: характеристики (additionalProperty) и производитель — для транспортного средства; автор, дата и материал — для произведения искусства, книги или другого произведения. Смените тип и сохраните запись, чтобы увидеть его список."
+
+msgid "Terms"
+msgstr "Термины"
+
+msgid "Term or object?"
+msgstr "Термин или предмет?"
+
+msgid "A term is a word, name, abbreviation or notion with a definition (knowledge graph, RAG, inflation). A concrete object, device or model goes to the tab \"Things\". The definition goes to the \"Description\" field: it is shown in the markup where the term is the main topic of the post and is never searched for in the text."
+msgstr "Термин — слово, название, сокращение или понятие с определением (граф знаний, RAG, инфляция). Конкретный объект, устройство или модель — на вкладку «Предметы». Определение впишите в поле «Описание»: оно выводится в разметке там, где термин — главная тема записи, и никогда не ищется в тексте."
+
+msgid "Search in the text"
+msgstr "Поиск в тексте"
+
+msgid "Exact spelling only"
+msgstr "Только точное написание"
+
+msgid "AEG finds a term in its case forms in any letter case (\"knowledge graph\" also in other grammatical cases); variants in capitals only (RAG, ООН) — in capitals only. Tick for an ambiguous short word (\"Мир\", \"ОС\"): then only the exact spelling with the same letter case is found."
+msgstr "AEG находит термин в падежных формах и в любом регистре («граф знаний» — и «графа знаний», «в графе знаний»); варианты из одних заглавных букв (RAG, ООН) — только заглавными. Отметьте для неоднозначного короткого слова («Мир», «ОС»): тогда находится только точное написание с тем же регистром букв."
+
+msgid "there is no post or page with ID %d on this site."
+msgstr "на этом сайте нет записи или страницы с номером %d."
+
+msgid "The report was not built: %s"
+msgstr "Отчёт не построен: %s"
+
+msgid "News (NewsArticle)"
+msgstr "Новость (NewsArticle)"
+
+msgid "Blog post (BlogPosting)"
+msgstr "Запись блога (BlogPosting)"
+
+msgid "Article (Article)"
+msgstr "Статья (Article)"
+
+msgid "The type of the articles in the markup, by category: Article for articles, analysis and reviews; NewsArticle for news about an event or a fact; BlogPosting for author blog posts. Google supports the three alike: the type tells search engines and AI what the publication is, it gives no extra ranking. Choose by the nature of the publications, not because the site is a blog."
+msgstr "Тип статьи в разметке по рубрикам: Article — статьи, аналитика и обзоры; NewsArticle — новости о событии или факте; BlogPosting — авторские записи блога. Google поддерживает все три одинаково: тип объясняет поисковым системам и ИИ, что это за публикация, но не даёт преимуществ в выдаче. Выбирайте по характеру публикаций, а не потому, что сайт — блог."
+
+msgid "A subcategory without its own type takes the type of its parent. A post in several categories takes the type of its primary category (Yoast SEO, Rank Math); with no primary category — the type shared by its categories; if they differ, Article, and the validator suggests choosing. The type chosen in the AEG box of a post wins over the categories."
+msgstr "Подрубрика без своего типа берёт тип родительской рубрики. Запись в нескольких рубриках получает тип основной рубрики (Yoast SEO, Rank Math); без основной рубрики — общий тип её рубрик; если типы разные — Article, и проверка подскажет выбрать. Тип, выбранный в блоке AEG записи, важнее рубрик."
+
+msgid "The site has no categories."
+msgstr "На сайте нет рубрик."
+
+msgid "Category"
+msgstr "Рубрика"
+
+msgid "Posts"
+msgstr "Записей"
+
+msgid "Article type"
+msgstr "Тип статьи"
+
+msgid "In the markup"
+msgstr "В разметке"
+
+msgid "As the parent category"
+msgstr "Как у родительской рубрики"
+
+msgid "Default (Article)"
+msgstr "По умолчанию (Article)"
+
+msgid "(from «%s»)"
+msgstr "(от «%s»)"
+
+msgid "Article types saved. The markup of all pages is refreshed the next time they are opened; clear the page cache (WP Fastest Cache etc.) so that visitors see it."
+msgstr "Типы статей сохранены. Разметка всех страниц обновится при следующем открытии; очистите кэш страниц (WP Fastest Cache и т. п.), чтобы посетители увидели её."
+
+msgid "Organization and website"
+msgstr "Организация и сайт"
+
+msgid "By category (automatic)"
+msgstr "По рубрике (автоматически)"
+
+msgid "Now: %1$s — %2$s."
+msgstr "Сейчас: %1$s — %2$s."
+
+msgid "A choice here wins over the categories and applies to this post only. Saved when you click Update."
+msgstr "Выбор здесь важнее рубрик и действует только для этой записи. Сохраняется кнопкой «Обновить»."
+
+msgid "chosen for this post"
+msgstr "выбран для этой записи"
+
+msgid "by the primary category"
+msgstr "по основной рубрике"
+
+msgid "by the category"
+msgstr "по рубрике"
+
+msgid "the categories give different types and there is no primary category: choose the type here or set the primary category"
+msgstr "рубрики дают разные типы, а основная рубрика не задана: выберите тип здесь или задайте основную рубрику"
+
+msgid "default (AEG → Site Organization → Article types)"
+msgstr "по умолчанию (AEG → Организация сайта → Типы статей)"
+
+msgid "Article types"
+msgstr "Типы статей"
+
+msgid "Yoast SEO setting (confirmed): the default article type of posts is %s (Yoast SEO → Settings → Content types → Posts). A post may have its own type in its Yoast \"Schema\" tab."
+msgstr "Настройка Yoast SEO (подтверждено): тип статьи записей по умолчанию — %s (Yoast SEO → Настройки → Типы содержимого → Записи). У отдельной записи может быть свой тип на вкладке Yoast «Схема»."
+
+msgid "\"Other markup\" — the article type that Yoast SEO, Rank Math, the theme or another plugin prints on the checked posts of the category (the data comes from the validation of a post: when it is saved or in the bulk validation of AEG → Validator). The source \"Yoast SEO\" / \"Rank Math\" is confirmed by their markup block; \"theme or another block\" is an assumption from the page only. \"Suggestion\" — the type all of them print, when it differs from AEG: move it to AEG, then turn the other article markup off (validator AEG-SCHEMA-012 shows the duplicate)."
+msgstr "«Другая разметка» — тип статьи, который выводят Yoast SEO, Rank Math, тема или другой плагин на проверенных записях рубрики (данные появляются при проверке записи: когда её сохраняют или при массовой проверке в AEG → Validator). Источник «Yoast SEO» / «Rank Math» подтверждён их блоком разметки; «тема или другой блок» — предположение только по готовой странице. «Предложение» — тип, который выводят все они, если он отличается от AEG: перенесите его в AEG, затем отключите другую разметку статьи (дубль показывает проверка AEG-SCHEMA-012)."
+
+msgid "No data on other markup yet: run the bulk validation (AEG → Validator) or save a few posts."
+msgstr "Данных о другой разметке пока нет: запустите массовую проверку (AEG → Validator) или сохраните несколько записей."
+
+msgid "Other markup (checked posts)"
+msgstr "Другая разметка (проверено записей)"
+
+msgid "Suggestion"
+msgstr "Предложение"
+
+msgid "Apply the suggestions (%d)"
+msgstr "Применить предложения (%d)"
+
+msgid "Sets the suggested type as the own type of those categories; the other rows of the table are saved as they are shown."
+msgstr "Ставит предложенный тип этим рубрикам как собственный; остальные строки таблицы сохраняются как показаны."
+
+msgid "theme or another block (assumption)"
+msgstr "тема или другой блок (предположение)"
+
+msgid "\"Other markup\" — the article type that Yoast SEO, Rank Math, the theme or another plugin prints on the checked posts of the category (the data comes from the validation of a post: when it is saved or in the bulk validation of AEG → Validator). The source \"Yoast SEO\" / \"Rank Math\" is confirmed by their markup block; \"theme or another block\" is an assumption from the page only. \"Suggestion\" — the type every checked post of the category prints (at least two posts), when it differs from AEG: move it to AEG, then turn the other article markup off (validator AEG-SCHEMA-012 shows the duplicate)."
+msgstr "«Другая разметка» — тип статьи, который выводят Yoast SEO, Rank Math, тема или другой плагин на проверенных записях рубрики (данные появляются при проверке записи: когда её сохраняют или при массовой проверке в AEG → Validator). Источник «Yoast SEO» / «Rank Math» подтверждён их блоком разметки; «тема или другой блок» — предположение только по готовой странице. «Предложение» — тип, который выводят все проверенные записи рубрики (не меньше двух), если он отличается от AEG: перенесите его в AEG, затем отключите другую разметку статьи (дубль показывает проверка AEG-SCHEMA-012)."
+
+msgid "none (Yoast prints no article unless a post has its own type)"
+msgstr "нет (Yoast не выводит статью, если у записи не выбран свой тип)"
+
+msgid "The type chosen for a post in the SEO plugin (Yoast SEO: \"Schema\" tab of the post; Rank Math: \"Schema\" → Article) also wins over the categories: AEG keeps the choices of the editors, also after the article markup of the SEO plugin is turned off. Order: AEG box of the post → SEO plugin choice of the post → categories."
+msgstr "Тип, выбранный для записи в SEO-плагине (Yoast SEO: вкладка «Схема» записи; Rank Math: «Схема» → Статья), тоже важнее рубрик: AEG сохраняет выбор редакторов, в том числе после отключения разметки статьи в SEO-плагине. Порядок: блок AEG записи → выбор в SEO-плагине для записи → рубрики."
+
+msgid "chosen for this post in the SEO plugin (Yoast SEO: \"Schema\" tab)"
+msgstr "выбран для этой записи в SEO-плагине (Yoast SEO: вкладка «Схема»)"
+
+msgid "A diagnosis of the knowledge graph of the whole site: the entities AEG found in the posts, how complete they are and how they are linked. It is not a Score and does not change the Score of posts. AEG merges, deletes and creates nothing here: every finding links to the entity, and the editor decides."
+msgstr "Диагностика графа знаний всего сайта: какие сущности AEG нашёл в записях, насколько они заполнены и как связаны. Это не оценка (Score) и на оценку записей не влияет. AEG здесь ничего не объединяет, не удаляет и не создаёт: каждая находка ведёт к сущности, решает редактор."
+
+msgid "A statistic, not an error: entities in 3 or more posts without a wikidata.org link. Find the item on wikidata.org and add it to the links of the Site Dictionary entry; if there is no item (for example a local term of the editors), mark «Wikidata not expected»."
+msgstr "Показатель, а не ошибка: сущности в 3 и более записях без ссылки на wikidata.org. Найдите элемент на wikidata.org и добавьте его в ссылки записи Словаря; если элемента нет (например, локальный термин редакции), отметьте «Wikidata не ожидается»."
+
+msgid "AEG-KNOW-950 — entities without published posts (orphans)"
+msgstr "AEG-KNOW-950 — сущности без опубликованных записей (сироты)"
+
+msgid "AEG-KNOW-951 — frequent entities without Wikidata"
+msgstr "AEG-KNOW-951 — частые сущности без Wikidata"
+
+msgid "AEG-KNOW-952 — frequent entities with incomplete data"
+msgstr "AEG-KNOW-952 — частые сущности с неполными данными"
+
+msgid "Active entities (verified / detected)"
+msgstr "Активные сущности (проверенные / найденные)"
+
+msgid "Audit finished: entities checked — %1$d, findings — %2$d."
+msgstr "Аудит завершён: проверено сущностей — %1$d, находок — %2$d."
+
+msgid "Central entities (other entities in the same posts)"
+msgstr "Центральные сущности (сколько других сущностей в тех же записях)"
+
+msgid "Decision removed. It takes effect from the next run."
+msgstr "Решение снято. Учитывается со следующего запуска."
+
+msgid "Details"
+msgstr "Подробности"
+
+msgid "Dictionary candidates (step 3)"
+msgstr "Кандидаты в Словарь (шаг 3)"
+
+msgid "Editor decisions"
+msgstr "Решения редактора"
+
+msgid "Entities in 3 or more posts, by type: what is missing in the Site Dictionary entry. The description is shown in the markup where the entity is the main topic."
+msgstr "Сущности в 3 и более записях — чего не хватает в записи Словаря, с учётом типа. Описание выводится в разметке там, где сущность — главная тема."
+
+msgid "Entities or the Site Dictionary changed after this run: the report may be out of date — run the audit again."
+msgstr "После этого запуска менялись сущности или Словарь: отчёт мог устареть — запустите аудит заново."
+
+msgid "Entity"
+msgstr "Сущность"
+
+msgid "Indicator"
+msgstr "Показатель"
+
+msgid "Indicators"
+msgstr "Показатели"
+
+msgid "Knowledge graph"
+msgstr "Граф знаний"
+
+msgid "Last run: %1$s (UTC) — entities checked: %2$d, published posts with entities: %3$d, findings: %4$d."
+msgstr "Последний запуск: %1$s (UTC) — проверено сущностей: %2$d, опубликованных записей с сущностями: %3$d, находок: %4$d."
+
+msgid "Linked to published posts"
+msgstr "Связаны с опубликованными записями"
+
+msgid "Marked «Wikidata not expected». The entity is left out of AEG-KNOW-951 from the next run."
+msgstr "Отмечено «Wikidata не ожидается». Со следующего запуска сущность не попадает в AEG-KNOW-951."
+
+msgid "Most frequent entities (posts)"
+msgstr "Самые частые сущности (записей)"
+
+msgid "No findings."
+msgstr "Находок нет."
+
+msgid "Now"
+msgstr "Сейчас"
+
+msgid "Possible duplicates (step 2)"
+msgstr "Возможные дубли (шаг 2)"
+
+msgid "Previous run"
+msgstr "Прошлый запуск"
+
+msgid "Previous run (%s)"
+msgstr "Прошлый запуск (%s)"
+
+msgid "Reads the AEG tables only, no request to the site."
+msgstr "Читает только таблицы AEG, без запросов к сайту."
+
+msgid "Remove"
+msgstr "Снять"
+
+msgid "Resolved since the previous run"
+msgstr "Устранено с прошлого запуска"
+
+msgid "Run the audit"
+msgstr "Запустить аудит"
+
+msgid "Share"
+msgstr "Доля"
+
+msgid "State"
+msgstr "Состояние"
+
+msgid "Summaries"
+msgstr "Сводки"
+
+msgid "The audit has not been run yet."
+msgstr "Аудит ещё не запускался."
+
+msgid "The entity is not linked to any published post or page. If it no longer occurs in the texts, set it to deprecated on its card; if it should be found, add a spelling to the Site Dictionary and run «Find entities in all posts»."
+msgstr "Сущность не связана ни с одной опубликованной записью или страницей. Если её больше нет в текстах — переведите её в «устаревшие» на карточке; если она должна находиться — добавьте вариант написания в Словарь и запустите «Найти сущности во всех записях»."
+
+msgid "Type"
+msgstr "Тип"
+
+msgid "Wikidata by type"
+msgstr "Wikidata по типам"
+
+msgid "Wikidata not expected"
+msgstr "Wikidata не ожидается"
+
+msgid "With Wikidata"
+msgstr "С Wikidata"
+
+msgid "With a description"
+msgstr "С описанием"
+
+msgid "Without Wikidata (except «Wikidata not expected»)"
+msgstr "Без Wikidata (кроме «Wikidata не ожидается»)"
+
+msgid "coordinates or parent place"
+msgstr "координаты или родительское место"
+
+msgid "country code"
+msgstr "код страны"
+
+msgid "created %s"
+msgstr "создана %s"
+
+msgid "definition"
+msgstr "определение"
+
+msgid "description"
+msgstr "описание"
+
+msgid "kept"
+msgstr "сохраняется"
+
+msgid "kind of object"
+msgstr "вид предмета"
+
+msgid "links (sameAs)"
+msgstr "ссылки (sameAs)"
+
+msgid "new"
+msgstr "новая"
+
+msgid "organization type"
+msgstr "тип организации"
+
+msgid "place type"
+msgstr "тип места"
+
+msgid "Active entities"
+msgstr "Сущностей"
+
+msgid "1–2 letters apart"
+msgstr "разница в 1–2 буквы"
+
+msgid "AEG-KNOW-953 — duplicates with the same Wikidata item"
+msgstr "AEG-KNOW-953 — дубли с одним элементом Wikidata"
+
+msgid "AEG-KNOW-954 — possible duplicates by name"
+msgstr "AEG-KNOW-954 — возможные дубли по имени"
+
+msgid "Action"
+msgstr "Действие"
+
+msgid "Active entities with a link to one and the same Wikidata item: strong candidates for merging. If they are the same, merge them; if not, fix the wrong Wikidata link in the Site Dictionary."
+msgstr "Активные сущности со ссылкой на один и тот же элемент Wikidata — сильные кандидаты на объединение. Если это одно и то же — объедините; если нет — исправьте ошибочную ссылку Wikidata в Словаре."
+
+msgid "Already merged / deprecated"
+msgstr "Уже объединены / устаревшие"
+
+msgid "Check"
+msgstr "Проверьте"
+
+msgid "Compare and merge"
+msgstr "Сравнить и объединить"
+
+msgid "Entities"
+msgstr "Сущности"
+
+msgid "For information"
+msgstr "Для сведения"
+
+msgid "Level"
+msgstr "Уровень"
+
+msgid "Marked «These are different entities». The pair is left out of AEG-KNOW-954 from the next run."
+msgstr "Отмечено «Это разные сущности». Со следующего запуска пара не попадает в AEG-KNOW-954."
+
+msgid "Pairs of entities with similar names (same words in another order, one name inside the other, or 1–2 letters apart). «Check» — the same type and one more match (a spelling of one is the name of the other, a common link, common posts); «For information» — the names only. Different Wikidata items are never shown as duplicates. Compare the two: if they are the same, merge them; if not, mark «These are different entities»."
+msgstr "Пары сущностей с похожими именами (те же слова в другом порядке, одно имя внутри другого или разница в 1–2 буквы). «Проверьте» — тот же тип и ещё совпадение (вариант написания одной — имя другой, общая ссылка, общие записи); «Для сведения» — только имена. Разные элементы Wikidata дублями не считаются. Сравните сущности: если это одно и то же — объедините; если нет — отметьте «Это разные сущности»."
+
+msgid "Possible duplicates (AEG-KNOW-953 + 954)"
+msgstr "Возможные дубли (AEG-KNOW-953 + 954)"
+
+msgid "These are different entities"
+msgstr "Это разные сущности"
+
+msgid "Why"
+msgstr "Почему"
+
+msgid "a common link"
+msgstr "общая ссылка"
+
+msgid "a spelling of one is the name of the other"
+msgstr "вариант написания одной — имя другой"
+
+msgid "common posts"
+msgstr "общие записи"
+
+msgid "one name inside the other"
+msgstr "одно имя внутри другого"
+
+msgid "the same words"
+msgstr "те же слова"
+
+msgid "posts: %d"
+msgstr "записей: %d"
+
+msgid "Different types: they cannot be merged. Check the type in the Site Dictionary and the Wikidata link."
+msgstr "Разные типы: объединить нельзя. Проверьте тип в Словаре и ссылку Wikidata."
+
+msgid "Marked «Not for the Dictionary». The candidate is left out of AEG-KNOW-955 until its posts double."
+msgstr "Отмечено «Не для Словаря». Кандидат не показывается в AEG-KNOW-955, пока число его записей не удвоится."
+
+msgid "Reads the AEG tables and the posts in the database, no request to the site."
+msgstr "Читает таблицы AEG и записи из базы, без запросов к сайту."
+
+msgid "Dictionary candidates (AEG-KNOW-955)"
+msgstr "Кандидаты в Словарь (AEG-KNOW-955)"
+
+msgid "AEG-KNOW-955 — candidates for the Site Dictionary"
+msgstr "AEG-KNOW-955 — кандидаты в Словарь"
+
+msgid "Names that occur on the site but are not in the Site Dictionary: candidates, not entities. Sources: manual JSON-LD markup in the text of posts (from 1 post) and post titles (from 2 posts). The type is a guess. If it is an entity, add it to the Site Dictionary (or as a spelling of an existing entry) and run «Find entities in all posts»; if not, mark «Not for the Dictionary». AEG creates nothing."
+msgstr "Имена, которые встречаются на сайте, но которых нет в Словаре: кандидаты, а не сущности. Источники: ручная разметка JSON-LD в тексте записей (от 1 записи) и заголовки записей (от 2 записей). Тип — предположение. Если это сущность — добавьте её в Словарь (или как вариант написания существующей записи) и запустите «Найти сущности во всех записях»; если нет — отметьте «Не для Словаря». AEG ничего не создаёт."
+
+msgid "Run the audit to find the candidates."
+msgstr "Запустите аудит, чтобы найти кандидатов."
+
+msgid "The candidates could not be found: %s. The rest of the audit is not affected."
+msgstr "Не удалось найти кандидатов: %s. Остальной аудит это не затрагивает."
+
+msgid "Found: %1$d, shown: %2$d, hidden by «Not for the Dictionary»: %3$d. Posts with manual JSON-LD in the text: %4$d; titles checked: %5$d."
+msgstr "Найдено: %1$d, показано: %2$d, скрыто решением «Не для Словаря»: %3$d. Записей с ручной разметкой JSON-LD в тексте: %4$d; проверено заголовков: %5$d."
+
+msgid "Candidate"
+msgstr "Кандидат"
+
+msgid "Type (guess)"
+msgstr "Тип (предположение)"
+
+msgid "Sources"
+msgstr "Источники"
+
+msgid "Where it occurs"
+msgstr "Где встречается"
+
+msgid "forms: %s"
+msgstr "формы: %s"
+
+msgid "A deprecated entity has this name — restore it instead of a new Dictionary entry:"
+msgstr "Есть устаревшая сущность с этим именем — восстановите её вместо новой записи Словаря:"
+
+msgid "markup"
+msgstr "разметка"
+
+msgid "title"
+msgstr "заголовок"
+
+msgid "only in the markup"
+msgstr "только в разметке"
+
+msgid "review: new posts (was %1$d on %2$s, «Not for the Dictionary»)"
+msgstr "пересмотрите: новые записи (было %1$d на %2$s, «Не для Словаря»)"
+
+msgid "Open the Dictionary"
+msgstr "Открыть Словарь"
+
+msgid "Not for the Dictionary"
+msgstr "Не для Словаря"
+
+msgid "%1$s (posts: %2$d)"
+msgstr "%1$s (записей: %2$d)"
+
+msgid "Site audit"
+msgstr "Аудит сайта"
+
+msgid "Checks of the whole site for AI systems. It is not a Score and does not change the Score of posts. AEG changes nothing here — not robots.txt, not the site settings, not the posts: every finding shows what it is based on, and the owner decides."
+msgstr "Проверки всего сайта для ИИ-систем. Это не оценка (Score) и на оценку записей не влияет. AEG здесь ничего не меняет — ни robots.txt, ни настройки сайта, ни записи: у каждой находки видно, на чём она основана, решает владелец."
+
+msgid "Last run: %1$s (UTC); previous: %2$s."
+msgstr "Последний запуск: %1$s (UTC); предыдущий: %2$s."
+
+msgid "Reads robots.txt of the site without a request to the site."
+msgstr "Читает robots.txt сайта без запроса к сайту."
+
+msgid "The audit is already running. Wait a minute and open the page again."
+msgstr "Аудит уже выполняется. Подождите минуту и откройте страницу снова."
+
+msgid "Audit finished."
+msgstr "Аудит завершён."
+
+msgid "AEG-AI-400 — access of AI bots in robots.txt"
+msgstr "AEG-AI-400 — доступ ИИ-ботов в robots.txt"
+
+msgid "What robots.txt allows to AI bots. A bot with its own User-agent group reads only that group; a bot without one follows the group «*». Allowed in robots.txt does not mean the bot visits the site. A finding only when a bot of AI search is closed for the whole site (the site is not quoted in AI search answers); closed training bots are the owner’s choice and are shown as information. AEG does not change robots.txt."
+msgstr "Что robots.txt разрешает ИИ-ботам. Бот со своей группой User-agent читает только её; бот без своей группы подчиняется группе «*». Разрешение в robots.txt не значит, что бот заходит на сайт. Находка — только если бот ИИ-поиска закрыт для всего сайта (сайт не попадёт в ответы ИИ-поиска); закрытые боты обучения — выбор владельца, показаны для сведения. AEG robots.txt не меняет."
+
+msgid "robots.txt could not be read."
+msgstr "Не удалось прочитать robots.txt."
+
+msgid "the robots.txt file in the site root"
+msgstr "файл robots.txt в корне сайта"
+
+msgid "the virtual robots.txt of WordPress (there is no file in the site root)"
+msgstr "виртуальный robots.txt WordPress (файла в корне сайта нет)"
+
+msgid "Source: %1$s; size: %2$d bytes; User-agent groups: %3$d; list of bots: %4$s."
+msgstr "Источник: %1$s; размер: %2$d байт; групп User-agent: %3$d; список ботов: %4$s."
+
+msgid "The file is longer than 500 KB: only the beginning was read, as search engines do."
+msgstr "Файл длиннее 500 КБ: прочитано только начало, как это делают поисковые системы."
+
+msgid "Bot"
+msgstr "Бот"
+
+msgid "Group"
+msgstr "Группа"
+
+msgid "Based on (line of robots.txt)"
+msgstr "Основание (строка robots.txt)"
+
+msgid "No group for this bot and no group «*»: everything is allowed."
+msgstr "Ни своей группы, ни группы «*»: всё разрешено."
+
+msgid "The root «/»:"
+msgstr "Корень «/»:"
+
+msgid "The root «/»: no rule matches, so it is allowed."
+msgstr "Корень «/»: ни одно правило не подходит — разрешён."
+
+msgid "Disallowed paths: %d"
+msgstr "Закрытых путей: %d"
+
+msgid "own (User-agent, line %s)"
+msgstr "своя (User-agent, строка %s)"
+
+msgid "«*» — no own group (User-agent: *, line %s)"
+msgstr "«*» — своей группы нет (User-agent: *, строка %s)"
+
+msgid "closed: the whole site"
+msgstr "закрыт весь сайт"
+
+msgid "allowed, some paths closed"
+msgstr "разрешён, закрыты разделы"
+
+msgid "allowed"
+msgstr "разрешён"
+
+msgid "AI search and answers — a closed bot is a finding"
+msgstr "ИИ-поиск и ответы — закрытый бот считается находкой"
+
+msgid "Model training — information, the owner’s choice"
+msgstr "Обучение моделей — для сведения, выбор владельца"
+
+msgid "Training control tokens (not crawlers) — information"
+msgstr "Метки управления обучением (не боты) — для сведения"
+
+msgid "an AI search bot is closed for the whole site"
+msgstr "бот ИИ-поиска закрыт для всего сайта"
+
+msgid "AI search bots are not closed"
+msgstr "боты ИИ-поиска не закрыты"
+
+msgid "not applicable"
+msgstr "не применимо"
+
+msgid "Reads robots.txt and llms.txt of the site; only when there is no llms.txt file in the site root, its address on the site is opened."
+msgstr "Читает robots.txt и llms.txt сайта; адрес llms.txt на сайте открывается, только если файла нет в корне сайта."
+
+msgid "the structure is right"
+msgstr "структура в порядке"
+
+msgid "the structure has a remark"
+msgstr "есть замечание к структуре"
+
+msgid "not applicable: there is no llms.txt"
+msgstr "не применимо: llms.txt нет"
+
+msgid "could not be checked"
+msgstr "не удалось проверить"
+
+msgid "AEG-AGENT-502 — llms.txt"
+msgstr "AEG-AGENT-502 — llms.txt"
+
+msgid "llms.txt is an optional file for AI systems: a Markdown list of the main pages of the site. Only the structure is checked: the first non-empty line is a level-1 heading «# …» and there are Markdown links «[text](address)»; the content is not judged. No file is not an error. A notice, it does not change the Score. AEG does not create or change llms.txt."
+msgstr "llms.txt — необязательный файл для ИИ-систем: список главных страниц сайта в Markdown. Проверяется только структура: первая непустая строка — заголовок первого уровня «# …», и есть ссылки Markdown «[текст](адрес)»; содержание не оценивается. Отсутствие файла — не ошибка. Замечание, на оценку (Score) не влияет. AEG llms.txt не создаёт и не меняет."
+
+msgid "Run the audit again to check llms.txt."
+msgstr "Запустите аудит ещё раз, чтобы проверить llms.txt."
+
+msgid "the llms.txt file in the site root"
+msgstr "файл llms.txt в корне сайта"
+
+msgid "the address %s (there is no file in the site root)"
+msgstr "адрес %s (файла в корне сайта нет)"
+
+msgid "Source"
+msgstr "Источник"
+
+msgid "Error"
+msgstr "Ошибка"
+
+msgid "the file exists but cannot be read"
+msgstr "файл есть, но прочитать его нельзя"
+
+msgid "Answer"
+msgstr "Ответ"
+
+msgid "the address answers with a web page, not with llms.txt"
+msgstr "по адресу открывается веб-страница, а не llms.txt"
+
+msgid "HTTP %d — no file"
+msgstr "HTTP %d — файла нет"
+
+msgid "Heading «#» in the first line"
+msgstr "Заголовок «#» первой строкой"
+
+msgid "the first line is: %s"
+msgstr "первая строка: %s"
+
+msgid "Markdown links"
+msgstr "Ссылки Markdown"
+
+msgid "Size"
+msgstr "Размер"
+
+msgid "%1$d bytes, %2$d lines with text"
+msgstr "%1$d байт, строк с текстом: %2$d"
+
+msgid "Generator"
+msgstr "Генератор"
+
+msgid "%s (as written in the file)"
+msgstr "%s (так указано в файле)"
+
+msgid "not stated in the file"
+msgstr "в файле не указан"
+
+msgid "Manual markup on the site — summary of the bulk check"
+msgstr "Ручная разметка на сайте — сводка массовой проверки"
+
+msgid "Results of the last bulk check of the Validator for three rules: AEG-SCHEMA-012 (two article nodes on a page), AEG-TECH-021 (additional markup repeats the fields of the AEG article), AEG-TECH-022 (manual nodes: what AEG already gives, what AEG did not find). The numbers are pages; what exactly is on a page — in its report. Pages are not opened again here, and the bulk check is not started from here. Not a rule of its own: no conclusions beyond these three rules, the Score is not changed."
+msgstr "Результаты последней массовой проверки Validator по трём правилам: AEG-SCHEMA-012 (два узла статьи на странице), AEG-TECH-021 (дополнительная разметка повторяет поля статьи AEG), AEG-TECH-022 (ручные узлы: что уже даёт AEG, чего AEG не нашёл). Числа — это страницы; что именно на странице — в её отчёте. Страницы здесь заново не открываются, массовая проверка отсюда не запускается. Не отдельное правило: выводов сверх этих трёх правил нет, оценка (Score) не меняется."
+
+msgid "Run the audit again to see the summary."
+msgstr "Запустите аудит ещё раз, чтобы увидеть сводку."
+
+msgid "No data: the bulk check of the Validator has not been run yet."
+msgstr "Данных нет: массовая проверка Validator ещё не запускалась."
+
+msgid "Open the Validator"
+msgstr "Открыть Validator"
+
+msgid "Bulk check: %1$s (UTC); posts checked: %2$d; without remarks of these three rules: %3$d."
+msgstr "Массовая проверка: %1$s (UTC); проверено записей: %2$d; без замечаний по этим трём правилам: %3$d."
+
+msgid "Posts changed or published after the bulk check: %d — for them the summary may be out of date. Run the bulk check in the Validator again to update it."
+msgstr "Записей, изменённых или опубликованных после массовой проверки: %d — для них сводка может быть устаревшей. Чтобы обновить её, запустите массовую проверку в Validator ещё раз."
+
+msgid "two article nodes on a page"
+msgstr "два узла статьи на странице"
+
+msgid "additional markup repeats the AEG article"
+msgstr "дополнительная разметка повторяет статью AEG"
+
+msgid "manual nodes: already given by AEG / not found by AEG"
+msgstr "ручные узлы: уже даёт AEG / AEG не нашёл"
+
+msgid "Rule"
+msgstr "Правило"
+
+msgid "Pages"
+msgstr "Страниц"
+
+msgid "Pages (report of each)"
+msgstr "Страницы (отчёт каждой)"
+
+msgid "and %d more — see the Validator"
+msgstr "и ещё %d — см. Validator"
+
+msgid "Show / hide the pages (%d)"
+msgstr "Показать / скрыть страницы (%d)"
+
+msgid "Facts"
+msgstr "Факты"
+
+msgid "The fact registry of the site: statements the editors marked in the text — paragraphs and list items of the sections data-ai-block=\"facts\" and elements with data-fact. The status is the one the editor set (confirmed, estimated, disputed), AEG does not set it and does not check the truth. Sources are links and data-source inside the fact, they are not checked. Entities are candidates: entities AEG found in the post and met in the fact text. AEG changes nothing on the site, makes no markup and does not change the Score."
+msgstr "Реестр фактов сайта: утверждения, которые редакция выделила в тексте, — абзацы и пункты списков секций data-ai-block=\"facts\" и элементы с data-fact. Статус — тот, что поставил редактор (confirmed, estimated, disputed); AEG его не ставит и истинность не проверяет. Источники — ссылки и data-source внутри факта, они не проверяются. Сущности — кандидаты: сущности, которые AEG нашёл в записи и встретил в тексте факта. AEG ничего на сайте не меняет, разметку не создаёт и оценку (Score) не меняет."
+
+msgid "The facts have not been collected yet."
+msgstr "Факты ещё не собирались."
+
+msgid "The collection was stopped. The last finished snapshot is kept."
+msgstr "Сбор остановлен. Последний завершённый снимок сохранён."
+
+msgid "The facts are collected."
+msgstr "Факты собраны."
+
+msgid "Snapshot: %1$s (UTC); posts processed: %2$d."
+msgstr "Снимок: %1$s (UTC); обработано записей: %2$d."
+
+msgid "Collecting: %1$d of %2$d posts. The next portion starts by itself; you can close the page and continue later."
+msgstr "Идёт сбор: %1$d из %2$d записей. Следующая порция запускается сама; страницу можно закрыть и продолжить позже."
+
+msgid "Stop"
+msgstr "Остановить"
+
+msgid "Collect the facts"
+msgstr "Собрать факты"
+
+msgid "Reads the text of published posts from the database in portions, without opening the pages."
+msgstr "Читает текст опубликованных записей из базы порциями, не открывая страницы."
+
+msgid "Posts processed"
+msgstr "Обработано записей"
+
+msgid "Posts with a section facts"
+msgstr "Записей с секцией facts"
+
+msgid "Posts with facts"
+msgstr "Записей с фактами"
+
+msgid "Facts (units)"
+msgstr "Фактов (единиц)"
+
+msgid "Status confirmed"
+msgstr "Статус confirmed"
+
+msgid "Status estimated"
+msgstr "Статус estimated"
+
+msgid "Status disputed"
+msgstr "Статус disputed"
+
+msgid "Without status"
+msgstr "Без статуса"
+
+msgid "Status not from the vocabulary"
+msgstr "Статус не из словаря"
+
+msgid "With a source (link or data-source)"
+msgstr "С источником (ссылка или data-source)"
+
+msgid "With entity candidates"
+msgstr "С кандидатами-сущностями"
+
+msgid "Unique entities in facts"
+msgstr "Уникальных сущностей в фактах"
+
+msgid "Posts that could not be read"
+msgstr "Записи, которые не удалось прочитать"
+
+msgid "Summary"
+msgstr "Сводка"
+
+msgid "All statuses"
+msgstr "Все статусы"
+
+msgid "without status"
+msgstr "без статуса"
+
+msgid "not from the vocabulary"
+msgstr "не из словаря"
+
+msgid "All entities"
+msgstr "Все сущности"
+
+msgid "Filter"
+msgstr "Показать"
+
+msgid "Facts: %1$d; page %2$d of %3$d."
+msgstr "Фактов: %1$d; страница %2$d из %3$d."
+
+msgid "Fact"
+msgstr "Факт"
+
+msgid "Section"
+msgstr "Секция"
+
+msgid "Entities (candidates)"
+msgstr "Сущности (кандидаты)"
+
+msgid "in the paragraph: %s"
+msgstr "в абзаце: %s"
+
+msgid "id"
+msgstr "id"
+
+msgid "outside"
+msgstr "вне секции"
+
+msgid "the PHP DOM extension is not installed on the server"
+msgstr "на сервере не установлено расширение PHP DOM"
+
+msgid "the text could not be parsed as HTML"
+msgstr "текст не удалось разобрать как HTML"
+
+msgid "inherited from the block"
+msgstr "унаследован от блока"
+
+msgid "«Inherited from the block»: the fact has no mark of its own, the status or the data-source is taken from the list or block around it (the nearest mark wins; the status and the source are inherited independently)."
+msgstr "«Унаследован от блока»: у факта нет своей отметки, статус или data-source взяты у списка или блока вокруг него (побеждает ближайшая отметка; статус и источник наследуются независимо)."
+
+msgid "AEG for WordPress is paused: it needs PHP %1$s or higher, this site runs PHP %2$s. Switch the site to a newer PHP version in the hosting panel; the plugin resumes by itself."
+msgstr "AEG for WordPress приостановлен: нужна версия PHP %1$s или новее, а сайт работает на PHP %2$s. Переключите сайт на более новую версию PHP в панели хостинга — плагин заработает сам."
+
+msgid "AEG Entities"
+msgstr "Сущности AEG"
+
+msgid "AEG"
+msgstr "AEG"
+
+msgid "Entity Editor"
+msgstr "Карточка сущности"
+
+msgid "Entity Merger"
+msgstr "Объединение сущностей"
+
+msgid "Validator"
+msgstr "Validator"
+
+msgid "Batch Repair"
+msgstr "Массовое исправление"
+
+msgid "Search entities"
+msgstr "Искать сущности"
+
+msgid "Sorry, you are not allowed to access this page."
+msgstr "У вас нет доступа к этой странице."
+
+msgid "AEG Batch Repair"
+msgstr "AEG: массовое исправление"
+
+msgid "Batch repair applies auto-class repair strategies (Repair Class: auto) to all published posts. Assisted rules keep the per-post Preview → Confirm chain; manual rules stay editorial and are never touched here."
+msgstr "Массовое исправление применяет автоматические исправления (Repair Class: auto) ко всем опубликованным записям. Полуавтоматические правила по-прежнему исправляются по одной записи («Предпросмотр → Подтвердить»), ручные остаются за редакцией и здесь не затрагиваются."
+
+msgid "Another batch run is in progress (site lock active). Wait for the lock to expire before starting a new run."
+msgstr "Уже идёт другое массовое исправление (на сайте действует блокировка). Дождитесь её окончания, прежде чем запускать новое."
+
+msgid "Run dry-run"
+msgstr "Пробный прогон"
+
+msgid "Batch repair applied: %1$d applied, %2$d skipped, %3$d failed."
+msgstr "Массовое исправление выполнено: применено — %1$d, пропущено — %2$d, с ошибкой — %3$d."
+
+msgid "Batch rollback finished: %1$d restored, %2$d failed."
+msgstr "Откат завершён: восстановлено — %1$d, с ошибкой — %2$d."
+
+msgid "Another batch run is in progress; this request was rejected."
+msgstr "Уже идёт другое массовое исправление; этот запрос отклонён."
+
+msgid "No auto-class repairs proposed: nothing to apply."
+msgstr "Автоматических исправлений не предложено: применять нечего."
+
+msgid "Preview plan expired or not found; run a new dry-run."
+msgstr "План предпросмотра устарел или не найден; запустите пробный прогон заново."
+
+msgid "Batch request denied: capability or nonce verification failed."
+msgstr "Запрос отклонён: не прошла проверка прав доступа или защитного кода формы."
+
+msgid "AEG Entity Editor"
+msgstr "AEG: карточка сущности"
+
+msgid "Missing entity identifier."
+msgstr "Не указан идентификатор сущности."
+
+msgid "Entity not found."
+msgstr "Сущность не найдена."
+
+msgid "Invalid same_as URLs (not saved): %s"
+msgstr "Неверные адреса same_as (не сохранены): %s"
+
+msgid "Entity updated."
+msgstr "Сущность обновлена."
+
+msgid "No changes to save."
+msgstr "Изменений для сохранения нет."
+
+msgid "Merged entities are read-only."
+msgstr "Объединённые сущности доступны только для просмотра."
+
+msgid "Failed to save entity attributes. Please try again."
+msgstr "Не удалось сохранить данные сущности. Попробуйте ещё раз."
+
+msgid "Lifecycle status change was rejected. The status was not modified."
+msgstr "Смена статуса отклонена. Статус не изменён."
+
+msgid "Both attribute save and status change failed. Please try again."
+msgstr "Не удалось ни сохранить данные, ни сменить статус. Попробуйте ещё раз."
+
+msgid "This entity was merged into a canonical entity. Editing is disabled."
+msgstr "Эта сущность объединена с основной. Редактирование отключено."
+
+msgid "Open canonical entity #%d (%s)"
+msgstr "Открыть основную сущность #%d (%s)"
+
+msgid "Identity (read-only)"
+msgstr "Идентификация (только просмотр)"
+
+msgid "ID"
+msgstr "ID"
+
+msgid "Name"
+msgstr "Имя"
+
+msgid "Normalized name"
+msgstr "Нормализованное имя"
+
+msgid "Slug"
+msgstr "Ярлык"
+
+msgid "The name is managed by the detection system. Changing identity is performed through the merge workflow."
+msgstr "Имя ведёт система поиска сущностей. Идентификация меняется через объединение сущностей."
+
+msgid "Attributes"
+msgstr "Данные"
+
+msgid "same_as (one URL per line)"
+msgstr "same_as (по одному адресу в строке)"
+
+msgid "Only absolute http:// and https:// URLs are accepted."
+msgstr "Принимаются только полные адреса http:// и https://."
+
+msgid "Lifecycle status"
+msgstr "Статус"
+
+msgid "Current status is terminal: no transitions allowed."
+msgstr "Текущий статус окончательный: сменить его нельзя."
+
+msgid "— no status change —"
+msgstr "— статус не менять —"
+
+msgid "Save changes"
+msgstr "Сохранить изменения"
+
+msgid "Detection metadata (read-only)"
+msgstr "Данные поиска (только просмотр)"
+
+msgid "No metadata recorded."
+msgstr "Данных нет."
+
+msgid "Linked posts"
+msgstr "Связанные записи"
+
+msgid "No linked publications."
+msgstr "Связанных записей нет."
+
+msgid "Post ID"
+msgstr "ID записи"
+
+msgid "Title"
+msgstr "Заголовок"
+
+msgid "Post status"
+msgstr "Статус записи"
+
+msgid "Context"
+msgstr "Контекст"
+
+msgid "Confidence"
+msgstr "Уверенность"
+
+msgid "Linked at"
+msgstr "Связана"
+
+msgid "(deleted post)"
+msgstr "(запись удалена)"
+
+msgid "Related entities"
+msgstr "Связанные сущности"
+
+msgid "No related entities."
+msgstr "Связанных сущностей нет."
+
+msgid "Relation"
+msgstr "Связь"
+
+msgid "Direction"
+msgstr "Направление"
+
+msgid "Created"
+msgstr "Создана"
+
+msgid "Updated"
+msgstr "Изменена"
+
+msgid "Merge"
+msgstr "Объединить"
+
+msgid "All types"
+msgstr "Все типы"
+
+msgid "No entities found."
+msgstr "Сущности не найдены."
+
+msgid "AEG Entity Merger"
+msgstr "AEG: объединение сущностей"
+
+msgid "Entities merged. The duplicate is now status = merged; links and relations transferred."
+msgstr "Сущности объединены. Дубль получил статус «объединена» (merged); связи с записями и с другими сущностями перенесены."
+
+msgid "Open canonical entity #%d"
+msgstr "Открыть основную сущность #%d"
+
+msgid "Merge rejected by validation. See the audit log for reasons."
+msgstr "Объединение отклонено проверкой. Причины — в журнале."
+
+msgid "Merge completed partially: status changed, but the transfer of links/relations did not finish. Check the audit log."
+msgstr "Объединение выполнено частично: статус изменён, но перенос связей не завершён. Проверьте журнал."
+
+msgid "Select entities"
+msgstr "Выберите сущности"
+
+msgid "Source (duplicate)"
+msgstr "Источник (дубль)"
+
+msgid "Canonical entity"
+msgstr "Основная сущность"
+
+msgid "Preview merge"
+msgstr "Предпросмотр объединения"
+
+msgid "— select —"
+msgstr "— выберите —"
+
+msgid "Merge preview"
+msgstr "Предпросмотр объединения"
+
+msgid "Merge is not possible:"
+msgstr "Объединить нельзя:"
+
+msgid "The chosen canonical is itself merged. Suggested canonical: #%d."
+msgstr "Выбранная основная сущность сама объединена. Предлагаемая основная: #%d."
+
+msgid "Linked posts plan"
+msgstr "План переноса связей с записями"
+
+msgid "No linked posts to transfer."
+msgstr "Связей с записями для переноса нет."
+
+msgid "Decision"
+msgstr "Решение"
+
+msgid "Relations plan"
+msgstr "План переноса связей между сущностями"
+
+msgid "No relations to transfer."
+msgstr "Связей между сущностями для переноса нет."
+
+msgid "Other entity"
+msgstr "Другая сущность"
+
+msgid "Links: %d will be moved, %d dropped. Relations: %d will be moved, %d dropped."
+msgstr "Связи с записями: будет перенесено %d, отброшено %d. Связи между сущностями: будет перенесено %d, отброшено %d."
+
+msgid "This operation cannot be undone in M6.3 (unmerge is deferred to M6.4+)."
+msgstr "Это действие нельзя отменить: разъединение сущностей пока не поддерживается."
+
+msgid "Confirm merge"
+msgstr "Подтвердить объединение"
+
+msgid "Invalid repair preview request."
+msgstr "Неверный запрос предпросмотра исправления."
+
+msgid "Nonce verification failed."
+msgstr "Не прошла проверка защитного кода формы."
+
+msgid "No repair proposal for this rule."
+msgstr "Для этого правила нет предложения исправления."
+
+msgid "AEG Validator"
+msgstr "AEG Validator"
+
+msgid "Template missing: templates/validator-report.php"
+msgstr "Нет файла шаблона: templates/validator-report.php"
+
+msgid "Entity Browser"
+msgstr "Список сущностей"
+
+msgid "Edit post"
+msgstr "Редактировать запись"
+
+msgid "Preview"
+msgstr "Предпросмотр"
+
+msgid "Apply"
+msgstr "Применить"
+
+msgid "AEG Repair"
+msgstr "AEG: исправление"
+
+msgid "Proposed changes (post_content only):"
+msgstr "Предлагаемые изменения (только текст записи):"
+
+msgid "heading #%1$d: h%2$d → h%3$d — \"%4$s\""
+msgstr "заголовок #%1$d: h%2$d → h%3$d — «%4$s»"
+
+msgid "Rollback: WordPress Revisions UI."
+msgstr "Откат: через редакции записи WordPress."
+
+msgid "AEG Batch Repair — preview"
+msgstr "AEG: массовое исправление — предпросмотр"
+
+msgid "Posts: %1$d | Rules: %2$d | Proposed changes: %3$d"
+msgstr "Записей: %1$d | Правил: %2$d | Предложено изменений: %3$d"
+
+msgid "The plan is informational: confirming re-proposes from the current state and applies only auto-class repairs that still exist at that moment."
+msgstr "План — для сведения: при подтверждении исправления заново рассчитываются по текущему состоянию и применяются только те автоматические исправления, которые нужны в этот момент."
+
+msgid "Another batch run is in progress; confirmation will be rejected until the lock expires."
+msgstr "Уже идёт другое массовое исправление; подтверждение будет отклонено, пока действует блокировка."
+
+msgid "No auto-class repairs proposed."
+msgstr "Автоматических исправлений не предложено."
+
+msgid "Rule ID"
+msgstr "Правило"
+
+msgid "Proposed change"
+msgstr "Предлагаемое изменение"
+
+msgid "Confirm and apply all"
+msgstr "Подтвердить и применить всё"
+
+msgid "AEG Batch Repair — result"
+msgstr "AEG: массовое исправление — результат"
+
+msgid "No batch history yet: run a dry-run first."
+msgstr "Истории массовых исправлений пока нет: сначала запустите пробный прогон."
+
+msgid "Back to Batch Repair"
+msgstr "Назад к массовому исправлению"
+
+msgid "Last batch: %1$d applied, %2$d skipped, %3$d failed."
+msgstr "Последнее исправление: применено — %1$d, пропущено — %2$d, с ошибкой — %3$d."
+
+msgid "Message"
+msgstr "Сообщение"
+
+msgid "Rollback"
+msgstr "Откат"
+
+msgid "Rollback restores post content via the revisions created by the batch update and restores post meta from the before-snapshot. Only the last batch can be rolled back (v1)."
+msgstr "Откат восстанавливает текст записей по редакциям, созданным при массовом исправлении, и метаданные записей — по снимку «до». Откатить можно только последнее массовое исправление."
+
+msgid "Rollback this batch"
+msgstr "Откатить это исправление"
+
+msgid "AEG Repair preview"
+msgstr "AEG: предпросмотр исправления"
+
+msgid "Confirm and apply"
+msgstr "Подтвердить и применить"
+
+msgid "Knowledge base quality control"
+msgstr "Контроль качества базы знаний"
+
+msgid "AI-ready is an internal AEG criterion (Overall >= 80 and 0 errors). It does not guarantee inclusion in AI search."
+msgstr "AI-ready — внутренний критерий AEG (общая оценка не ниже 80 и 0 ошибок). Он не гарантирует попадания в ИИ-поиск."
+
+msgid "AI-ready: %d / %d"
+msgstr "AI-ready: %d / %d"
+
+msgid "Quality: %d/100"
+msgstr "Качество: %d/100"
+
+msgid "Errors: %d"
+msgstr "Ошибок: %d"
+
+msgid "Warnings: %d"
+msgstr "Предупреждений: %d"
+
+msgid "Notices: %d"
+msgstr "Замечаний: %d"
+
+msgid "Generated: %s"
+msgstr "Построен: %s"
+
+msgid "Blocking (ERROR)"
+msgstr "Блокирующие (ERROR)"
+
+msgid "Recommended fix (WARNING)"
+msgstr "Рекомендуется исправить (WARNING)"
+
+msgid "Editorial review (NOTICE)"
+msgstr "На усмотрение редакции (NOTICE)"
+
+msgid "Post %d"
+msgstr "Запись %d"
+
+msgid "Open"
+msgstr "Открыть"
+
+msgid "Verify"
+msgstr "Проверить"
+
+msgid "Per-post report"
+msgstr "Отчёт по записи"
+
+msgid "Post ID:"
+msgstr "ID записи:"
+
+msgid "Run report"
+msgstr "Построить отчёт"
+
+msgid "← Back to editor"
+msgstr "← Назад в редактор"
+
+msgid "AI-ready: %s"
+msgstr "AI-ready: %s"
+
+msgid "yes"
+msgstr "да"
+
+msgid "no"
+msgstr "нет"
+
+msgid "Errors: %d | Warnings: %d | Notices: %d | Passed: %d"
+msgstr "Ошибок: %d | Предупреждений: %d | Замечаний: %d | Пройдено: %d"
+
+msgid "Detected Entities"
+msgstr "Найденные сущности"
+
+msgid "No entities were detected in this post. Check the text or add variants to AEG → Dictionary."
+msgstr "В этой записи сущности не найдены. Проверьте текст или добавьте варианты написания в AEG → Словарь."
+
+msgid "Entity Name"
+msgstr "Сущность"
+
+msgid "What was checked: %d"
+msgstr "Что проверено: %d"
+
+msgid "Dimension"
+msgstr "Измерение"
+
+msgid "Evidence"
+msgstr "Основание"
+
+msgid "No problems detected: all executed rules passed. See the \"What was checked\" list above for evidence."
+msgstr "Проблем не найдено: все выполненные правила пройдены. Основания — в списке «Что проверено» выше."
+
+msgid "No diagnostics recorded for this post (no rules were executed)."
+msgstr "Для этой записи проверок нет (ни одно правило не выполнялось)."
+
+msgid "Severity"
+msgstr "Уровень"
+
+msgid "Ref"
+msgstr "Ссылка"
+
+msgid "Repair"
+msgstr "Исправление"
+
+msgid "Overall"
+msgstr "Общая оценка"
+
+msgid "ai_ready"
+msgstr "AI-ready"
+
+msgid "Errors"
+msgstr "Ошибки"
+
+msgid "Warnings"
+msgstr "Предупреждения"
+
+msgid "Notices"
+msgstr "Замечания"
+
+msgid "Error rules"
+msgstr "Правила с ошибками"
+
+msgid "Preview unavailable: post context missing."
+msgstr "Предпросмотр недоступен: не указана запись."
+
+msgid "Preview unavailable: permalink not available."
+msgstr "Предпросмотр недоступен: нет постоянной ссылки записи."
+
+msgid "Proposed canonical URL:"
+msgstr "Предлагаемый канонический адрес:"
+
+msgid "Preview unavailable: post not found."
+msgstr "Предпросмотр недоступен: запись не найдена."
+
+msgid "Rollback safety missing: enable WP_POST_REVISIONS to allow this repair."
+msgstr "Нет возможности отката: включите редакции записей (WP_POST_REVISIONS), чтобы разрешить это исправление."
+
+msgid "No repair needed: heading hierarchy already valid."
+msgstr "Исправление не нужно: порядок заголовков уже правильный."
+
+msgid "No repair needed: 0 or 1 H1 found."
+msgstr "Исправление не нужно: заголовков H1 нет или он один."
+
+msgid "Found %d H1 headings. Proposed changes:"
+msgstr "Найдено заголовков H1: %d. Предлагаемые изменения:"
+
+msgid "Repair applied successfully."
+msgstr "Исправление применено."
+
+msgid "Repair failed:"
+msgstr "Исправление не удалось:"
+
+msgid "Auto repair applied."
+msgstr "Автоматическое исправление применено."
+
+msgid "Manual repair required:"
+msgstr "Нужно исправить вручную:"
+
+msgid "Automated repair is not available yet (Repair Class: %s); follow the instruction:"
+msgstr "Автоматическое исправление пока недоступно (Repair Class: %s); выполните указание:"
+
+msgid "Detected"
+msgstr "Найдена"
+
+msgid "Proposed"
+msgstr "Предложена"
+
+msgid "Verified"
+msgstr "Проверена"
+
+msgid "Merged"
+msgstr "Объединена"
+
+msgid "Applied"
+msgstr "Применено"
+
+msgid "Preview only"
+msgstr "Только предпросмотр"
+
+msgid "Manual repair"
+msgstr "Вручную"
+
+msgid "Failed"
+msgstr "Ошибка"
+
+msgid "Skipped"
+msgstr "Пропущено"
+
+msgid "AI Entity Graph platform for WordPress that manages entities, builds knowledge graphs, and generates AI-ready Schema.org structured data."
+msgstr "Платформа графа сущностей для WordPress: ведёт сущности, строит граф знаний и создаёт структурированную разметку Schema.org, готовую для ИИ-поиска."
+
+msgid "no data-ai-block sections in the post content"
+msgstr "в тексте записи нет секций data-ai-block"
+
+msgid "page is closed from indexing (meta %s); canonical not required"
+msgstr "страница закрыта от индексации (meta %s): canonical не нужен"
+
+msgid "no data-fact in the post content"
+msgstr "в тексте записи нет data-fact"
+
+msgid "empty post content"
+msgstr "текст записи пуст"
+
+msgid "empty post_content"
+msgstr "текст записи (post_content) пуст"
+
+msgid "no headings in post_content (hierarchy vacuously valid)"
+msgstr "в тексте записи нет заголовков (порядок заголовков не нарушен)"
+
+msgid "first heading in content is h%d (expected h2)"
+msgstr "первый заголовок в тексте — h%d (ожидается h2)"
+
+msgid "heading level skipped in content: h%d followed by h%d"
+msgstr "в тексте пропущен уровень заголовка: после h%d идёт h%d"
+
+msgid "heading hierarchy valid across %d content headings"
+msgstr "порядок заголовков верный, заголовков в тексте: %d"
+
+msgid "rendered HTML not available"
+msgstr "HTML страницы недоступен"
+
+msgid "no significant images (featured image or images in post content) found"
+msgstr "значимых изображений нет (ни изображения записи, ни картинок в тексте)"
+
+msgid "all %d significant image(s) have non-empty alt attribute"
+msgstr "у всех значимых изображений заполнен атрибут alt (изображений: %d)"
+
+msgid "%d significant image(s) have empty or missing alt attribute: %s"
+msgstr "значимых изображений без атрибута alt или с пустым alt: %d — %s"
+
+msgid "no lead section in the post content"
+msgstr "в тексте записи нет вводного блока (lead)"
+
+msgid "meta description missing"
+msgstr "мета-описания нет"
+
+msgid "meta description present (%d characters)"
+msgstr "мета-описание есть (%d симв.)"
+
+msgid "Twitter Card meta tags present (twitter:card, title, description, image)"
+msgstr "метатеги Twitter Card есть (twitter:card, title, description, image)"
+
+msgid "Open Graph meta tags present (og:title, og:description, og:image); used as fallback by most messengers"
+msgstr "метатеги Open Graph есть (og:title, og:description, og:image); большинство мессенджеров берёт их вместо Twitter Card"
+
+msgid "title (twitter:title or og:title)"
+msgstr "заголовок (twitter:title или og:title)"
+
+msgid "description (twitter:description or og:description)"
+msgstr "описание (twitter:description или og:description)"
+
+msgid "image (twitter:image or og:image)"
+msgstr "картинка (twitter:image или og:image)"
+
+msgid "twitter:card type"
+msgstr "тип twitter:card"
+
+msgid "Social preview tags incomplete: missing %s"
+msgstr "метатеги превью для соцсетей неполные, нет: %s"
+
+msgid "no speakable cssSelector in JSON-LD"
+msgstr "в JSON-LD нет speakable cssSelector"
+
+msgid "speakable selectors not evaluated: %s"
+msgstr "селекторы speakable не проверены: %s"
+
+msgid "no Article/NewsArticle nodes found in JSON-LD"
+msgstr "в JSON-LD нет узлов Article/NewsArticle"
+
+msgid "Article #%d missing mandatory fields: %s"
+msgstr "в узле Article #%d нет обязательных полей: %s"
+
+msgid "all Article nodes contain mandatory fields (%d node(s))"
+msgstr "во всех узлах Article есть обязательные поля (узлов: %d)"
+
+msgid "page typed %s, not an article"
+msgstr "тип страницы — %s, это не статья"
+
+msgid "no JSON-LD node of type Article/NewsArticle/BlogPosting"
+msgstr "в JSON-LD нет узла типа Article/NewsArticle/BlogPosting"
+
+msgid "article schema present: %s (%d node(s))"
+msgstr "разметка статьи есть: %s (узлов: %d)"
+
+msgid "post or article types not available"
+msgstr "запись или типы статей недоступны"
+
+msgid "a page: its type is chosen in the AEG box (Page type)"
+msgstr "это страница: её тип выбирается в блоке AEG («Тип страницы»)"
+
+msgid "post not available"
+msgstr "запись недоступна"
+
+msgid "author or publisher property present"
+msgstr "свойство author или publisher есть"
+
+msgid "Person or Organization node present (likely author/publisher)"
+msgstr "есть узел Person или Organization (вероятно, автор или издатель)"
+
+msgid "no author, publisher, Person, or Organization schema found"
+msgstr "нет разметки author, publisher, Person или Organization"
+
+msgid "JSON-LD BreadcrumbList found but itemListElement empty or missing"
+msgstr "BreadcrumbList в JSON-LD есть, но itemListElement пуст или отсутствует"
+
+msgid "JSON-LD BreadcrumbList with %d items"
+msgstr "BreadcrumbList в JSON-LD, элементов: %d"
+
+msgid "microdata BreadcrumbList found but no itemprop=itemListElement entries"
+msgstr "BreadcrumbList в microdata есть, но нет элементов itemprop=itemListElement"
+
+msgid "microdata BreadcrumbList with %d itemListElement entries"
+msgstr "BreadcrumbList в microdata, элементов itemListElement: %d"
+
+msgid "RDFa BreadcrumbList detected"
+msgstr "найден BreadcrumbList в RDFa"
+
+msgid "no BreadcrumbList schema found in JSON-LD, microdata or RDFa"
+msgstr "разметки BreadcrumbList нет ни в JSON-LD, ни в microdata, ни в RDFa"
+
+msgid "article node missing dateModified"
+msgstr "в узле статьи нет dateModified"
+
+msgid "dateModified is not valid ISO 8601: %s"
+msgstr "dateModified не в формате ISO 8601: %s"
+
+msgid "dateModified present: %s"
+msgstr "dateModified есть: %s"
+
+msgid "no Article-type node in JSON-LD"
+msgstr "в JSON-LD нет узла типа Article"
+
+msgid "AEG article / page node not found in JSON-LD"
+msgstr "узел статьи / страницы AEG не найден в JSON-LD"
+
+msgid "AEG article node has no datePublished"
+msgstr "в узле статьи AEG нет datePublished"
+
+msgid "no <meta name=\"description\"> on the page"
+msgstr "на странице нет <meta name=\"description\">"
+
+msgid "no Article/NewsArticle description in JSON-LD"
+msgstr "в JSON-LD нет описания Article/NewsArticle"
+
+msgid "single JSON-LD block on the page"
+msgstr "на странице один блок JSON-LD"
+
+msgid "no content-type nodes in the other JSON-LD blocks (page / site nodes are not checked)"
+msgstr "в других блоках JSON-LD нет узлов содержимого (узлы страницы и сайта не проверяются)"
+
+msgid "no visible FAQ content in post_content"
+msgstr "в тексте записи нет видимого блока вопросов и ответов"
+
+msgid "visible FAQ content in post_content but no FAQPage JSON-LD"
+msgstr "в тексте записи есть вопросы и ответы, но нет разметки FAQPage в JSON-LD"
+
+msgid "FAQPage #%d invalid: %s"
+msgstr "FAQPage #%d с ошибкой: %s"
+
+msgid "valid FAQPage schema (%d node(s))"
+msgstr "разметка FAQPage верна (узлов: %d)"
+
+msgid "mainEntity missing or empty"
+msgstr "mainEntity отсутствует или пуст"
+
+msgid "mainEntity[%d] is not a Question"
+msgstr "mainEntity[%d] — не Question"
+
+msgid "mainEntity[%d] name empty"
+msgstr "у mainEntity[%d] пустое name"
+
+msgid "mainEntity[%d] acceptedAnswer.text missing or empty"
+msgstr "у mainEntity[%d] acceptedAnswer.text отсутствует или пуст"
+
+msgid "Single Article node present (no conflict)"
+msgstr "узел Article один (конфликта нет)"
+
+msgid "no Product nodes found in JSON-LD"
+msgstr "в JSON-LD нет узлов Product"
+
+msgid "Product #%d invalid: %s"
+msgstr "Product #%d с ошибкой: %s"
+
+msgid "all Product nodes valid (%d node(s))"
+msgstr "все узлы Product верны (узлов: %d)"
+
+msgid "name missing or empty"
+msgstr "name отсутствует или пуст"
+
+msgid "offers missing"
+msgstr "нет offers"
+
+msgid "offers[%d] is not an object"
+msgstr "offers[%d] — не объект"
+
+msgid "offers[%d].price missing or invalid"
+msgstr "offers[%d].price отсутствует или неверен"
+
+msgid "offers[%d].priceCurrency missing or empty"
+msgstr "offers[%d].priceCurrency отсутствует или пуст"
+
+msgid "no product identifier found (sku, gtin13, gtin14, isbn, or mpn required)"
+msgstr "нет идентификатора товара (нужен sku, gtin13, gtin14, isbn или mpn)"
+
+msgid "Duplicate node_id \"%s\" (%d occurrences)."
+msgstr "Повторяется node_id «%s» (раз: %d)."
+
+msgid "Missing Article system node \"%s\"."
+msgstr "Нет системного узла Article «%s»."
+
+msgid "Edge #%d source \"%s\" not present in nodes."
+msgstr "Источник связи #%d «%s» отсутствует среди узлов."
+
+msgid "Edge #%d target \"%s\" not present in nodes."
+msgstr "Цель связи #%d «%s» отсутствует среди узлов."
+
+msgid "Duplicate edge \"%s\" (%d occurrences)."
+msgstr "Повторяется связь «%s» (раз: %d)."
+
+msgid "Node \"%s\" has no edges."
+msgstr "У узла «%s» нет связей."
+
+msgid "Entity node \"%s\" carries excluded status \"%s\"."
+msgstr "Узел сущности «%s» имеет исключённый статус «%s»."
+
+msgid "Node \"%s\" type \"%s\" not consistent with category \"%s\"."
+msgstr "Узел «%s»: тип «%s» не соответствует категории «%s»."
+
+msgid "Node \"%s\" provenance source is empty."
+msgstr "У узла «%s» не указан источник происхождения (provenance)."
+
+msgid "Node \"%s\" provenance source is generic \"detected\"."
+msgstr "У узла «%s» общий источник происхождения «detected»."
+
+msgid "Edge #%d type \"%s\" not in controlled dictionary."
+msgstr "Тип связи #%d «%s» не из словаря типов связей."
+
+msgid "Edge #%d provenance source is empty."
+msgstr "У связи #%d не указан источник происхождения (provenance)."
+
+msgid "Edge #%d provenance source is generic \"detected\"."
+msgstr "У связи #%d общий источник происхождения «detected»."
+
+msgid "SchemaDocument is empty or @context mismatch"
+msgstr "Документ разметки пуст или @context неверен"
+
+msgid "No SchemaNode with @type found"
+msgstr "Нет ни одного узла разметки с @type"
+
+msgid "Duplicate @id: %s"
+msgstr "Повторяется @id: %s"
+
+msgid "Dangling reference: %s → %s"
+msgstr "Ссылка в никуда: %s → %s"
+
+msgid "mainEntity target missing in nodes: %s"
+msgstr "Цель mainEntity отсутствует среди узлов: %s"
+
+msgid "Duplicate @id in %s: %s"
+msgstr "Повторяется @id в %s: %s"
+
+msgid "Dangling reference: breadcrumb.itemListElement.item → %s"
+msgstr "Ссылка в никуда: breadcrumb.itemListElement.item → %s"
+
+msgid "Invalid sameAs URL: %s"
+msgstr "Неверный адрес sameAs: %s"
+
+msgid "Article node missing in document"
+msgstr "В документе разметки нет узла Article"
+
+msgid "about is empty while entity nodes exist (default mentions)"
+msgstr "about пуст, хотя узлы сущностей есть (по умолчанию — mentions)"
+
+msgid "Unpublishable entity node in SchemaDocument: %s"
+msgstr "В документе разметки узел сущности, который нельзя публиковать: %s"
+
+msgid "Article missing blocking fields: %s"
+msgstr "В узле Article нет обязательных полей: %s"
+
+msgid "Article missing recommended fields: %s"
+msgstr "В узле Article нет рекомендуемых полей: %s"
+
+msgid "Publication Graph unavailable for post %d"
+msgstr "Граф публикации недоступен для записи %d"
+
+msgid "schema leg skipped: SchemaDocumentComposer contract not available"
+msgstr "проверка разметки пропущена: компоновщик SchemaDocumentComposer недоступен"
+
+msgid "schema leg failed: %s"
+msgstr "проверка разметки не удалась: %s"
+
+msgid "schema leg skipped: composer returned non-SchemaDocument"
+msgstr "проверка разметки пропущена: компоновщик вернул не SchemaDocument"
+
+msgid "The run was cancelled. Repairs already applied stay in the last batch and can be rolled back on the result page."
+msgstr "Прогон отменён. Уже применённые исправления остаются в последнем пакете, их можно откатить на странице результата."
+
+msgid "Apply: %1$d of %2$d posts handled"
+msgstr "Применение: обработано %1$d из %2$d записей"
+
+msgid "Dry-run: %1$d of %2$d posts checked"
+msgstr "Пробный прогон: проверено %1$d из %2$d записей"
+
+msgid "The run goes in portions while this page is open. If you close the page, it stops and continues from the same post next time."
+msgstr "Прогон идёт частями, пока эта страница открыта. Если закрыть страницу, он остановится и в следующий раз продолжится с той же записи."
+
+msgid "Another tab is running this step; waiting…"
+msgstr "Этот шаг выполняется в другой вкладке; ожидание…"
+
+msgid "The run stopped after several failed attempts. Press Continue to try again."
+msgstr "Прогон остановился после нескольких неудачных попыток. Нажмите «Продолжить», чтобы попробовать снова."
+
+msgid "Apply is running: every post is re-checked and its auto-class repairs are applied at its step. What is already applied can be rolled back on the result page, even if the run is cancelled."
+msgstr "Идёт применение: каждая запись проверяется заново, и её автоматические исправления применяются на её шаге. Уже применённое можно откатить на странице результата, даже если прогон отменён."
+
+msgid "Cancel the run"
+msgstr "Отменить прогон"
+
+msgid "ready: the dry-run proposes it where the check fails"
+msgstr "действует: пробный прогон предлагает его там, где проверка не пройдена"
+
+msgid "the check is not implemented yet, so the rule never reports a problem"
+msgstr "проверка ещё не реализована, поэтому правило никогда не сообщает о проблеме"
+
+msgid "no automatic repair strategy yet: the rule is repaired by hand"
+msgstr "автоматического исправления пока нет: правило исправляется вручную"
+
+msgid "the rule is not active"
+msgstr "правило не активно"
+
+msgid "Rules with automatic repair"
+msgstr "Правила с автоматическим исправлением"
+
+msgid "At the moment no rule can be applied by batch repair, so a dry-run ends with \"nothing to apply\" on any site. This is expected and does not mean that the posts have no problems: semi-automatic and manual repairs are offered per post in the Validator report."
+msgstr "Сейчас ни одно правило нельзя применить массовым исправлением, поэтому пробный прогон на любом сайте закончится сообщением «применять нечего». Это ожидаемо и не значит, что у записей нет проблем: полуавтоматические и ручные исправления предлагаются по каждой записи в отчёте Validator."

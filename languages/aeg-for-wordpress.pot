@@ -1,0 +1,3438 @@
+# Copyright (C) 2026 Andrey Chernenko
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: AEG for WordPress\n"
+"POT-Creation-Date: 2026-11-18 12:00+0300\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: aeg-for-wordpress\n"
+
+#. Plugin Name of the plugin
+#: aeg-for-wordpress.php
+msgid "AEG for WordPress"
+msgstr ""
+
+#. Description of the plugin
+#: aeg-for-wordpress.php
+msgid "AI Entity Graph platform for WordPress that manages entities, builds knowledge graphs, and generates AI-ready Schema.org structured data."
+msgstr ""
+
+#. Author of the plugin
+#: aeg-for-wordpress.php
+msgid "Andrey Chernenko"
+msgstr ""
+
+#. translators: 1: required PHP version, 2: current PHP version.
+#: aeg-for-wordpress.php:62
+#, php-format
+msgid "AEG for WordPress is paused: it needs PHP %1$s or higher, this site runs PHP %2$s. Switch the site to a newer PHP version in the hosting panel; the plugin resumes by itself."
+msgstr ""
+
+#: src/Admin/AdminMenu.php:73 src/Admin/AdminMenu.php:240
+msgid "AEG Entities"
+msgstr ""
+
+#: src/Admin/AdminMenu.php:74
+msgid "AEG"
+msgstr ""
+
+#: src/Admin/AdminMenu.php:87 src/Admin/AdminMenu.php:88 src/Admin/KnowledgeGraphPage.php:315
+msgid "Entities"
+msgstr ""
+
+#: src/Admin/AdminMenu.php:98 src/Admin/AdminMenu.php:99
+msgid "Entity Editor"
+msgstr ""
+
+#: src/Admin/AdminMenu.php:109 src/Admin/AdminMenu.php:110
+msgid "Entity Merger"
+msgstr ""
+
+#: src/Admin/AdminMenu.php:120 src/Admin/AdminMenu.php:121
+msgid "Validator"
+msgstr ""
+
+#: src/Admin/AdminMenu.php:134 src/Admin/AdminMenu.php:135
+msgid "Batch Repair"
+msgstr ""
+
+#: src/Admin/AdminMenu.php:148 src/Admin/AdminMenu.php:149 src/Admin/EntityMetaBox.php:196
+msgid "Dictionary"
+msgstr ""
+
+#: src/Admin/AdminMenu.php:161 src/Admin/AdminMenu.php:162 src/Admin/KnowledgeGraphPage.php:44
+msgid "Knowledge graph"
+msgstr ""
+
+#: src/Admin/AdminMenu.php:174 src/Admin/AdminMenu.php:175 src/Admin/SiteAuditPage.php:47
+msgid "Site audit"
+msgstr ""
+
+#: src/Admin/AdminMenu.php:187 src/Admin/AdminMenu.php:188 src/Admin/FactsPage.php:53 src/Admin/FactsPage.php:213
+msgid "Facts"
+msgstr ""
+
+#: src/Admin/AdminMenu.php:201 src/Admin/SiteIdentityPage.php:61
+msgid "Site Organization"
+msgstr ""
+
+#: src/Admin/AdminMenu.php:202
+msgid "Organization"
+msgstr ""
+
+#: src/Admin/AdminMenu.php:221 src/Admin/DictionaryPage.php:77 src/Admin/EntityEditPage.php:113 src/Admin/EntityEditPage.php:214
+#: src/Admin/EntityMergePage.php:100 src/Admin/EntityMergePage.php:126 src/Admin/FactsPage.php:46 src/Admin/KnowledgeGraphPage.php:36
+#: src/Admin/SiteAuditPage.php:40 src/Admin/SiteIdentityPage.php:42 src/Admin/ValidatorReportPage.php:47
+msgid "You do not have permission to access this page."
+msgstr ""
+
+#: src/Admin/AdminMenu.php:247
+msgid "Search entities"
+msgstr ""
+
+#: src/Admin/ArticleTypesTab.php:45
+msgid "The type of the articles in the markup, by category: Article for articles, analysis and reviews; NewsArticle for news about an event or a fact; BlogPosting for author blog posts. Google supports the three alike: the type tells search engines and AI what the publication is, it gives no extra ranking. Choose by the nature of the publications, not because the site is a blog."
+msgstr ""
+
+#: src/Admin/ArticleTypesTab.php:46
+msgid "A subcategory without its own type takes the type of its parent. A post in several categories takes the type of its primary category (Yoast SEO, Rank Math); with no primary category — the type shared by its categories; if they differ, Article, and the validator suggests choosing. The type chosen in the AEG box of a post wins over the categories."
+msgstr ""
+
+#: src/Admin/ArticleTypesTab.php:47
+msgid "The type chosen for a post in the SEO plugin (Yoast SEO: \"Schema\" tab of the post; Rank Math: \"Schema\" → Article) also wins over the categories: AEG keeps the choices of the editors, also after the article markup of the SEO plugin is turned off. Order: AEG box of the post → SEO plugin choice of the post → categories."
+msgstr ""
+
+#: src/Admin/ArticleTypesTab.php:55
+msgid "The site has no categories."
+msgstr ""
+
+#. translators: %s: Schema.org type or "none".
+#: src/Admin/ArticleTypesTab.php:67
+#, php-format
+msgid "Yoast SEO setting (confirmed): the default article type of posts is %s (Yoast SEO → Settings → Content types → Posts). A post may have its own type in its Yoast \"Schema\" tab."
+msgstr ""
+
+#: src/Admin/ArticleTypesTab.php:69
+msgid "none (Yoast prints no article unless a post has its own type)"
+msgstr ""
+
+#: src/Admin/ArticleTypesTab.php:72
+msgid "\"Other markup\" — the article type that Yoast SEO, Rank Math, the theme or another plugin prints on the checked posts of the category (the data comes from the validation of a post: when it is saved or in the bulk validation of AEG → Validator). The source \"Yoast SEO\" / \"Rank Math\" is confirmed by their markup block; \"theme or another block\" is an assumption from the page only. \"Suggestion\" — the type every checked post of the category prints (at least two posts), when it differs from AEG: move it to AEG, then turn the other article markup off (validator AEG-SCHEMA-012 shows the duplicate)."
+msgstr ""
+
+#: src/Admin/ArticleTypesTab.php:74
+msgid "No data on other markup yet: run the bulk validation (AEG → Validator) or save a few posts."
+msgstr ""
+
+#: src/Admin/ArticleTypesTab.php:81
+msgid "Category"
+msgstr ""
+
+#: src/Admin/ArticleTypesTab.php:82 src/Admin/KnowledgeGraphPage.php:269 src/Admin/KnowledgeGraphPage.php:458
+msgid "Posts"
+msgstr ""
+
+#: src/Admin/ArticleTypesTab.php:83 src/Admin/EntityMetaBox.php:277
+msgid "Article type"
+msgstr ""
+
+#: src/Admin/ArticleTypesTab.php:84
+msgid "In the markup"
+msgstr ""
+
+#: src/Admin/ArticleTypesTab.php:85
+msgid "Other markup (checked posts)"
+msgstr ""
+
+#: src/Admin/ArticleTypesTab.php:86
+msgid "Suggestion"
+msgstr ""
+
+#: src/Admin/ArticleTypesTab.php:95
+msgid "As the parent category"
+msgstr ""
+
+#: src/Admin/ArticleTypesTab.php:96
+msgid "Default (Article)"
+msgstr ""
+
+#. translators: %s: category name.
+#: src/Admin/ArticleTypesTab.php:112
+#, php-format
+msgid "(from «%s»)"
+msgstr ""
+
+#: src/Admin/ArticleTypesTab.php:133 src/Admin/SiteAuditPage.php:363 src/Admin/SiteIdentityPage.php:224
+msgid "none"
+msgstr ""
+
+#: src/Admin/ArticleTypesTab.php:146 src/Admin/SiteIdentityPage.php:120
+msgid "Save"
+msgstr ""
+
+#. translators: %d: number of categories.
+#: src/Admin/ArticleTypesTab.php:150
+#, php-format
+msgid "Apply the suggestions (%d)"
+msgstr ""
+
+#: src/Admin/ArticleTypesTab.php:158
+msgid "Sets the suggested type as the own type of those categories; the other rows of the table are saved as they are shown."
+msgstr ""
+
+#: src/Admin/ArticleTypesTab.php:178
+msgid "theme or another block (assumption)"
+msgstr ""
+
+#: src/Admin/ArticleTypesTab.php:261
+msgid "Article types saved. The markup of all pages is refreshed the next time they are opened; clear the page cache (WP Fastest Cache etc.) so that visitors see it."
+msgstr ""
+
+#: src/Admin/BatchRepairPage.php:37
+msgid "Sorry, you are not allowed to access this page."
+msgstr ""
+
+#: src/Admin/BatchRepairPage.php:101 templates/batch-progress.php:37
+msgid "AEG Batch Repair"
+msgstr ""
+
+#: src/Admin/BatchRepairPage.php:104
+msgid "Batch repair applies auto-class repair strategies (Repair Class: auto) to all published posts. Assisted rules keep the per-post Preview → Confirm chain; manual rules stay editorial and are never touched here."
+msgstr ""
+
+#: src/Admin/BatchRepairPage.php:110
+msgid "Another batch run is in progress (site lock active). Wait for the lock to expire before starting a new run."
+msgstr ""
+
+#: src/Admin/BatchRepairPage.php:121
+msgid "Run dry-run"
+msgstr ""
+
+#: src/Admin/BatchRepairPage.php:137
+msgid "ready: the dry-run proposes it where the check fails"
+msgstr ""
+
+#: src/Admin/BatchRepairPage.php:138
+msgid "the check is not implemented yet, so the rule never reports a problem"
+msgstr ""
+
+#: src/Admin/BatchRepairPage.php:139
+msgid "no automatic repair strategy yet: the rule is repaired by hand"
+msgstr ""
+
+#: src/Admin/BatchRepairPage.php:140
+msgid "the rule is not active"
+msgstr ""
+
+#: src/Admin/BatchRepairPage.php:143
+msgid "Rules with automatic repair"
+msgstr ""
+
+#: src/Admin/BatchRepairPage.php:153
+msgid "At the moment no rule can be applied by batch repair, so a dry-run ends with \"nothing to apply\" on any site. This is expected and does not mean that the posts have no problems: semi-automatic and manual repairs are offered per post in the Validator report."
+msgstr ""
+
+#. translators: 1: applied, 2: skipped, 3: failed.
+#: src/Admin/BatchRepairPage.php:181
+#, php-format
+msgid "Batch repair applied: %1$d applied, %2$d skipped, %3$d failed."
+msgstr ""
+
+#. translators: 1: rolled back, 2: failed.
+#: src/Admin/BatchRepairPage.php:191
+#, php-format
+msgid "Batch rollback finished: %1$d restored, %2$d failed."
+msgstr ""
+
+#: src/Admin/BatchRepairPage.php:199
+msgid "Another batch run is in progress; this request was rejected."
+msgstr ""
+
+#: src/Admin/BatchRepairPage.php:202
+msgid "No auto-class repairs proposed: nothing to apply."
+msgstr ""
+
+#: src/Admin/BatchRepairPage.php:205
+msgid "The run was cancelled. Repairs already applied stay in the last batch and can be rolled back on the result page."
+msgstr ""
+
+#: src/Admin/BatchRepairPage.php:209
+msgid "Preview plan expired or not found; run a new dry-run."
+msgstr ""
+
+#: src/Admin/BatchRepairPage.php:213
+msgid "Batch request denied: capability or nonce verification failed."
+msgstr ""
+
+#: src/Admin/DictionaryImport.php:59
+msgid "People from post titles"
+msgstr ""
+
+#: src/Admin/DictionaryImport.php:60
+msgid "If the site has a post about each person and its title is the full name — surname, first name and patronymic, also after a rank or a word like \"Died\" — AEG can add these people to the Dictionary. Choose the category of such posts, tick the people and add them."
+msgstr ""
+
+#: src/Admin/DictionaryImport.php:74
+msgid "— Choose a category —"
+msgstr ""
+
+#: src/Admin/DictionaryImport.php:78
+msgid "Show people"
+msgstr ""
+
+#: src/Admin/DictionaryImport.php:105
+msgid "Nobody is ticked: nothing was added."
+msgstr ""
+
+#. translators: 1: people added, 2: people already in the Dictionary.
+#: src/Admin/DictionaryImport.php:157
+#, php-format
+msgid "Added to the Dictionary: %1$d. Already there: %2$d."
+msgstr ""
+
+#. translators: %d: entries not saved.
+#: src/Admin/DictionaryImport.php:169
+#, php-format
+msgid "Not saved: %d (see the AEG log)."
+msgstr ""
+
+#: src/Admin/DictionaryImport.php:177
+msgid "Now press \"Find entities in all posts\" above: the new people will be found in the existing posts."
+msgstr ""
+
+#: src/Admin/DictionaryImport.php:213
+msgid "No full names (surname, first name and patronymic) were recognized in the titles of this category."
+msgstr ""
+
+#. translators: 1: people recognized, 2: new people, 3: people already in the Dictionary.
+#: src/Admin/DictionaryImport.php:221
+#, php-format
+msgid "Recognized people: %1$d, new: %2$d, already in the Dictionary: %3$d."
+msgstr ""
+
+#: src/Admin/DictionaryImport.php:236
+msgid "Name in the Dictionary"
+msgstr ""
+
+#: src/Admin/DictionaryImport.php:237 src/Admin/DictionaryPage.php:1243 src/Admin/DictionaryPage.php:1332
+msgid "Variants"
+msgstr ""
+
+#: src/Admin/DictionaryImport.php:238 src/Admin/FactsPage.php:257 templates/batch-preview.php:56 templates/batch-result.php:50
+msgid "Post"
+msgstr ""
+
+#: src/Admin/DictionaryImport.php:253
+msgid "already in the Dictionary"
+msgstr ""
+
+#: src/Admin/DictionaryImport.php:264
+msgid "Add the ticked people to the Dictionary"
+msgstr ""
+
+#. translators: %d: titles without a recognized name.
+#: src/Admin/DictionaryImport.php:298
+#, php-format
+msgid "Titles without a recognized name: %d (such people are added by hand)"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:151
+msgid "Entities in all posts"
+msgstr ""
+
+#. translators: 1: posts processed, 2: posts with entities, 3: entity links.
+#: src/Admin/DictionaryPage.php:155
+#, php-format
+msgid "Search finished: posts: %1$d, with entities: %2$d, links: %3$d. Clear the page cache (WP Fastest Cache and the like) so that visitors see the new markup."
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:162
+msgid "The search was cancelled. Entities found so far are kept."
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:166
+msgid "AEG finds entities when a post is saved. To apply the dictionary to all published posts and pages without opening each one, run the search: the markup of every post is rebuilt. The main topic / mention choices are kept."
+msgstr ""
+
+#. translators: 1: date and time, 2: posts processed, 3: posts with entities, 4: entity links.
+#: src/Admin/DictionaryPage.php:169
+#, php-format
+msgid "Last search: %1$s — posts: %2$d, with entities: %3$d, links: %4$d."
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:179
+msgid "Find entities in all posts"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:187
+#, php-format
+msgid "Processed: %1$d of %2$d posts"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:188
+msgid "The search runs in portions while this page is open. If you close the page, it stops and continues from the same post next time."
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:189 templates/batch-progress.php:29 templates/validator-report.php:341
+msgid "Paused. Press Continue to go on from the same post."
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:190
+msgid "Another tab is running this search; waiting…"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:191 templates/batch-progress.php:31 templates/validator-report.php:343
+msgid "Connection problem; trying again in a few seconds…"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:192
+msgid "The search stopped after several failed attempts. Press Continue to try again."
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:193 templates/batch-progress.php:33
+msgid "Done. Loading the result…"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:206 templates/batch-progress.php:57 templates/validator-report.php:357
+msgid "Pause"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:207 src/Admin/FactsPage.php:136 templates/batch-progress.php:58 templates/validator-report.php:358
+msgid "Continue"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:211
+msgid "Cancel the search"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:338
+msgid "The entry was not saved. Fix the fields above and save again — what you entered is kept in the form."
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:368
+msgid "Dictionary entry saved."
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:411 src/Admin/DictionaryPage.php:436
+msgid "The page about this entity is in the markup of every post with this entity."
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:412 src/Admin/DictionaryPage.php:437
+msgid "The page about this entity is removed from the markup of every post with this entity."
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:421
+msgid "The additional markup is updated in every post where this entity is the main topic."
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:422
+msgid "The additional markup is removed from every post with this entity."
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:443
+msgid "Failed to save dictionary entry."
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:461
+msgid "Dictionary entry deleted."
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:485
+msgid "Failed to delete dictionary entry."
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:510
+msgid "an object in curly braces {…} is expected"
+msgstr ""
+
+#. translators: %s: technical reason from the JSON parser.
+#: src/Admin/DictionaryPage.php:512
+#, php-format
+msgid "Additional properties: the JSON is not valid (%s). Check the quotes and braces."
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:530
+msgid "Page about this entity: enter the address of a page of this site (https://…)."
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:561
+msgid "Organization type: enter a valid link (https://…) or choose a type from the list."
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:573 src/Admin/SiteIdentityPage.php:156
+msgid "Logo: enter a valid image link (https://…)."
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:591
+msgid "Country: enter a two-letter code, for example BY."
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:603
+msgid "Latitude: a number from -90 to 90, for example 53.9045."
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:604
+msgid "Longitude: a number from -180 to 180, for example 27.5615."
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:623
+msgid "Kind of object: enter a valid link (https://…) or choose a kind from the list."
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:676
+msgid "Page about this entity"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:678
+msgid "A page of this site entirely about this entity, for example a person's profile or an organization's page. It goes into the markup as url. Leave the field empty when there is no such page."
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:694
+msgid "No published post has this entity as its only main topic (about), so there is nothing to suggest."
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:696
+msgid "Posts where this entity is the only main topic (about) — check that the page is really about it before you choose it:"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:706
+msgid "Use this page"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:709
+msgid "The button only fills the field; the page is saved with the entry."
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:737
+msgid "Additional markup"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:740
+msgid "Fine-tuning, rarely needed: Schema.org properties that have no field above, as a JSON object (see the example in the empty field). Shown in the markup only where this entity is the main topic of the post (about). Not allowed: name, description, links and other fields of this form, @id, price, rating and reviews."
+msgstr ""
+
+#. translators: 1: Schema.org type, 2: allowed properties.
+#: src/Admin/DictionaryPage.php:742
+#, php-format
+msgid "Allowed for %1$s: %2$s."
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:748
+msgid "The list depends on \"Type in the markup\": characteristics (additionalProperty) and the manufacturer are allowed for a vehicle; the creator, date and material — for a work of art, a book or another work. Change the type and save the entry to see its list."
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:779
+msgid "No Wikidata link. For AI systems it is the main sign of what this object is: find the object on wikidata.org and add a link like https://www.wikidata.org/wiki/Q2280."
+msgstr ""
+
+#. translators: %s: Wikidata link of the built-in entry.
+#: src/Admin/DictionaryPage.php:790
+#, php-format
+msgid "The links filled in here replace the built-in ones, so the built-in Wikidata link %s is not used now. Add it to this field."
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:845 src/Admin/DictionaryPage.php:866 src/Admin/DictionaryPage.php:941
+msgid "Not specified"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:846
+msgid "Government body, ministry, agency"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:847
+msgid "Armed forces"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:848
+msgid "Military unit, formation"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:849
+msgid "Educational institution"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:850
+msgid "Public organization, association, movement"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:851
+msgid "Political party"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:852
+msgid "Media, newsroom"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:853
+msgid "Company"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:854
+msgid "Sports organization"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:867
+msgid "Country"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:868
+msgid "Region"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:869
+msgid "City"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:881
+msgid "Belarus"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:882
+msgid "Russia"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:883
+msgid "Ukraine"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:884
+msgid "Kazakhstan"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:885
+msgid "Poland"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:886
+msgid "Lithuania"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:887
+msgid "Latvia"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:902
+msgid "Organizations"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:904
+msgid "People"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:906
+msgid "Things"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:908
+msgid "Terms"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:910
+msgid "Places"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:924
+msgid "Object, equipment, device, product model"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:925
+msgid "Vehicle (car, aircraft, ship…)"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:926
+msgid "Work of art (painting, sculpture…)"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:927 src/Admin/DictionaryPage.php:964
+msgid "Book"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:928
+msgid "Other work (film, song, document…)"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:942
+msgid "Machine"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:943
+msgid "Device"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:944
+msgid "Tool"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:945
+msgid "Computer"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:946
+msgid "Smartphone"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:947
+msgid "Software"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:948
+msgid "Video game"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:949
+msgid "Vehicle"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:950
+msgid "Car"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:951
+msgid "Motorcycle"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:952
+msgid "Bicycle"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:953
+msgid "Bus"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:954
+msgid "Train"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:955
+msgid "Ship"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:956
+msgid "Aircraft"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:957
+msgid "Airplane"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:958
+msgid "Helicopter"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:959
+msgid "Weapon"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:960
+msgid "Tank"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:961
+msgid "Work of art"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:962
+msgid "Painting"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:963
+msgid "Sculpture"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:965
+msgid "Film"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:966
+msgid "Music album"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:967
+msgid "Food"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:968
+msgid "Product"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:982 src/Entity/EntityService.php:169
+msgid "Deprecated"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:983
+msgid "Active"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1154
+msgid "AEG Site Dictionary"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1174
+msgid "Edit entry"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1174
+msgid "Add new entry"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1175
+msgid "Changes reach the markup of an article after the article is updated (the Update button)."
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1191
+msgid "Canonical name"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1194
+msgid "Variants (comma, semicolon, or newline separated)"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1196
+msgid "Russian case forms are found automatically (Minsk also finds \"in Minsk\" and \"of Minsk\"). Add other spellings here: abbreviations, short and English names."
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1198 src/Admin/DictionaryPage.php:1243 src/Admin/DictionaryPage.php:1333 src/Admin/EntityEditPage.php:608
+msgid "Description"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1201
+msgid "Same As URLs (comma, semicolon, or newline separated)"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1203
+msgid "Pages about this very object: its Wikipedia article, Wikidata item, official website."
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1213 src/Admin/DictionaryPage.php:1243 src/Admin/EntityEditPage.php:557 src/Admin/EntityListTable.php:84
+#: src/Admin/FactsPage.php:258 src/Admin/SiteAuditPage.php:137 templates/batch-result.php:52 templates/validator-report.php:236
+msgid "Status"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1224
+msgid "Additional properties (for developers)"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1225
+msgid "A JSON object, for example {\"key\": \"value\"}. The fields above take precedence over the same keys here. Invalid JSON is not saved."
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1229
+msgid "Update entry"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1229
+msgid "Save entry"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1232 templates/batch-preview.php:78 templates/repair-preview.php:55
+msgid "Cancel"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1237
+msgid "Existing entries"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1240
+msgid "No entries found."
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1243
+msgid "Canonical"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1243 templates/validator-report.php:448
+msgid "Actions"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1253
+msgid "not used: the built-in entry applies"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1254
+msgid "not used when entities are found"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1257
+msgid "supplements the built-in entry"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1265
+msgid "no Wikidata link"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1275 src/Admin/EntityListTable.php:175
+msgid "Edit"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1282
+msgid "Delete this entry?"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1282
+msgid "Delete"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1334
+msgid "Links"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1339 src/Admin/DictionaryPage.php:1386
+msgid "Position"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1344 src/Admin/DictionaryPage.php:1392
+msgid "Organization type"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1345 src/Admin/DictionaryPage.php:1404 src/Admin/SiteIdentityPage.php:99 src/Admin/SiteIdentityPage.php:231
+msgid "Logo"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1350 src/Admin/DictionaryPage.php:1444
+msgid "Place type"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1351 src/Admin/DictionaryPage.php:1451
+msgid "Country code"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1352 src/Admin/DictionaryPage.php:1460
+msgid "Latitude"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1353 src/Admin/DictionaryPage.php:1460
+msgid "Longitude"
+msgstr ""
+
+#. translators: %s: canonical name.
+#: src/Admin/DictionaryPage.php:1359
+#, php-format
+msgid "\"%s\" is also in the built-in AEG dictionary."
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1363
+msgid "A field you fill takes precedence; an empty field takes the built-in value below. Variants of both entries are recognized."
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1388
+msgid "For example: Minister of Defence of the Republic of Belarus."
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1397 src/Admin/DictionaryPage.php:1424
+msgid "Other (own link)"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1400
+msgid "Own type link"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1402
+msgid "Only for \"Other (own link)\": a link to the type, for example a Wikidata page."
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1406
+msgid "Link to the image: Media → open the image → Copy URL."
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1411
+msgid "Type in the markup"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1417
+msgid "A product that is sold is marked up by the shop plugin (WooCommerce, the SEO plugin) on its product page; here — the object the articles tell about."
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1419
+msgid "Kind of object"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1426
+msgid "What this object is, for search engines and AI (Wikidata class). The model itself (for example a tank model) goes to the links field above as its own Wikidata item."
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1428
+msgid "Own kind link"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1430
+msgid "Only for \"Other (own link)\": a link to the kind of object, for example a Wikidata class page (https://www.wikidata.org/wiki/Q…)."
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1435
+msgid "Term or object?"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1436
+msgid "A term is a word, name, abbreviation or notion with a definition (knowledge graph, RAG, inflation). A concrete object, device or model goes to the tab \"Things\". The definition goes to the \"Description\" field: it is shown in the markup where the term is the main topic of the post and is never searched for in the text."
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1438
+msgid "Search in the text"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1439
+msgid "Exact spelling only"
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1440
+msgid "AEG finds a term in its case forms in any letter case (\"knowledge graph\" also in other grammatical cases); variants in capitals only (RAG, ООН) — in capitals only. Tick for an ambiguous short word (\"Мир\", \"ОС\"): then only the exact spelling with the same letter case is found."
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1458
+msgid "Two letters: BY — Belarus, RU — Russia, UA — Ukraine. For a city or region: the country it belongs to."
+msgstr ""
+
+#: src/Admin/DictionaryPage.php:1464
+msgid "For example 53.9045 and 27.5615 — copy them from Yandex Maps or Google Maps."
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:125
+msgid "AEG Entity Editor"
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:128
+msgid "Missing entity identifier."
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:136
+msgid "Entity not found."
+msgstr ""
+
+#. translators: %s: list of invalid URLs
+#: src/Admin/EntityEditPage.php:157
+#, php-format
+msgid "Invalid same_as URLs (not saved): %s"
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:437
+msgid "Entity updated."
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:444
+msgid "No changes to save."
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:451
+msgid "Merged entities are read-only."
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:458
+msgid "Failed to save entity attributes. Please try again."
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:465
+msgid "Lifecycle status change was rejected. The status was not modified."
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:472
+msgid "Both attribute save and status change failed. Please try again."
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:486
+msgid "The identifier in the markup was not changed: use lower-case Latin letters, digits and hyphens, starting with the category (person, organization, place, country, event, thing or definedterm), for example country-belarus."
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:493
+msgid "The identifier in the markup was not changed: another entity already uses it."
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:500
+msgid "The identifier in the markup was not changed. Please try again."
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:519
+msgid "This entity was merged into a canonical entity. Editing is disabled."
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:530
+#, php-format
+msgid "Open canonical entity #%d (%s)"
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:548
+msgid "Identity (read-only)"
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:552
+msgid "ID"
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:553 src/Admin/EntityEditPage.php:782 src/Admin/EntityListTable.php:83 src/Admin/KnowledgeGraphPage.php:195
+#: src/Admin/KnowledgeGraphPage.php:269 templates/validator-report.php:233
+msgid "Type"
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:554 src/Admin/EntityListTable.php:82
+msgid "Name"
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:555
+msgid "Normalized name"
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:556
+msgid "Slug"
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:565
+msgid "The name is managed by the detection system. Changing identity is performed through the merge workflow."
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:597
+msgid "Edited by hand: the dictionary does not change it. Empty the field to give it back to the dictionary."
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:598
+msgid "From the dictionary: it follows the Site Dictionary when a post that mentions this entity is updated. A value changed here becomes manual, and the dictionary no longer changes it."
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:601
+msgid "Attributes"
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:614
+msgid "same_as (one URL per line)"
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:617
+msgid "Only absolute http:// and https:// URLs are accepted."
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:631
+msgid "Identifier in the markup"
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:636
+msgid "The @id of this entity in the markup of every page. It is set once and stays the same when the entity is renamed."
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:638
+msgid "Change it only to match a hand-written markup graph (for example country-belarus): the address changes on every page that shows the entity."
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:640
+msgid "Lower-case Latin letters, digits and hyphens; first the category: person, organization, place, country, event, thing or definedterm."
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:651
+msgid "Lifecycle status"
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:654
+msgid "Current status is terminal: no transitions allowed."
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:660
+msgid "— no status change —"
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:672
+msgid "Save changes"
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:686
+msgid "Detection metadata (read-only)"
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:691
+msgid "No metadata recorded."
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:723
+msgid "Linked posts"
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:728
+msgid "No linked publications."
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:734 src/Admin/EntityMergePage.php:398 templates/validator-report.php:441
+msgid "Post ID"
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:735
+msgid "Title"
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:736
+msgid "Post status"
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:737 src/Admin/EntityMergePage.php:399 templates/validator-report.php:234
+msgid "Context"
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:738 src/Admin/EntityEditPage.php:785 templates/validator-report.php:235
+msgid "Confidence"
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:739
+msgid "Linked at"
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:745
+msgid "(deleted post)"
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:770
+msgid "Related entities"
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:775
+msgid "No related entities."
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:781 src/Admin/KnowledgeGraphPage.php:268 src/Admin/KnowledgeGraphPage.php:373 src/Admin/KnowledgeGraphPage.php:373
+msgid "Entity"
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:783 src/Admin/EntityMergePage.php:424
+msgid "Relation"
+msgstr ""
+
+#: src/Admin/EntityEditPage.php:784 src/Admin/EntityMergePage.php:425
+msgid "Direction"
+msgstr ""
+
+#: src/Admin/EntityListTable.php:85
+msgid "Created"
+msgstr ""
+
+#: src/Admin/EntityListTable.php:86
+msgid "Updated"
+msgstr ""
+
+#: src/Admin/EntityListTable.php:185
+msgid "Merge"
+msgstr ""
+
+#: src/Admin/EntityListTable.php:239
+msgid "All types"
+msgstr ""
+
+#: src/Admin/EntityListTable.php:253 src/Admin/FactsPage.php:202
+msgid "All statuses"
+msgstr ""
+
+#: src/Admin/EntityListTable.php:266 src/Admin/FactsPage.php:225
+msgid "Filter"
+msgstr ""
+
+#: src/Admin/EntityListTable.php:278
+msgid "No entities found."
+msgstr ""
+
+#: src/Admin/EntityMergePage.php:154
+msgid "AEG Entity Merger"
+msgstr ""
+
+#: src/Admin/EntityMergePage.php:225
+msgid "Entities merged. The duplicate is now status = merged; links and relations transferred."
+msgstr ""
+
+#: src/Admin/EntityMergePage.php:232
+#, php-format
+msgid "Open canonical entity #%d"
+msgstr ""
+
+#: src/Admin/EntityMergePage.php:241
+msgid "Merge rejected by validation. See the audit log for reasons."
+msgstr ""
+
+#: src/Admin/EntityMergePage.php:248
+msgid "Merge completed partially: status changed, but the transfer of links/relations did not finish. Check the audit log."
+msgstr ""
+
+#: src/Admin/EntityMergePage.php:272
+msgid "Select entities"
+msgstr ""
+
+#: src/Admin/EntityMergePage.php:282 src/Admin/EntityMergePage.php:376
+msgid "Source (duplicate)"
+msgstr ""
+
+#: src/Admin/EntityMergePage.php:289 src/Admin/EntityMergePage.php:383
+msgid "Canonical entity"
+msgstr ""
+
+#: src/Admin/EntityMergePage.php:293
+msgid "Preview merge"
+msgstr ""
+
+#: src/Admin/EntityMergePage.php:316
+msgid "— select —"
+msgstr ""
+
+#: src/Admin/EntityMergePage.php:353
+msgid "Merge preview"
+msgstr ""
+
+#: src/Admin/EntityMergePage.php:357
+msgid "Merge is not possible:"
+msgstr ""
+
+#: src/Admin/EntityMergePage.php:366
+#, php-format
+msgid "The chosen canonical is itself merged. Suggested canonical: #%d."
+msgstr ""
+
+#: src/Admin/EntityMergePage.php:391
+msgid "Linked posts plan"
+msgstr ""
+
+#: src/Admin/EntityMergePage.php:394
+msgid "No linked posts to transfer."
+msgstr ""
+
+#: src/Admin/EntityMergePage.php:400 src/Admin/EntityMergePage.php:427
+msgid "Decision"
+msgstr ""
+
+#: src/Admin/EntityMergePage.php:417
+msgid "Relations plan"
+msgstr ""
+
+#: src/Admin/EntityMergePage.php:420
+msgid "No relations to transfer."
+msgstr ""
+
+#: src/Admin/EntityMergePage.php:426
+msgid "Other entity"
+msgstr ""
+
+#: src/Admin/EntityMergePage.php:448
+#, php-format
+msgid "Links: %d will be moved, %d dropped. Relations: %d will be moved, %d dropped."
+msgstr ""
+
+#: src/Admin/EntityMergePage.php:455
+msgid "This operation cannot be undone in M6.3 (unmerge is deferred to M6.4+)."
+msgstr ""
+
+#: src/Admin/EntityMergePage.php:465
+msgid "Confirm merge"
+msgstr ""
+
+#: src/Admin/EntityMetaBox.php:75
+msgid "Regular page"
+msgstr ""
+
+#: src/Admin/EntityMetaBox.php:76
+msgid "Article"
+msgstr ""
+
+#: src/Admin/EntityMetaBox.php:77
+msgid "About us, about the company"
+msgstr ""
+
+#: src/Admin/EntityMetaBox.php:78
+msgid "Contacts"
+msgstr ""
+
+#: src/Admin/EntityMetaBox.php:79
+msgid "Section, list"
+msgstr ""
+
+#: src/Admin/EntityMetaBox.php:105
+msgid "about (main topic)"
+msgstr ""
+
+#: src/Admin/EntityMetaBox.php:106
+msgid "mentions (referenced)"
+msgstr ""
+
+#: src/Admin/EntityMetaBox.php:107
+msgid "do not link to this post"
+msgstr ""
+
+#: src/Admin/EntityMetaBox.php:138
+msgid "AEG Entity Summary"
+msgstr ""
+
+#: src/Admin/EntityMetaBox.php:163
+msgid "No validation data yet. Save the post to see AEG analysis."
+msgstr ""
+
+#: src/Admin/EntityMetaBox.php:164
+msgid "Run Validator Report"
+msgstr ""
+
+#: src/Admin/EntityMetaBox.php:171
+msgid "Detected Entities:"
+msgstr ""
+
+#: src/Admin/EntityMetaBox.php:176
+msgid "TECH-003 (Meta Description):"
+msgstr ""
+
+#: src/Admin/EntityMetaBox.php:181
+msgid "TECH-007 (FAQ):"
+msgstr ""
+
+#: src/Admin/EntityMetaBox.php:186
+msgid "TECH-011 (Heading Hierarchy):"
+msgstr ""
+
+#: src/Admin/EntityMetaBox.php:191
+msgid "Quality:"
+msgstr ""
+
+#: src/Admin/EntityMetaBox.php:195
+msgid "Full Report"
+msgstr ""
+
+#: src/Admin/EntityMetaBox.php:243
+msgid "Page type"
+msgstr ""
+
+#: src/Admin/EntityMetaBox.php:251
+msgid "How search engines and AI systems should understand this page. Saved when you click Update."
+msgstr ""
+
+#: src/Admin/EntityMetaBox.php:279
+msgid "By category (automatic)"
+msgstr ""
+
+#. translators: 1: article type, 2: why.
+#: src/Admin/EntityMetaBox.php:289
+#, php-format
+msgid "Now: %1$s — %2$s."
+msgstr ""
+
+#: src/Admin/EntityMetaBox.php:294
+msgid "A choice here wins over the categories and applies to this post only. Saved when you click Update."
+msgstr ""
+
+#: src/Admin/EntityMetaBox.php:308
+msgid "chosen for this post"
+msgstr ""
+
+#: src/Admin/EntityMetaBox.php:310
+msgid "chosen for this post in the SEO plugin (Yoast SEO: \"Schema\" tab)"
+msgstr ""
+
+#: src/Admin/EntityMetaBox.php:312
+msgid "by the primary category"
+msgstr ""
+
+#: src/Admin/EntityMetaBox.php:315
+msgid "by the category"
+msgstr ""
+
+#: src/Admin/EntityMetaBox.php:317
+msgid "the categories give different types and there is no primary category: choose the type here or set the primary category"
+msgstr ""
+
+#: src/Admin/EntityMetaBox.php:319
+msgid "default (AEG → Site Organization → Article types)"
+msgstr ""
+
+#: src/Admin/EntityMetaBox.php:466
+msgid "Entity Contexts"
+msgstr ""
+
+#: src/Admin/EntityMetaBox.php:468
+msgid "Role of each entity in this article: about = main topic, mentions = referenced, \"do not link\" = a wrong find, removed from this post only. Saved when you click Update."
+msgstr ""
+
+#: src/Admin/EntityMetaBox.php:482
+msgid "chosen manually"
+msgstr ""
+
+#: src/Admin/FactsPage.php:55
+msgid "The fact registry of the site: statements the editors marked in the text — paragraphs and list items of the sections data-ai-block=\"facts\" and elements with data-fact. The status is the one the editor set (confirmed, estimated, disputed), AEG does not set it and does not check the truth. Sources are links and data-source inside the fact, they are not checked. Entities are candidates: entities AEG found in the post and met in the fact text. AEG changes nothing on the site, makes no markup and does not change the Score."
+msgstr ""
+
+#: src/Admin/FactsPage.php:56
+msgid "«Inherited from the block»: the fact has no mark of its own, the status or the data-source is taken from the list or block around it (the nearest mark wins; the status and the source are inherited independently)."
+msgstr ""
+
+#: src/Admin/FactsPage.php:63
+msgid "The facts have not been collected yet."
+msgstr ""
+
+#: src/Admin/FactsPage.php:89
+msgid "The collection was stopped. The last finished snapshot is kept."
+msgstr ""
+
+#: src/Admin/FactsPage.php:98
+msgid "The facts are collected."
+msgstr ""
+
+#. translators: 1: date, 2: posts processed.
+#: src/Admin/FactsPage.php:120
+#, php-format
+msgid "Snapshot: %1$s (UTC); posts processed: %2$d."
+msgstr ""
+
+#. translators: 1: posts processed, 2: posts in all.
+#: src/Admin/FactsPage.php:129
+#, php-format
+msgid "Collecting: %1$d of %2$d posts. The next portion starts by itself; you can close the page and continue later."
+msgstr ""
+
+#: src/Admin/FactsPage.php:139
+msgid "Stop"
+msgstr ""
+
+#: src/Admin/FactsPage.php:148
+msgid "Collect the facts"
+msgstr ""
+
+#: src/Admin/FactsPage.php:149
+msgid "Reads the text of published posts from the database in portions, without opening the pages."
+msgstr ""
+
+#: src/Admin/FactsPage.php:167
+msgid "Posts processed"
+msgstr ""
+
+#: src/Admin/FactsPage.php:168
+msgid "Posts with a section facts"
+msgstr ""
+
+#: src/Admin/FactsPage.php:169
+msgid "Posts with facts"
+msgstr ""
+
+#: src/Admin/FactsPage.php:170
+msgid "Facts (units)"
+msgstr ""
+
+#: src/Admin/FactsPage.php:171
+msgid "Status confirmed"
+msgstr ""
+
+#: src/Admin/FactsPage.php:172
+msgid "Status estimated"
+msgstr ""
+
+#: src/Admin/FactsPage.php:173
+msgid "Status disputed"
+msgstr ""
+
+#: src/Admin/FactsPage.php:174
+msgid "Without status"
+msgstr ""
+
+#: src/Admin/FactsPage.php:175
+msgid "Status not from the vocabulary"
+msgstr ""
+
+#: src/Admin/FactsPage.php:176
+msgid "With a source (link or data-source)"
+msgstr ""
+
+#: src/Admin/FactsPage.php:177
+msgid "With entity candidates"
+msgstr ""
+
+#: src/Admin/FactsPage.php:178
+msgid "Unique entities in facts"
+msgstr ""
+
+#: src/Admin/FactsPage.php:179 src/Admin/FactsPage.php:328
+msgid "Posts that could not be read"
+msgstr ""
+
+#: src/Admin/FactsPage.php:181
+msgid "Summary"
+msgstr ""
+
+#: src/Admin/FactsPage.php:206 src/Admin/FactsPage.php:357
+msgid "without status"
+msgstr ""
+
+#: src/Admin/FactsPage.php:207 src/Admin/FactsPage.php:355
+msgid "not from the vocabulary"
+msgstr ""
+
+#: src/Admin/FactsPage.php:215
+msgid "All entities"
+msgstr ""
+
+#. translators: 1: facts found, 2: page, 3: pages.
+#: src/Admin/FactsPage.php:246
+#, php-format
+msgid "Facts: %1$d; page %2$d of %3$d."
+msgstr ""
+
+#: src/Admin/FactsPage.php:256
+msgid "Fact"
+msgstr ""
+
+#: src/Admin/FactsPage.php:257
+msgid "Section"
+msgstr ""
+
+#: src/Admin/FactsPage.php:258 src/Admin/KnowledgeGraphPage.php:459
+msgid "Sources"
+msgstr ""
+
+#: src/Admin/FactsPage.php:259
+msgid "Entities (candidates)"
+msgstr ""
+
+#. translators: %s: text of the paragraph.
+#: src/Admin/FactsPage.php:271
+#, php-format
+msgid "in the paragraph: %s"
+msgstr ""
+
+#: src/Admin/FactsPage.php:281
+msgid "id"
+msgstr ""
+
+#: src/Admin/FactsPage.php:286 src/Admin/FactsPage.php:300
+msgid "inherited from the block"
+msgstr ""
+
+#: src/Admin/FactsPage.php:299
+msgid "outside"
+msgstr ""
+
+#: src/Admin/FactsPage.php:333
+msgid "the PHP DOM extension is not installed on the server"
+msgstr ""
+
+#: src/Admin/FactsPage.php:335
+msgid "the text could not be parsed as HTML"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:46
+msgid "A diagnosis of the knowledge graph of the whole site: the entities AEG found in the posts, how complete they are and how they are linked. It is not a Score and does not change the Score of posts. AEG merges, deletes and creates nothing here: every finding links to the entity, and the editor decides."
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:57
+msgid "AEG-KNOW-950 — entities without published posts (orphans)"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:57
+msgid "The entity is not linked to any published post or page. If it no longer occurs in the texts, set it to deprecated on its card; if it should be found, add a spelling to the Site Dictionary and run «Find entities in all posts»."
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:58
+msgid "AEG-KNOW-951 — frequent entities without Wikidata"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:58
+msgid "A statistic, not an error: entities in 3 or more posts without a wikidata.org link. Find the item on wikidata.org and add it to the links of the Site Dictionary entry; if there is no item (for example a local term of the editors), mark «Wikidata not expected»."
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:59
+msgid "AEG-KNOW-952 — frequent entities with incomplete data"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:59
+msgid "Entities in 3 or more posts, by type: what is missing in the Site Dictionary entry. The description is shown in the markup where the entity is the main topic."
+msgstr ""
+
+#. translators: 1: entities, 2: findings.
+#: src/Admin/KnowledgeGraphPage.php:88
+#, php-format
+msgid "Audit finished: entities checked — %1$d, findings — %2$d."
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:101
+msgid "Marked «Wikidata not expected». The entity is left out of AEG-KNOW-951 from the next run."
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:104
+msgid "Marked «These are different entities». The pair is left out of AEG-KNOW-954 from the next run."
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:114
+msgid "Marked «Not for the Dictionary». The candidate is left out of AEG-KNOW-955 until its posts double."
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:118
+msgid "Decision removed. It takes effect from the next run."
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:133 src/Admin/SiteAuditPage.php:53
+msgid "The audit has not been run yet."
+msgstr ""
+
+#. translators: 1: date, 2: entities, 3: posts, 4: findings.
+#: src/Admin/KnowledgeGraphPage.php:136
+#, php-format
+msgid "Last run: %1$s (UTC) — entities checked: %2$d, published posts with entities: %3$d, findings: %4$d."
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:144
+msgid "Entities or the Site Dictionary changed after this run: the report may be out of date — run the audit again."
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:149 src/Admin/SiteAuditPage.php:64
+msgid "Run the audit"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:150
+msgid "Reads the AEG tables and the posts in the database, no request to the site."
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:166
+msgid "Active entities (verified / detected)"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:167
+msgid "Linked to published posts"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:168 src/Admin/KnowledgeGraphPage.php:196
+msgid "With Wikidata"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:169
+msgid "Without Wikidata (except «Wikidata not expected»)"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:170
+msgid "With a description"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:171
+msgid "Possible duplicates (AEG-KNOW-953 + 954)"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:172
+msgid "Dictionary candidates (AEG-KNOW-955)"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:175
+msgid "Indicators"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:177
+msgid "Indicator"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:177
+msgid "Now"
+msgstr ""
+
+#. translators: %s: date.
+#: src/Admin/KnowledgeGraphPage.php:179
+#, php-format
+msgid "Previous run (%s)"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:182
+msgid "Previous run"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:194
+msgid "Wikidata by type"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:196
+msgid "Active entities"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:197
+msgid "Share"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:223
+msgid "Summaries"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:226
+msgid "Most frequent entities (posts)"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:233
+msgid "Central entities (other entities in the same posts)"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:264 src/Admin/KnowledgeGraphPage.php:311 src/Admin/KnowledgeGraphPage.php:368 src/Admin/KnowledgeGraphPage.php:453
+msgid "No findings."
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:270
+msgid "Details"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:270 src/Admin/KnowledgeGraphPage.php:317 src/Admin/KnowledgeGraphPage.php:375 src/Admin/KnowledgeGraphPage.php:460
+msgid "State"
+msgstr ""
+
+#. translators: %s: date.
+#: src/Admin/KnowledgeGraphPage.php:278
+#, php-format
+msgid "created %s"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:289 src/Admin/KnowledgeGraphPage.php:638
+msgid "Wikidata not expected"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:308
+msgid "AEG-KNOW-953 — duplicates with the same Wikidata item"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:309
+msgid "Active entities with a link to one and the same Wikidata item: strong candidates for merging. If they are the same, merge them; if not, fix the wrong Wikidata link in the Site Dictionary."
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:316
+msgid "Already merged / deprecated"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:316 src/Admin/KnowledgeGraphPage.php:374 src/Admin/KnowledgeGraphPage.php:460
+msgid "Action"
+msgstr ""
+
+#. translators: %d: number of posts.
+#: src/Admin/KnowledgeGraphPage.php:326 src/Admin/KnowledgeGraphPage.php:385 src/Admin/KnowledgeGraphPage.php:391
+#, php-format
+msgid "posts: %d"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:339
+msgid "Different types: they cannot be merged. Check the type in the Site Dictionary and the Wikidata link."
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:365
+msgid "AEG-KNOW-954 — possible duplicates by name"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:366
+msgid "Pairs of entities with similar names (same words in another order, one name inside the other, or 1–2 letters apart). «Check» — the same type and one more match (a spelling of one is the name of the other, a common link, common posts); «For information» — the names only. Different Wikidata items are never shown as duplicates. Compare the two: if they are the same, merge them; if not, mark «These are different entities»."
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:372
+msgid "Level"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:374
+msgid "Why"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:382
+msgid "Check"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:382
+msgid "For information"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:406 src/Admin/KnowledgeGraphPage.php:640
+msgid "These are different entities"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:425
+msgid "AEG-KNOW-955 — candidates for the Site Dictionary"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:427
+msgid "Names that occur on the site but are not in the Site Dictionary: candidates, not entities. Sources: manual JSON-LD markup in the text of posts (from 1 post) and post titles (from 2 posts). The type is a guess. If it is an entity, add it to the Site Dictionary (or as a spelling of an existing entry) and run «Find entities in all posts»; if not, mark «Not for the Dictionary». AEG creates nothing."
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:430
+msgid "Run the audit to find the candidates."
+msgstr ""
+
+#. translators: %s: error message.
+#: src/Admin/KnowledgeGraphPage.php:435
+#, php-format
+msgid "The candidates could not be found: %s. The rest of the audit is not affected."
+msgstr ""
+
+#. translators: 1: found, 2: shown, 3: hidden by decision, 4: posts with markup, 5: titles.
+#: src/Admin/KnowledgeGraphPage.php:443
+#, php-format
+msgid "Found: %1$d, shown: %2$d, hidden by «Not for the Dictionary»: %3$d. Posts with manual JSON-LD in the text: %4$d; titles checked: %5$d."
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:457
+msgid "Candidate"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:458
+msgid "Type (guess)"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:459
+msgid "Where it occurs"
+msgstr ""
+
+#. translators: %s: spellings.
+#: src/Admin/KnowledgeGraphPage.php:467
+#, php-format
+msgid "forms: %s"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:473
+msgid "A deprecated entity has this name — restore it instead of a new Dictionary entry:"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:479
+msgid "markup"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:479
+msgid "title"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:490
+msgid "only in the markup"
+msgstr ""
+
+#. translators: 1: posts at the decision, 2: date.
+#: src/Admin/KnowledgeGraphPage.php:502
+#, php-format
+msgid "review: new posts (was %1$d on %2$s, «Not for the Dictionary»)"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:511
+msgid "Open the Dictionary"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:515 src/Admin/KnowledgeGraphPage.php:642
+msgid "Not for the Dictionary"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:554
+msgid "Compare and merge"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:566
+msgid "the same words"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:568
+msgid "one name inside the other"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:570
+msgid "1–2 letters apart"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:572
+msgid "a spelling of one is the name of the other"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:574
+msgid "a common link"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:576
+msgid "common posts"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:595
+msgid "Resolved since the previous run"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:613
+msgid "Editor decisions"
+msgstr ""
+
+#. translators: 1: name, 2: posts.
+#: src/Admin/KnowledgeGraphPage.php:621
+#, php-format
+msgid "%1$s (posts: %2$d)"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:652
+msgid "Remove"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:684
+msgid "new"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:686
+msgid "kept"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:701
+msgid "description"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:703
+msgid "definition"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:705
+msgid "links (sameAs)"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:707
+msgid "organization type"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:709
+msgid "place type"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:711
+msgid "country code"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:713
+msgid "coordinates or parent place"
+msgstr ""
+
+#: src/Admin/KnowledgeGraphPage.php:715
+msgid "kind of object"
+msgstr ""
+
+#: src/Admin/RepairActionHandler.php:103
+msgid "Invalid repair preview request."
+msgstr ""
+
+#: src/Admin/RepairActionHandler.php:108
+msgid "Nonce verification failed."
+msgstr ""
+
+#: src/Admin/RepairActionHandler.php:113
+msgid "No repair proposal for this rule."
+msgstr ""
+
+#: src/Admin/SiteAuditPage.php:49
+msgid "Checks of the whole site for AI systems. It is not a Score and does not change the Score of posts. AEG changes nothing here — not robots.txt, not the site settings, not the posts: every finding shows what it is based on, and the owner decides."
+msgstr ""
+
+#. translators: 1: date, 2: previous date.
+#: src/Admin/SiteAuditPage.php:56
+#, php-format
+msgid "Last run: %1$s (UTC); previous: %2$s."
+msgstr ""
+
+#: src/Admin/SiteAuditPage.php:65
+msgid "Reads robots.txt and llms.txt of the site; only when there is no llms.txt file in the site root, its address on the site is opened."
+msgstr ""
+
+#: src/Admin/SiteAuditPage.php:91
+msgid "The audit is already running. Wait a minute and open the page again."
+msgstr ""
+
+#: src/Admin/SiteAuditPage.php:94
+msgid "Audit finished."
+msgstr ""
+
+#: src/Admin/SiteAuditPage.php:107
+msgid "AEG-AI-400 — access of AI bots in robots.txt"
+msgstr ""
+
+#: src/Admin/SiteAuditPage.php:108
+msgid "What robots.txt allows to AI bots. A bot with its own User-agent group reads only that group; a bot without one follows the group «*». Allowed in robots.txt does not mean the bot visits the site. A finding only when a bot of AI search is closed for the whole site (the site is not quoted in AI search answers); closed training bots are the owner’s choice and are shown as information. AEG does not change robots.txt."
+msgstr ""
+
+#: src/Admin/SiteAuditPage.php:111
+msgid "robots.txt could not be read."
+msgstr ""
+
+#: src/Admin/SiteAuditPage.php:115
+msgid "the robots.txt file in the site root"
+msgstr ""
+
+#: src/Admin/SiteAuditPage.php:115
+msgid "the virtual robots.txt of WordPress (there is no file in the site root)"
+msgstr ""
+
+#. translators: 1: source, 2: size, 3: groups, 4: list version.
+#: src/Admin/SiteAuditPage.php:117
+#, php-format
+msgid "Source: %1$s; size: %2$d bytes; User-agent groups: %3$d; list of bots: %4$s."
+msgstr ""
+
+#: src/Admin/SiteAuditPage.php:125
+msgid "The file is longer than 500 KB: only the beginning was read, as search engines do."
+msgstr ""
+
+#: src/Admin/SiteAuditPage.php:136
+msgid "Bot"
+msgstr ""
+
+#: src/Admin/SiteAuditPage.php:137
+msgid "Group"
+msgstr ""
+
+#: src/Admin/SiteAuditPage.php:138
+msgid "Based on (line of robots.txt)"
+msgstr ""
+
+#: src/Admin/SiteAuditPage.php:165
+msgid "the structure is right"
+msgstr ""
+
+#: src/Admin/SiteAuditPage.php:166
+msgid "the structure has a remark"
+msgstr ""
+
+#: src/Admin/SiteAuditPage.php:167
+msgid "not applicable: there is no llms.txt"
+msgstr ""
+
+#: src/Admin/SiteAuditPage.php:168
+msgid "could not be checked"
+msgstr ""
+
+#: src/Admin/SiteAuditPage.php:170
+msgid "AEG-AGENT-502 — llms.txt"
+msgstr ""
+
+#: src/Admin/SiteAuditPage.php:171
+msgid "llms.txt is an optional file for AI systems: a Markdown list of the main pages of the site. Only the structure is checked: the first non-empty line is a level-1 heading «# …» and there are Markdown links «[text](address)»; the content is not judged. No file is not an error. A notice, it does not change the Score. AEG does not create or change llms.txt."
+msgstr ""
+
+#: src/Admin/SiteAuditPage.php:174
+msgid "Run the audit again to check llms.txt."
+msgstr ""
+
+#: src/Admin/SiteAuditPage.php:179
+msgid "the llms.txt file in the site root"
+msgstr ""
+
+#. translators: %s: address.
+#: src/Admin/SiteAuditPage.php:181
+#, php-format
+msgid "the address %s (there is no file in the site root)"
+msgstr ""
+
+#: src/Admin/SiteAuditPage.php:185 templates/validator-report.php:293
+msgid "Source"
+msgstr ""
+
+#: src/Admin/SiteAuditPage.php:188
+msgid "Error"
+msgstr ""
+
+#: src/Admin/SiteAuditPage.php:188
+msgid "the file exists but cannot be read"
+msgstr ""
+
+#: src/Admin/SiteAuditPage.php:190
+msgid "Answer"
+msgstr ""
+
+#: src/Admin/SiteAuditPage.php:191
+msgid "the address answers with a web page, not with llms.txt"
+msgstr ""
+
+#. translators: %d: HTTP status. */
+				: sprintf(__('HTTP %d — no file', 'aeg-for-wordpress'), (int) ($llms['http'] ?? 0)) ];
+		} else {
+			$h1 = $llms['h1'] ?? null;
+			$rows[] = [ __('Heading «#» in the first line', 'aeg-for-wordpress'), null !== $h1
+				? '✓ ' . (string) $h1
+				/* translators: %s: first line. */
+				: '✗ ' . sprintf(__('the first line is: %s', 'aeg-for-wordpress'), '' !== (string) ($llms['first_line'] ?? '') ? (string) $llms['first_line'] : '—') ];
+			$rows[] = [ __('Markdown links', 'aeg-for-wordpress'), ((int) ($llms['links'] ?? 0) > 0 ? '✓ ' : '✗ ') . (string) (int) ($llms['links'] ?? 0) ];
+			$rows[] = [ __('Size', 'aeg-for-wordpress'), sprintf(
+				/* translators: 1: bytes, 2: lines.
+#: src/Admin/SiteAuditPage.php:192
+#, php-format
+msgid "%1$d bytes, %2$d lines with text"
+msgstr ""
+
+#: src/Admin/SiteAuditPage.php:207
+msgid "Generator"
+msgstr ""
+
+#. translators: %s: generator. */
+				? sprintf(__('%s (as written in the file)', 'aeg-for-wordpress'), (string) $llms['generator'])
+				: __('not stated in the file', 'aeg-for-wordpress') ];
+		}
+
+		echo '<table class="widefat striped" style="max-width: 900px;"><tbody>';
+		foreach ($rows as [ $label, $value ]) {
+			echo '<tr><th style="width: 260px;">' . esc_html((string) $label) . '</th><td>' . esc_html((string) $value) . '</td></tr>';
+		}
+		echo '</tbody></table>';
+	}
+
+	/**
+	 * Manual markup summary: SCHEMA-012, TECH-021, TECH-022 from the last bulk
+	 * run of the Validator.
+	 *
+	 * @param array<string, mixed>|null $markup Summary (null: report of an older run).
+	 *
+	 * @return void
+	 */
+	private static function renderMarkup(?array $markup): void
+	{
+		echo '<h2>' . esc_html__('Manual markup on the site — summary of the bulk check', 'aeg-for-wordpress') . '</h2>';
+		echo '<p class="description">' . esc_html__('Results of the last bulk check of the Validator for three rules: AEG-SCHEMA-012 (two article nodes on a page), AEG-TECH-021 (additional markup repeats the fields of the AEG article), AEG-TECH-022 (manual nodes: what AEG already gives, what AEG did not find). The numbers are pages; what exactly is on a page — in its report. Pages are not opened again here, and the bulk check is not started from here. Not a rule of its own: no conclusions beyond these three rules, the Score is not changed.', 'aeg-for-wordpress') . '</p>';
+
+		if (null === $markup) {
+			echo '<p>' . esc_html__('Run the audit again to see the summary.', 'aeg-for-wordpress') . '</p>';
+			return;
+		}
+		$validator = admin_url('admin.php?page=' . ValidatorReportPage::PAGE_SLUG);
+		if ('ok' !== ($markup['status'] ?? '')) {
+			echo '<p><strong>' . esc_html__('No data: the bulk check of the Validator has not been run yet.', 'aeg-for-wordpress') . '</strong> <a href="' . esc_url($validator) . '">'
+				. esc_html__('Open the Validator', 'aeg-for-wordpress') . '</a></p>';
+			return;
+		}
+
+		$scanned = (int) ($markup['scanned'] ?? 0);
+		echo '<p>' . esc_html(sprintf(
+			/* translators: 1: date, 2: posts checked, 3: posts without these remarks.
+#: src/Admin/SiteAuditPage.php:208
+#, php-format
+msgid "Bulk check: %1$s (UTC); posts checked: %2$d; without remarks of these three rules: %3$d."
+msgstr ""
+
+#: src/Admin/SiteAuditPage.php:251
+msgid "Open the Validator"
+msgstr ""
+
+#. translators: %d: number of posts.
+#: src/Admin/SiteAuditPage.php:254
+#, php-format
+msgid "Posts changed or published after the bulk check: %d — for them the summary may be out of date. Run the bulk check in the Validator again to update it."
+msgstr ""
+
+#: src/Admin/SiteAuditPage.php:261
+msgid "two article nodes on a page"
+msgstr ""
+
+#: src/Admin/SiteAuditPage.php:262
+msgid "additional markup repeats the AEG article"
+msgstr ""
+
+#: src/Admin/SiteAuditPage.php:263
+msgid "manual nodes: already given by AEG / not found by AEG"
+msgstr ""
+
+#: src/Admin/SiteAuditPage.php:265
+msgid "Rule"
+msgstr ""
+
+#: src/Admin/SiteAuditPage.php:266
+msgid "Pages"
+msgstr ""
+
+#: src/Admin/SiteAuditPage.php:266
+msgid "Pages (report of each)"
+msgstr ""
+
+#. translators: %d: number of pages.
+#: src/Admin/SiteAuditPage.php:279
+#, php-format
+msgid "Show / hide the pages (%d)"
+msgstr ""
+
+#. translators: %d: number of pages.
+#: src/Admin/SiteAuditPage.php:283
+#, php-format
+msgid "and %d more — see the Validator"
+msgstr ""
+
+#: src/Admin/SiteAuditPage.php:305
+msgid "No group for this bot and no group «*»: everything is allowed."
+msgstr ""
+
+#: src/Admin/SiteAuditPage.php:311
+msgid "The root «/»:"
+msgstr ""
+
+#: src/Admin/SiteAuditPage.php:313
+msgid "The root «/»: no rule matches, so it is allowed."
+msgstr ""
+
+#. translators: %d: number of rules.
+#: src/Admin/SiteAuditPage.php:325
+#, php-format
+msgid "Disallowed paths: %d"
+msgstr ""
+
+#: src/Admin/SiteAuditPage.php:358
+#, php-format
+msgid "own (User-agent, line %s)"
+msgstr ""
+
+#: src/Admin/SiteAuditPage.php:361
+#, php-format
+msgid "«*» — no own group (User-agent: *, line %s)"
+msgstr ""
+
+#: src/Admin/SiteAuditPage.php:376
+msgid "closed: the whole site"
+msgstr ""
+
+#: src/Admin/SiteAuditPage.php:378
+msgid "allowed, some paths closed"
+msgstr ""
+
+#: src/Admin/SiteAuditPage.php:380
+msgid "allowed"
+msgstr ""
+
+#: src/Admin/SiteAuditPage.php:393
+msgid "AI search and answers — a closed bot is a finding"
+msgstr ""
+
+#: src/Admin/SiteAuditPage.php:395
+msgid "Model training — information, the owner’s choice"
+msgstr ""
+
+#: src/Admin/SiteAuditPage.php:397
+msgid "Training control tokens (not crawlers) — information"
+msgstr ""
+
+#: src/Admin/SiteAuditPage.php:410
+msgid "an AI search bot is closed for the whole site"
+msgstr ""
+
+#: src/Admin/SiteAuditPage.php:412
+msgid "AI search bots are not closed"
+msgstr ""
+
+#: src/Admin/SiteAuditPage.php:414
+msgid "not applicable"
+msgstr ""
+
+#: src/Admin/SiteIdentityPage.php:69
+msgid "Organization and website"
+msgstr ""
+
+#: src/Admin/SiteIdentityPage.php:71
+msgid "Article types"
+msgstr ""
+
+#: src/Admin/SiteIdentityPage.php:82
+msgid "The organization that publishes this site: in the markup it is the publisher of every article. Every field is optional: an empty field takes the value shown under it."
+msgstr ""
+
+#: src/Admin/SiteIdentityPage.php:86
+msgid "Yoast SEO is active: leave the fields empty, and AEG takes the same values as Yoast, so the two markup blocks agree."
+msgstr ""
+
+#: src/Admin/SiteIdentityPage.php:93
+msgid "Organization (publisher)"
+msgstr ""
+
+#: src/Admin/SiteIdentityPage.php:95 src/Admin/SiteIdentityPage.php:228
+msgid "Organization name"
+msgstr ""
+
+#: src/Admin/SiteIdentityPage.php:96 src/Admin/SiteIdentityPage.php:229
+msgid "Other name of the organization"
+msgstr ""
+
+#: src/Admin/SiteIdentityPage.php:101
+msgid "A square image of at least 112×112 pixels: Media → open the image → Copy URL."
+msgstr ""
+
+#: src/Admin/SiteIdentityPage.php:107 src/Admin/SiteIdentityPage.php:232
+msgid "Links to the organization pages"
+msgstr ""
+
+#: src/Admin/SiteIdentityPage.php:109
+msgid "One link per line: pages of this very organization — social networks, Wikipedia, Wikidata."
+msgstr ""
+
+#: src/Admin/SiteIdentityPage.php:114
+msgid "Website"
+msgstr ""
+
+#: src/Admin/SiteIdentityPage.php:116 src/Admin/SiteIdentityPage.php:233
+msgid "Website name"
+msgstr ""
+
+#: src/Admin/SiteIdentityPage.php:117 src/Admin/SiteIdentityPage.php:234
+msgid "Other name of the website"
+msgstr ""
+
+#: src/Admin/SiteIdentityPage.php:177
+#, php-format
+msgid "Links: not valid addresses — %s."
+msgstr ""
+
+#: src/Admin/SiteIdentityPage.php:187
+msgid "Settings not saved. Fix the fields and save again: what you entered is kept in the form."
+msgstr ""
+
+#: src/Admin/SiteIdentityPage.php:210
+msgid "Settings saved. The markup of all pages is refreshed the next time they are opened."
+msgstr ""
+
+#: src/Admin/SiteIdentityPage.php:226
+msgid "Now in the markup"
+msgstr ""
+
+#: src/Admin/SiteIdentityPage.php:230
+msgid "Site address"
+msgstr ""
+
+#: src/Admin/SiteIdentityPage.php:301
+msgid "If empty: not set."
+msgstr ""
+
+#: src/Admin/SiteIdentityPage.php:305
+#, php-format
+msgid "If empty: %1$s (%2$s)."
+msgstr ""
+
+#: src/Admin/SiteIdentityPage.php:319
+msgid "this page"
+msgstr ""
+
+#: src/Admin/SiteIdentityPage.php:321
+msgid "Yoast SEO settings"
+msgstr ""
+
+#: src/Admin/SiteIdentityPage.php:323
+msgid "WordPress settings"
+msgstr ""
+
+#. translators: %d: post ID.
+#: src/Admin/ValidatorReportPage.php:64
+#, php-format
+msgid "there is no post or page with ID %d on this site."
+msgstr ""
+
+#: src/Admin/ValidatorReportPage.php:128 templates/validator-report.php:62
+msgid "AEG Validator"
+msgstr ""
+
+#: src/Admin/ValidatorReportPage.php:129
+msgid "Template missing: templates/validator-report.php"
+msgstr ""
+
+#. translators: 1: old name, 2: new name.
+#: src/Entity/DictionaryRename.php:71
+#, php-format
+msgid "The entity \"%1$s\" is renamed to \"%2$s\": its links to posts, description, links and roles in posts are kept. Clear the page cache so that visitors see the new name."
+msgstr ""
+
+#. translators: 1: old name, 2: new name.
+#: src/Entity/DictionaryRename.php:110
+#, php-format
+msgid "The entity \"%1$s\" is merged into \"%2$s\", which already existed: links to posts and roles in posts moved to it, the old one is marked as merged. Clear the page cache so that visitors see the new name."
+msgstr ""
+
+#. translators: 1: old name, 2: new name.
+#: src/Entity/DictionaryRename.php:139
+#, php-format
+msgid "The entity \"%1$s\" could not be renamed to \"%2$s\" automatically. After \"Find entities in all posts\" merge them in AEG → Entities (Merge)."
+msgstr ""
+
+#: src/Entity/EntityService.php:166
+msgid "Detected"
+msgstr ""
+
+#: src/Entity/EntityService.php:167
+msgid "Proposed"
+msgstr ""
+
+#: src/Entity/EntityService.php:168
+msgid "Verified"
+msgstr ""
+
+#: src/Entity/EntityService.php:170
+msgid "Merged"
+msgstr ""
+
+#. translators: %s: node ID, %d: number of occurrences.
+#: src/Graph/GraphValidator.php:87
+#, php-format
+msgid "Duplicate node_id \"%s\" (%d occurrences)."
+msgstr ""
+
+#. translators: %s: node ID.
+#: src/Graph/GraphValidator.php:98
+#, php-format
+msgid "Missing Article system node \"%s\"."
+msgstr ""
+
+#. translators: %d: edge number, %s: node ID.
+#: src/Graph/GraphValidator.php:112
+#, php-format
+msgid "Edge #%d source \"%s\" not present in nodes."
+msgstr ""
+
+#. translators: %d: edge number, %s: node ID.
+#: src/Graph/GraphValidator.php:119
+#, php-format
+msgid "Edge #%d target \"%s\" not present in nodes."
+msgstr ""
+
+#. translators: %s: edge key, %d: number of occurrences.
+#: src/Graph/GraphValidator.php:134
+#, php-format
+msgid "Duplicate edge \"%s\" (%d occurrences)."
+msgstr ""
+
+#. translators: %s: node ID.
+#: src/Graph/GraphValidator.php:149
+#, php-format
+msgid "Node \"%s\" has no edges."
+msgstr ""
+
+#. translators: first %s: node ID, second %s: entity status code.
+#: src/Graph/GraphValidator.php:161
+#, php-format
+msgid "Entity node \"%s\" carries excluded status \"%s\"."
+msgstr ""
+
+#. translators: first %s: node ID, second %s: type, third %s: category.
+#: src/Graph/GraphValidator.php:172
+#, php-format
+msgid "Node \"%s\" type \"%s\" not consistent with category \"%s\"."
+msgstr ""
+
+#. translators: %s: node ID.
+#: src/Graph/GraphValidator.php:181
+#, php-format
+msgid "Node \"%s\" provenance source is empty."
+msgstr ""
+
+#. translators: %s: node ID.
+#: src/Graph/GraphValidator.php:187
+#, php-format
+msgid "Node \"%s\" provenance source is generic \"detected\"."
+msgstr ""
+
+#. translators: %d: edge number, %s: edge type.
+#: src/Graph/GraphValidator.php:199
+#, php-format
+msgid "Edge #%d type \"%s\" not in controlled dictionary."
+msgstr ""
+
+#. translators: %d: edge number.
+#: src/Graph/GraphValidator.php:208
+#, php-format
+msgid "Edge #%d provenance source is empty."
+msgstr ""
+
+#. translators: %d: edge number.
+#: src/Graph/GraphValidator.php:214
+#, php-format
+msgid "Edge #%d provenance source is generic \"detected\"."
+msgstr ""
+
+#: src/Repair/RepairEngine.php:23 src/Repair/Strategies/ManualStrategy.php:90
+msgid "Manual repair required:"
+msgstr ""
+
+#: src/Repair/RepairResult.php:18
+msgid "Applied"
+msgstr ""
+
+#: src/Repair/RepairResult.php:19
+msgid "Preview only"
+msgstr ""
+
+#: src/Repair/RepairResult.php:20
+msgid "Manual repair"
+msgstr ""
+
+#: src/Repair/RepairResult.php:21
+msgid "Failed"
+msgstr ""
+
+#: src/Repair/RepairResult.php:22
+msgid "Skipped"
+msgstr ""
+
+#: src/Repair/RepairUi.php:63
+msgid "Entity Browser"
+msgstr ""
+
+#: src/Repair/RepairUi.php:68
+msgid "Edit post"
+msgstr ""
+
+#: src/Repair/RepairUi.php:81
+msgid "Preview"
+msgstr ""
+
+#: src/Repair/RepairUi.php:82
+msgid "Apply"
+msgstr ""
+
+#: src/Repair/RepairUi.php:132
+msgid "AEG Repair"
+msgstr ""
+
+#: src/Repair/Strategies/AssistedStrategy.php:25
+msgid "Repair applied successfully."
+msgstr ""
+
+#: src/Repair/Strategies/AssistedStrategy.php:28 src/Repair/Strategies/AutoStrategy.php:28
+msgid "Repair failed:"
+msgstr ""
+
+#: src/Repair/Strategies/AutoStrategy.php:25
+msgid "Auto repair applied."
+msgstr ""
+
+#: src/Repair/Strategies/CanonicalUrlStrategy.php:31 src/Repair/Strategies/SingleH1Strategy.php:31
+msgid "Preview unavailable: post context missing."
+msgstr ""
+
+#: src/Repair/Strategies/CanonicalUrlStrategy.php:36
+msgid "Preview unavailable: permalink not available."
+msgstr ""
+
+#: src/Repair/Strategies/CanonicalUrlStrategy.php:39
+msgid "Proposed canonical URL:"
+msgstr ""
+
+#: src/Repair/Strategies/HeadingHierarchyStrategy.php:47 src/Repair/Strategies/SingleH1Strategy.php:36
+msgid "Preview unavailable: post not found."
+msgstr ""
+
+#: src/Repair/Strategies/HeadingHierarchyStrategy.php:51
+msgid "Rollback safety missing: enable WP_POST_REVISIONS to allow this repair."
+msgstr ""
+
+#: src/Repair/Strategies/HeadingHierarchyStrategy.php:56
+msgid "No repair needed: heading hierarchy already valid."
+msgstr ""
+
+#: src/Repair/Strategies/HeadingHierarchyStrategy.php:59
+msgid "Proposed changes (post_content only):"
+msgstr ""
+
+#. translators: 1: heading index, 2: from level, 3: to level, 4: excerpt.
+#: src/Repair/Strategies/HeadingHierarchyStrategy.php:63
+#, php-format
+msgid "heading #%1$d: h%2$d → h%3$d — \"%4$s\""
+msgstr ""
+
+#: src/Repair/Strategies/HeadingHierarchyStrategy.php:72
+msgid "Rollback: WordPress Revisions UI."
+msgstr ""
+
+#. translators: %s: repair class of the rule.
+#: src/Repair/Strategies/ManualStrategy.php:91
+#, php-format
+msgid "Automated repair is not available yet (Repair Class: %s); follow the instruction:"
+msgstr ""
+
+#: src/Repair/Strategies/SingleH1Strategy.php:44
+msgid "No repair needed: 0 or 1 H1 found."
+msgstr ""
+
+#. translators: %d: number of H1 headings in the post.
+#: src/Repair/Strategies/SingleH1Strategy.php:47
+#, php-format
+msgid "Found %d H1 headings. Proposed changes:"
+msgstr ""
+
+#: src/Schema/SchemaValidator.php:109
+msgid "SchemaDocument is empty or @context mismatch"
+msgstr ""
+
+#: src/Schema/SchemaValidator.php:125
+msgid "No SchemaNode with @type found"
+msgstr ""
+
+#. translators: %s: node @id.
+#: src/Schema/SchemaValidator.php:139
+#, php-format
+msgid "Duplicate @id: %s"
+msgstr ""
+
+#. translators: first %s: property name, second %s: referenced @id.
+#: src/Schema/SchemaValidator.php:161
+#, php-format
+msgid "Dangling reference: %s → %s"
+msgstr ""
+
+#. translators: %s: referenced @id.
+#: src/Schema/SchemaValidator.php:168
+#, php-format
+msgid "mainEntity target missing in nodes: %s"
+msgstr ""
+
+#. translators: first %s: property name, second %s: @id.
+#: src/Schema/SchemaValidator.php:181
+#, php-format
+msgid "Duplicate @id in %s: %s"
+msgstr ""
+
+#. translators: %s: referenced @id.
+#: src/Schema/SchemaValidator.php:201
+#, php-format
+msgid "Dangling reference: breadcrumb.itemListElement.item → %s"
+msgstr ""
+
+#. translators: %s: URL or value type.
+#: src/Schema/SchemaValidator.php:216
+#, php-format
+msgid "Invalid sameAs URL: %s"
+msgstr ""
+
+#: src/Schema/SchemaValidator.php:241
+msgid "Article node missing in document"
+msgstr ""
+
+#. translators: %s: list of missing fields.
+#: src/Schema/SchemaValidator.php:258
+#, php-format
+msgid "Article missing blocking fields: %s"
+msgstr ""
+
+#. translators: %s: list of missing fields.
+#: src/Schema/SchemaValidator.php:272
+#, php-format
+msgid "Article missing recommended fields: %s"
+msgstr ""
+
+#: src/Schema/SchemaValidator.php:296
+msgid "about is empty while entity nodes exist (default mentions)"
+msgstr ""
+
+#. translators: %s: node @id.
+#: src/Schema/SchemaValidator.php:319
+#, php-format
+msgid "Unpublishable entity node in SchemaDocument: %s"
+msgstr ""
+
+#: src/Support/ArticleType.php:227
+msgid "News (NewsArticle)"
+msgstr ""
+
+#: src/Support/ArticleType.php:229
+msgid "Blog post (BlogPosting)"
+msgstr ""
+
+#: src/Support/ArticleType.php:231
+msgid "Article (Article)"
+msgstr ""
+
+#. translators: %d: maximum number of characters.
+#: src/Support/SchemaExtra.php:181
+#, php-format
+msgid "Additional markup: too long (up to %d characters)."
+msgstr ""
+
+#. translators: %s: technical reason from the JSON parser.
+#: src/Support/SchemaExtra.php:192
+#, php-format
+msgid "Additional markup: the JSON is not valid (%s). Check the quotes, commas and braces."
+msgstr ""
+
+#: src/Support/SchemaExtra.php:196
+msgid "Additional markup: an object in curly braces {…} is expected."
+msgstr ""
+
+#. translators: %s: property name.
+#: src/Support/SchemaExtra.php:206
+#, php-format
+msgid "Additional markup: \"%s\" is not used here — price, rating and reviews belong to the product page of a shop (WooCommerce, the SEO plugin)."
+msgstr ""
+
+#: src/Support/SchemaExtra.php:213 src/Support/SchemaExtra.php:334
+msgid "Additional markup: \"@id\", \"@type\" and \"@context\" are set by AEG. Name a related object instead: {\"@type\": \"Person\", \"name\": \"…\"}."
+msgstr ""
+
+#. translators: %s: property name.
+#: src/Support/SchemaExtra.php:218
+#, php-format
+msgid "Additional markup: \"%s\" is filled by its own field or by AEG — use that field."
+msgstr ""
+
+#. translators: 1: property name, 2: Schema.org type, 3: allowed properties.
+#: src/Support/SchemaExtra.php:226
+#, php-format
+msgid "Additional markup: \"%1$s\" does not fit the type %2$s. Allowed: %3$s."
+msgstr ""
+
+#. translators: %d: maximum nesting.
+#: src/Support/SchemaExtra.php:300
+#, php-format
+msgid "Additional markup: nesting deeper than %d levels is not kept."
+msgstr ""
+
+#. translators: 1: nested type, 2: allowed types.
+#: src/Support/SchemaExtra.php:323
+#, php-format
+msgid "Additional markup: nested type \"%1$s\" is not supported. Allowed: %2$s."
+msgstr ""
+
+#: src/Validator/Html/AiBlockValidator.php:56
+msgid "no data-ai-block sections in the post content"
+msgstr ""
+
+#. translators: %s: content of the robots meta tag.
+#: src/Validator/Html/CanonicalUrlValidator.php:54
+#, php-format
+msgid "page is closed from indexing (meta %s); canonical not required"
+msgstr ""
+
+#: src/Validator/Html/DataFactValidator.php:60
+msgid "no data-fact in the post content"
+msgstr ""
+
+#: src/Validator/Html/HeadingDepthValidator.php:48
+msgid "empty post content"
+msgstr ""
+
+#: src/Validator/Html/HeadingHierarchyValidator.php:50
+msgid "empty post_content"
+msgstr ""
+
+#: src/Validator/Html/HeadingHierarchyValidator.php:60
+msgid "no headings in post_content (hierarchy vacuously valid)"
+msgstr ""
+
+#. translators: %d: heading level.
+#: src/Validator/Html/HeadingHierarchyValidator.php:72
+#, php-format
+msgid "first heading in content is h%d (expected h2)"
+msgstr ""
+
+#. translators: first %d: previous heading level, second %d: next heading level.
+#: src/Validator/Html/HeadingHierarchyValidator.php:83
+#, php-format
+msgid "heading level skipped in content: h%d followed by h%d"
+msgstr ""
+
+#. translators: %d: number of headings in the post content.
+#: src/Validator/Html/HeadingHierarchyValidator.php:92
+#, php-format
+msgid "heading hierarchy valid across %d content headings"
+msgstr ""
+
+#: src/Validator/Html/ImageAltTextValidator.php:66 src/Validator/Html/MaxImagePreviewValidator.php:50 src/Validator/Html/MetaDescriptionValidator.php:50 src/Validator/Html/SocialPreviewValidator.php:55
+#: src/Validator/Html/SpeakableSelectorValidator.php:52 src/Validator/Schema/ArticleMandatoryFieldsValidator.php:49 src/Validator/Schema/DateParityValidator.php:76 src/Validator/Schema/DescriptionParityValidator.php:54
+#: src/Validator/Schema/ExtensionBaseDupValidator.php:79 src/Validator/Schema/ImageConsistencyValidator.php:50 src/Validator/Schema/ImageWidthValidator.php:50 src/Validator/Schema/MainEntityConflictValidator.php:52
+#: src/Validator/Schema/ManualMarkupValidator.php:88 src/Validator/Schema/ProductSchemaValidator.php:50
+msgid "rendered HTML not available"
+msgstr ""
+
+#: src/Validator/Html/ImageAltTextValidator.php:109
+msgid "no significant images (featured image or images in post content) found"
+msgstr ""
+
+#. translators: %d: number of significant images.
+#: src/Validator/Html/ImageAltTextValidator.php:129
+#, php-format
+msgid "all %d significant image(s) have non-empty alt attribute"
+msgstr ""
+
+#. translators: %d: number of images, %s: list of image files.
+#: src/Validator/Html/ImageAltTextValidator.php:139
+#, php-format
+msgid "%d significant image(s) have empty or missing alt attribute: %s"
+msgstr ""
+
+#: src/Validator/Html/LeadPlacementValidator.php:62
+msgid "no lead section in the post content"
+msgstr ""
+
+#: src/Validator/Html/MetaDescriptionValidator.php:65
+msgid "meta description missing"
+msgstr ""
+
+#. translators: %d: length of the meta description in characters.
+#: src/Validator/Html/MetaDescriptionValidator.php:88
+#, php-format
+msgid "meta description present (%d characters)"
+msgstr ""
+
+#: src/Validator/Html/SocialPreviewValidator.php:78
+msgid "Twitter Card meta tags present (twitter:card, title, description, image)"
+msgstr ""
+
+#: src/Validator/Html/SocialPreviewValidator.php:86
+msgid "Open Graph meta tags present (og:title, og:description, og:image); used as fallback by most messengers"
+msgstr ""
+
+#: src/Validator/Html/SocialPreviewValidator.php:93
+msgid "title (twitter:title or og:title)"
+msgstr ""
+
+#: src/Validator/Html/SocialPreviewValidator.php:96
+msgid "description (twitter:description or og:description)"
+msgstr ""
+
+#: src/Validator/Html/SocialPreviewValidator.php:99
+msgid "image (twitter:image or og:image)"
+msgstr ""
+
+#: src/Validator/Html/SocialPreviewValidator.php:102
+msgid "twitter:card type"
+msgstr ""
+
+#. translators: %s: list of missing tags.
+#: src/Validator/Html/SocialPreviewValidator.php:109
+#, php-format
+msgid "Social preview tags incomplete: missing %s"
+msgstr ""
+
+#: src/Validator/Html/SpeakableSelectorValidator.php:58
+msgid "no speakable cssSelector in JSON-LD"
+msgstr ""
+
+#. translators: %s: list of selectors.
+#: src/Validator/Html/SpeakableSelectorValidator.php:91
+#, php-format
+msgid "speakable selectors not evaluated: %s"
+msgstr ""
+
+#. translators: %d: post ID.
+#: src/Validator/ReportAggregator.php:63
+#, php-format
+msgid "Publication Graph unavailable for post %d"
+msgstr ""
+
+#: src/Validator/ReportAggregator.php:201
+msgid "schema leg skipped: SchemaDocumentComposer contract not available"
+msgstr ""
+
+#. translators: %s: error message.
+#: src/Validator/ReportAggregator.php:215
+#, php-format
+msgid "schema leg failed: %s"
+msgstr ""
+
+#: src/Validator/ReportAggregator.php:220
+msgid "schema leg skipped: composer returned non-SchemaDocument"
+msgstr ""
+
+#: src/Validator/Schema/ArticleMandatoryFieldsValidator.php:62 src/Validator/Schema/MainEntityConflictValidator.php:65
+msgid "no Article/NewsArticle nodes found in JSON-LD"
+msgstr ""
+
+#. translators: %d: node number, %s: list of missing fields.
+#: src/Validator/Schema/ArticleMandatoryFieldsValidator.php:82
+#, php-format
+msgid "Article #%d missing mandatory fields: %s"
+msgstr ""
+
+#. translators: %d: number of Article nodes.
+#: src/Validator/Schema/ArticleMandatoryFieldsValidator.php:93
+#, php-format
+msgid "all Article nodes contain mandatory fields (%d node(s))"
+msgstr ""
+
+#. translators: %s: page type.
+#: src/Validator/Schema/ArticleSchemaValidator.php:54
+#, php-format
+msgid "page typed %s, not an article"
+msgstr ""
+
+#: src/Validator/Schema/ArticleSchemaValidator.php:67
+msgid "no JSON-LD node of type Article/NewsArticle/BlogPosting"
+msgstr ""
+
+#. translators: %s: article types, %d: number of nodes.
+#: src/Validator/Schema/ArticleSchemaValidator.php:83
+#, php-format
+msgid "article schema present: %s (%d node(s))"
+msgstr ""
+
+#: src/Validator/Schema/ArticleTypeValidator.php:48
+msgid "post or article types not available"
+msgstr ""
+
+#: src/Validator/Schema/ArticleTypeValidator.php:51
+msgid "a page: its type is chosen in the AEG box (Page type)"
+msgstr ""
+
+#: src/Validator/Schema/AuthorProfileValidator.php:53
+msgid "post not available"
+msgstr ""
+
+#: src/Validator/Schema/AuthorSchemaValidator.php:35
+msgid "author or publisher property present"
+msgstr ""
+
+#: src/Validator/Schema/AuthorSchemaValidator.php:43
+msgid "Person or Organization node present (likely author/publisher)"
+msgstr ""
+
+#: src/Validator/Schema/AuthorSchemaValidator.php:51
+msgid "no author, publisher, Person, or Organization schema found"
+msgstr ""
+
+#: src/Validator/Schema/BreadcrumbValidator.php:49
+msgid "JSON-LD BreadcrumbList found but itemListElement empty or missing"
+msgstr ""
+
+#. translators: %d: number of breadcrumb items.
+#: src/Validator/Schema/BreadcrumbValidator.php:55
+#, php-format
+msgid "JSON-LD BreadcrumbList with %d items"
+msgstr ""
+
+#: src/Validator/Schema/BreadcrumbValidator.php:66
+msgid "microdata BreadcrumbList found but no itemprop=itemListElement entries"
+msgstr ""
+
+#. translators: %d: number of breadcrumb items.
+#: src/Validator/Schema/BreadcrumbValidator.php:72
+#, php-format
+msgid "microdata BreadcrumbList with %d itemListElement entries"
+msgstr ""
+
+#: src/Validator/Schema/BreadcrumbValidator.php:81
+msgid "RDFa BreadcrumbList detected"
+msgstr ""
+
+#: src/Validator/Schema/BreadcrumbValidator.php:88
+msgid "no BreadcrumbList schema found in JSON-LD, microdata or RDFa"
+msgstr ""
+
+#: src/Validator/Schema/DateModifiedValidator.php:49
+msgid "article node missing dateModified"
+msgstr ""
+
+#. translators: %s: date value from the markup.
+#: src/Validator/Schema/DateModifiedValidator.php:58
+#, php-format
+msgid "dateModified is not valid ISO 8601: %s"
+msgstr ""
+
+#. translators: %s: date value from the markup.
+#: src/Validator/Schema/DateModifiedValidator.php:65
+#, php-format
+msgid "dateModified present: %s"
+msgstr ""
+
+#: src/Validator/Schema/DateModifiedValidator.php:72
+msgid "no Article-type node in JSON-LD"
+msgstr ""
+
+#: src/Validator/Schema/DateParityValidator.php:85 src/Validator/Schema/ExtensionBaseDupValidator.php:93 src/Validator/Schema/ManualMarkupValidator.php:97
+msgid "AEG article / page node not found in JSON-LD"
+msgstr ""
+
+#: src/Validator/Schema/DateParityValidator.php:90
+msgid "AEG article node has no datePublished"
+msgstr ""
+
+#: src/Validator/Schema/DescriptionParityValidator.php:60
+msgid "no <meta name=\"description\"> on the page"
+msgstr ""
+
+#: src/Validator/Schema/DescriptionParityValidator.php:72
+msgid "no Article/NewsArticle description in JSON-LD"
+msgstr ""
+
+#: src/Validator/Schema/ExtensionBaseDupValidator.php:85
+msgid "single JSON-LD block on the page"
+msgstr ""
+
+#: src/Validator/Schema/ExtensionBaseDupValidator.php:124
+msgid "no content-type nodes in the other JSON-LD blocks (page / site nodes are not checked)"
+msgstr ""
+
+#: src/Validator/Schema/FaqSchemaValidator.php:70
+msgid "no visible FAQ content in post_content"
+msgstr ""
+
+#: src/Validator/Schema/FaqSchemaValidator.php:82
+msgid "visible FAQ content in post_content but no FAQPage JSON-LD"
+msgstr ""
+
+#. translators: %d: node number, %s: reason.
+#: src/Validator/Schema/FaqSchemaValidator.php:92
+#, php-format
+msgid "FAQPage #%d invalid: %s"
+msgstr ""
+
+#. translators: %d: number of FAQPage nodes.
+#: src/Validator/Schema/FaqSchemaValidator.php:100
+#, php-format
+msgid "valid FAQPage schema (%d node(s))"
+msgstr ""
+
+#: src/Validator/Schema/FaqSchemaValidator.php:115
+msgid "mainEntity missing or empty"
+msgstr ""
+
+#. translators: %d: item index.
+#: src/Validator/Schema/FaqSchemaValidator.php:122
+#, php-format
+msgid "mainEntity[%d] is not a Question"
+msgstr ""
+
+#. translators: %d: item index.
+#: src/Validator/Schema/FaqSchemaValidator.php:125
+#, php-format
+msgid "mainEntity[%d] name empty"
+msgstr ""
+
+#. translators: %d: item index.
+#: src/Validator/Schema/FaqSchemaValidator.php:141
+#, php-format
+msgid "mainEntity[%d] acceptedAnswer.text missing or empty"
+msgstr ""
+
+#: src/Validator/Schema/MainEntityConflictValidator.php:109
+msgid "Single Article node present (no conflict)"
+msgstr ""
+
+#: src/Validator/Schema/ProductSchemaValidator.php:63
+msgid "no Product nodes found in JSON-LD"
+msgstr ""
+
+#. translators: %d: node number, %s: reason.
+#: src/Validator/Schema/ProductSchemaValidator.php:74
+#, php-format
+msgid "Product #%d invalid: %s"
+msgstr ""
+
+#. translators: %d: number of Product nodes.
+#: src/Validator/Schema/ProductSchemaValidator.php:82
+#, php-format
+msgid "all Product nodes valid (%d node(s))"
+msgstr ""
+
+#: src/Validator/Schema/ProductSchemaValidator.php:102
+msgid "name missing or empty"
+msgstr ""
+
+#: src/Validator/Schema/ProductSchemaValidator.php:107
+msgid "offers missing"
+msgstr ""
+
+#. translators: %d: offer index.
+#: src/Validator/Schema/ProductSchemaValidator.php:113
+#, php-format
+msgid "offers[%d] is not an object"
+msgstr ""
+
+#. translators: %d: offer index.
+#: src/Validator/Schema/ProductSchemaValidator.php:118
+#, php-format
+msgid "offers[%d].price missing or invalid"
+msgstr ""
+
+#. translators: %d: offer index.
+#: src/Validator/Schema/ProductSchemaValidator.php:123
+#, php-format
+msgid "offers[%d].priceCurrency missing or empty"
+msgstr ""
+
+#: src/Validator/Schema/ProductSchemaValidator.php:138
+msgid "no product identifier found (sku, gtin13, gtin14, isbn, or mpn required)"
+msgstr ""
+
+#: templates/batch-preview.php:23
+msgid "AEG Batch Repair — preview"
+msgstr ""
+
+#. translators: 1: posts, 2: rules, 3: proposed changes.
+#: templates/batch-preview.php:28
+#, php-format
+msgid "Posts: %1$d | Rules: %2$d | Proposed changes: %3$d"
+msgstr ""
+
+#: templates/batch-preview.php:36
+msgid "The plan is informational: confirming re-proposes from the current state and applies only auto-class repairs that still exist at that moment."
+msgstr ""
+
+#: templates/batch-preview.php:42
+msgid "Another batch run is in progress; confirmation will be rejected until the lock expires."
+msgstr ""
+
+#: templates/batch-preview.php:49
+msgid "No auto-class repairs proposed."
+msgstr ""
+
+#: templates/batch-preview.php:57 templates/batch-result.php:51 templates/validator-report.php:262 templates/validator-report.php:290
+msgid "Rule ID"
+msgstr ""
+
+#: templates/batch-preview.php:58
+msgid "Proposed change"
+msgstr ""
+
+#: templates/batch-preview.php:74
+msgid "Confirm and apply all"
+msgstr ""
+
+#: templates/batch-progress.php:25
+#, php-format
+msgid "Apply: %1$d of %2$d posts handled"
+msgstr ""
+
+#: templates/batch-progress.php:27
+#, php-format
+msgid "Dry-run: %1$d of %2$d posts checked"
+msgstr ""
+
+#: templates/batch-progress.php:28
+msgid "The run goes in portions while this page is open. If you close the page, it stops and continues from the same post next time."
+msgstr ""
+
+#: templates/batch-progress.php:30
+msgid "Another tab is running this step; waiting…"
+msgstr ""
+
+#: templates/batch-progress.php:32
+msgid "The run stopped after several failed attempts. Press Continue to try again."
+msgstr ""
+
+#: templates/batch-progress.php:41
+msgid "Apply is running: every post is re-checked and its auto-class repairs are applied at its step. What is already applied can be rolled back on the result page, even if the run is cancelled."
+msgstr ""
+
+#: templates/batch-progress.php:63
+msgid "Cancel the run"
+msgstr ""
+
+#: templates/batch-result.php:21
+msgid "AEG Batch Repair — result"
+msgstr ""
+
+#: templates/batch-result.php:25
+msgid "No batch history yet: run a dry-run first."
+msgstr ""
+
+#: templates/batch-result.php:29 templates/batch-result.php:83
+msgid "Back to Batch Repair"
+msgstr ""
+
+#. translators: 1: applied, 2: skipped, 3: failed.
+#: templates/batch-result.php:39
+#, php-format
+msgid "Last batch: %1$d applied, %2$d skipped, %3$d failed."
+msgstr ""
+
+#: templates/batch-result.php:53 templates/validator-report.php:294
+msgid "Message"
+msgstr ""
+
+#: templates/batch-result.php:69
+msgid "Rollback"
+msgstr ""
+
+#: templates/batch-result.php:70
+msgid "Rollback restores post content via the revisions created by the batch update and restores post meta from the before-snapshot. Only the last batch can be rolled back (v1)."
+msgstr ""
+
+#: templates/batch-result.php:79
+msgid "Rollback this batch"
+msgstr ""
+
+#: templates/repair-preview.php:30
+msgid "AEG Repair preview"
+msgstr ""
+
+#: templates/repair-preview.php:51
+msgid "Confirm and apply"
+msgstr ""
+
+#. translators: 1: posts checked, 2: AI-ready posts, 3: errors, 4: warnings, 5: notices.
+#: templates/validator-report.php:78
+#, php-format
+msgid "Bulk validation finished: posts checked: %1$d, AI-ready: %2$d, errors: %3$d, warnings: %4$d, notices: %5$d. The report is below."
+msgstr ""
+
+#: templates/validator-report.php:92
+msgid "Knowledge base quality control"
+msgstr ""
+
+#: templates/validator-report.php:94
+msgid "AI-ready is an internal AEG criterion (Overall >= 80 and 0 errors). It does not guarantee inclusion in AI search."
+msgstr ""
+
+#: templates/validator-report.php:97
+#, php-format
+msgid "AI-ready: %d / %d"
+msgstr ""
+
+#: templates/validator-report.php:99 templates/validator-report.php:182
+#, php-format
+msgid "Quality: %d/100"
+msgstr ""
+
+#: templates/validator-report.php:100
+#, php-format
+msgid "Errors: %d"
+msgstr ""
+
+#: templates/validator-report.php:101
+#, php-format
+msgid "Warnings: %d"
+msgstr ""
+
+#: templates/validator-report.php:102
+#, php-format
+msgid "Notices: %d"
+msgstr ""
+
+#: templates/validator-report.php:103 templates/validator-report.php:190
+#, php-format
+msgid "Generated: %s"
+msgstr ""
+
+#: templates/validator-report.php:107
+msgid "Blocking (ERROR)"
+msgstr ""
+
+#: templates/validator-report.php:108
+msgid "Recommended fix (WARNING)"
+msgstr ""
+
+#: templates/validator-report.php:109
+msgid "Editorial review (NOTICE)"
+msgstr ""
+
+#: templates/validator-report.php:129
+#, php-format
+msgid "Post %d"
+msgstr ""
+
+#: templates/validator-report.php:132 templates/validator-report.php:461
+msgid "Open"
+msgstr ""
+
+#: templates/validator-report.php:133 templates/validator-report.php:462
+msgid "Verify"
+msgstr ""
+
+#: templates/validator-report.php:141
+msgid "Per-post report"
+msgstr ""
+
+#: templates/validator-report.php:145
+msgid "Post ID:"
+msgstr ""
+
+#: templates/validator-report.php:147
+msgid "Run report"
+msgstr ""
+
+#: templates/validator-report.php:155
+msgid "← Back to editor"
+msgstr ""
+
+#. translators: %s: reason.
+#: templates/validator-report.php:167
+#, php-format
+msgid "The report was not built: %s"
+msgstr ""
+
+#: templates/validator-report.php:176
+#, php-format
+msgid "AI-ready: %s"
+msgstr ""
+
+#: templates/validator-report.php:178 templates/validator-report.php:456
+msgid "yes"
+msgstr ""
+
+#: templates/validator-report.php:179 templates/validator-report.php:456
+msgid "no"
+msgstr ""
+
+#: templates/validator-report.php:184
+#, php-format
+msgid "Errors: %d | Warnings: %d | Notices: %d | Passed: %d"
+msgstr ""
+
+#: templates/validator-report.php:223
+msgid "Detected Entities"
+msgstr ""
+
+#: templates/validator-report.php:227
+msgid "No entities were detected in this post. Check the text or add variants to AEG → Dictionary."
+msgstr ""
+
+#: templates/validator-report.php:232
+msgid "Entity Name"
+msgstr ""
+
+#: templates/validator-report.php:259
+#, php-format
+msgid "What was checked: %d"
+msgstr ""
+
+#: templates/validator-report.php:263 templates/validator-report.php:292
+msgid "Dimension"
+msgstr ""
+
+#: templates/validator-report.php:264
+msgid "Evidence"
+msgstr ""
+
+#: templates/validator-report.php:280
+msgid "No problems detected: all executed rules passed. See the \"What was checked\" list above for evidence."
+msgstr ""
+
+#: templates/validator-report.php:284
+msgid "No diagnostics recorded for this post (no rules were executed)."
+msgstr ""
+
+#: templates/validator-report.php:291
+msgid "Severity"
+msgstr ""
+
+#: templates/validator-report.php:295
+msgid "Ref"
+msgstr ""
+
+#: templates/validator-report.php:296
+msgid "Repair"
+msgstr ""
+
+#: templates/validator-report.php:315
+msgid "Bulk validation"
+msgstr ""
+
+#: templates/validator-report.php:328
+msgid "The bulk check was cancelled. The previous report, if any, is kept."
+msgstr ""
+
+#: templates/validator-report.php:334
+msgid "Run bulk validation (published posts)"
+msgstr ""
+
+#: templates/validator-report.php:336
+msgid "The posts are checked in portions while this page is open; on a large site this takes a while."
+msgstr ""
+
+#: templates/validator-report.php:339
+#, php-format
+msgid "Checked: %1$d of %2$d posts"
+msgstr ""
+
+#: templates/validator-report.php:340
+msgid "The check runs in portions while this page is open. If you close the page, the check stops and continues from the same post next time."
+msgstr ""
+
+#: templates/validator-report.php:342
+msgid "Another tab is running this check; waiting…"
+msgstr ""
+
+#: templates/validator-report.php:344
+msgid "The check stopped after several failed attempts. Press Continue to try again."
+msgstr ""
+
+#: templates/validator-report.php:345
+msgid "Done. Loading the report…"
+msgstr ""
+
+#: templates/validator-report.php:362
+msgid "Cancel the check"
+msgstr ""
+
+#: templates/validator-report.php:442
+msgid "Overall"
+msgstr ""
+
+#: templates/validator-report.php:443
+msgid "ai_ready"
+msgstr ""
+
+#: templates/validator-report.php:444
+msgid "Errors"
+msgstr ""
+
+#: templates/validator-report.php:445
+msgid "Warnings"
+msgstr ""
+
+#: templates/validator-report.php:446
+msgid "Notices"
+msgstr ""
+
+#: templates/validator-report.php:447
+msgid "Error rules"
+msgstr ""

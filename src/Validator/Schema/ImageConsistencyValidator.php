@@ -1,0 +1,162 @@
+<?php
+/**
+ * AEG-TECH-025 article image consistency validator (alpha28, AEO/GEO item 5
+ * step 3; AEG-RULES v1.12 — owner decision 2026-11-13).
+ *
+ * The image of the AEG article, og:image and the featured image the theme
+ * shows must be one picture (Checklist v1.4; Instruction Schema.org v2.3.9
+ * step 10):
+ * - the same file (a resized copy or webp variant on the page is fine);
+ * - the file opens (this site: on the server disk; another site: HEAD);
+ * - width / height in the markup and og:image:width / og:image:height are
+ *   the real size of the file;
+ * - the markup and og:image carry the full-size file, not a resized copy
+ *   when a larger original exists.
+ * Facts: ArticleImageFacts.
+ *
+ * NOT_APPLICABLE: no HTML or no image in the AEG markup.
+ *
+ * Severity WARNING (registry); repair: manual.
+ *
+ * @package AEG\Validator\Schema
+ * @since   1.0.0-alpha28
+ */
+
+declare(strict_types=1);
+
+namespace AEG\Validator\Schema;
+
+use AEG\Validator\ValidatorInterface;
+
+final class ImageConsistencyValidator implements ValidatorInterface
+{
+	/**
+	 * @return string
+	 */
+	public function getRuleId(): string
+	{
+		return 'AEG-TECH-025';
+	}
+
+	/**
+	 * @param array<string, mixed> $asset Information asset (html, post_id, url).
+	 *
+	 * @return array{result: string, target: string, evidence: string}
+	 */
+	public function validate(array $asset): array
+	{
+		$html = (string) ($asset['html'] ?? '');
+		if ($html === '' || ! class_exists(ArticleImageFacts::class)) {
+			return self::result('NOT_APPLICABLE', __('rendered HTML not available', 'aeg-for-wordpress'));
+		}
+
+		$postId = (int) ($asset['post_id'] ?? 0);
+		$aeg    = ArticleImageFacts::aegImage($html, $postId, (string) ($asset['url'] ?? ''));
+		if (null === $aeg) {
+			return self::result('NOT_APPLICABLE', 'в разметке AEG нет картинки статьи');
+		}
+
+		$og       = ArticleImageFacts::ogImage($html);
+		$featured = ArticleImageFacts::featuredSrc($html, $postId);
+		$problems = self::fileProblems('картинка в разметке AEG', $aeg);
+
+		if (null !== $og) {
+			$problems = array_merge($problems, self::fileProblems('og:image', $og));
+			if (ArticleImageFacts::sameFileKey($og['url']) !== ArticleImageFacts::sameFileKey($aeg['url'])) {
+				$problems[] = sprintf(
+					'в разметке AEG и в og:image разные картинки (%s и %s) — превью в соцсетях и в поиске покажет не то, что в разметке',
+					ArticleImageFacts::name($aeg['url']),
+					ArticleImageFacts::name($og['url'])
+				);
+			}
+		}
+
+		if ('' !== $featured && ArticleImageFacts::sameFileKey($featured) !== ArticleImageFacts::sameFileKey($aeg['url'])) {
+			$problems[] = sprintf(
+				'главная картинка на странице (%s) не та, что в разметке AEG (%s)',
+				ArticleImageFacts::name($featured),
+				ArticleImageFacts::name($aeg['url'])
+			);
+		}
+
+		if ($problems !== []) {
+			return self::result('FAIL', 'Картинка статьи: ' . implode('; ', $problems));
+		}
+
+		$file    = ArticleImageFacts::file($aeg['url']);
+		$size    = $file['width'] > 0 ? sprintf(' %d×%d', $file['width'], $file['height']) : '';
+		$sources = array_filter([
+			'разметка AEG',
+			null !== $og ? 'og:image' : '',
+			'' !== $featured ? 'картинка на странице' : '',
+		]);
+
+		return self::result(
+			'PASS',
+			sprintf('Картинка статьи согласована: %s%s — %s', ArticleImageFacts::name($aeg['url']), $size, implode(', ', $sources))
+		);
+	}
+
+	/**
+	 * Problems of one image source: file opens, real size, full size.
+	 *
+	 * @param string                                      $label Source.
+	 * @param array{url: string, width: int, height: int} $image Declared image.
+	 *
+	 * @return string[]
+	 */
+	private static function fileProblems(string $label, array $image): array
+	{
+		$file = ArticleImageFacts::file($image['url']);
+		$name = ArticleImageFacts::name($image['url']);
+
+		if (false === $file['exists']) {
+			return [ sprintf('%s — файл %s не открывается', $label, $name) ];
+		}
+
+		$problems = [];
+		if ($image['width'] > 0 && $file['width'] > 0
+			&& ($image['width'] !== $file['width'] || ($image['height'] > 0 && $image['height'] !== $file['height']))
+		) {
+			$problems[] = sprintf(
+				'%s — указано %d×%d, у файла %s %d×%d',
+				$label,
+				$image['width'],
+				$image['height'],
+				$name,
+				$file['width'],
+				$file['height']
+			);
+		}
+
+		$original = ArticleImageFacts::largerOriginal($image['url']);
+		if ('' !== $original) {
+			$full       = ArticleImageFacts::file($original);
+			$problems[] = sprintf(
+				'%s — уменьшенная копия %s, есть оригинал больше: %s %d×%d',
+				$label,
+				$name,
+				ArticleImageFacts::name($original),
+				$full['width'],
+				$full['height']
+			);
+		}
+
+		return $problems;
+	}
+
+	/**
+	 * @param string $result   PASS | FAIL | NOT_APPLICABLE.
+	 * @param string $evidence Evidence.
+	 *
+	 * @return array{result: string, target: string, evidence: string}
+	 */
+	private static function result(string $result, string $evidence): array
+	{
+		return [
+			'result'   => $result,
+			'target'   => 'image',
+			'evidence' => $evidence,
+		];
+	}
+}
