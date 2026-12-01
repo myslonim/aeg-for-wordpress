@@ -2,7 +2,7 @@
 /**
  * Plugin Name: AEG for WordPress
  * Description: AI Entity Graph platform for WordPress that manages entities, builds knowledge graphs, and generates AI-ready Schema.org structured data.
- * Version: 1.0.0-beta1
+ * Version: 1.0.0-beta2
  * Author: Andrey Chernenko
  * Requires at least: 6.8
  * Requires PHP: 8.2
@@ -25,7 +25,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * AEG Constants
  */
-define( 'AEG_VERSION', '1.0.0-beta1' );
+define( 'AEG_VERSION', '1.0.0-beta2' );
 define( 'AEG_MINIMUM_PHP', '8.2' );
 define( 'AEG_MINIMUM_WP', '6.8' );
 define( 'AEG_PLUGIN_FILE', __FILE__ );

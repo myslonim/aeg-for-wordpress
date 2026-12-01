@@ -62,8 +62,12 @@ final class GraphProjectionCache
 	 * v10 (1.0.0-beta1): one attribution edge per post, type and entity —
 	 * a merged entity linked next to its canonical one no longer gives the
 	 * same edge twice (AEG-GRAPH-008); cached v9 graphs hold the duplicate.
+	 *
+	 * v11 (1.0.0-beta2): FaqDetector reads an FAQ section up to its
+	 * matching </section> — cached v10 graphs of FAQs with one nested
+	 * section per question hold the first Question node only.
 	 */
-	public const CACHE_VERSION = 10;
+	public const CACHE_VERSION = 11;
 
 	/**
 	 * Transient TTL safety net (§6.4).

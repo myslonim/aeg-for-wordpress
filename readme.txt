@@ -4,7 +4,7 @@ Tags: schema, json-ld, structured data, entities, knowledge graph
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.0.0-beta1
+Stable tag: 1.0.0-beta2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -136,6 +136,12 @@ are random. Only errors are written by default.
 * Single sites only; multisite has not been tested.
 
 == Changelog ==
+
+= 1.0.0-beta2 - 2026-12-01 =
+* Fix: FAQPage now holds every question of an FAQ section in which each
+  question sits in its own nested <section>. Before, only the first
+  question reached the markup. The cached markup of all posts is rebuilt
+  after the update.
 
 = 1.0.0-beta1 - 2026-11-30 =
 * First public beta. The plugin code is the same as in 1.0.0-beta1-rc1;

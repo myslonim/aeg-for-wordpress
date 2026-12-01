@@ -115,8 +115,12 @@ final class SchemaProjectionCache
 	 * v22 (1.0.0-beta1): built from graphs without duplicate attribution
 	 * edges (GraphProjectionCache v10) — cached v21 payloads were built
 	 * from graphs that could hold a merged entity's edge twice.
+	 *
+	 * v23 (1.0.0-beta2): FAQPage holds every question of an FAQ section
+	 * with nested per-question sections (GraphProjectionCache v11) —
+	 * cached v22 payloads have the first Question only.
 	 */
-	public const CACHE_VERSION = 22;
+	public const CACHE_VERSION = 23;
 
 	/**
 	 * TTL safety net (mirrors Graph projection cache).

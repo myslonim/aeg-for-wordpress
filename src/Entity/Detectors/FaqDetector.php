@@ -89,7 +89,8 @@ final class FaqDetector
 	 *
 	 * Deterministic algorithm (v1; multi-section support is out of
 	 * scope per GRAPH-BUILDER-DESIGN §3.4 node_id note):
-	 *   1. first <section … data-ai-block="faq" …>…</section> match;
+	 *   1. first <section … data-ai-block="faq" …> up to its matching
+	 *      </section> (nested sections counted, beta2);
 	 *   2. ordered scan of <h3>…</h3> (question) and <p>…</p> (answer)
 	 *      tokens; consecutive <p> tokens merge into one answer ("\n");
 	 *   3. pairs with empty question or empty answer are dropped;
@@ -145,25 +146,60 @@ final class FaqDetector
 	/**
 	 * Extract the body of the first FAQ section anchor.
 	 *
+	 * beta2: the body ends at the MATCHING </section>, so questions in
+	 * nested <section> elements (one section per question) are all kept;
+	 * before, the body ended at the first </section> — the end of the
+	 * first question — and FAQPage had one Question only.
+	 *
 	 * @param string $content Raw post content.
 	 *
-	 * @return string|null Section inner HTML or null when absent.
+	 * @return string|null Section inner HTML or null when absent or unclosed.
 	 */
 	private static function firstFaqSection(string $content): ?string
 	{
 		$pattern = '#<section\b[^>]*data-ai-block\s*=\s*["\']'
 			. self::ANCHOR
-			. '["\'][^>]*>(.*?)</section>#is';
-		if (1 !== preg_match($pattern, $content, $matches)) {
+			. '["\'][^>]*>#i';
+		if (1 !== preg_match($pattern, $content, $open, PREG_OFFSET_CAPTURE)) {
 			return null;
 		}
-		return (string) $matches[1];
+		$start = (int) $open[0][1] + strlen($open[0][0]);
+		$end   = self::matchingSectionEnd($content, $start);
+		if (null === $end) {
+			return null;
+		}
+		return substr($content, $start, $end - $start);
+	}
+
+	/**
+	 * Offset of the first </section> after $offset that is not matched by
+	 * a <section> opened after $offset — the end of the section that
+	 * encloses $offset, with nested sections counted.
+	 *
+	 * @param string $content Raw post content.
+	 * @param int    $offset  Byte offset to scan from.
+	 *
+	 * @return int|null Byte offset of that </section>, null when there is none.
+	 */
+	private static function matchingSectionEnd(string $content, int $offset): ?int
+	{
+		$depth = 1;
+		while (1 === preg_match('#<(/?)section\b[^>]*>#i', $content, $tag, PREG_OFFSET_CAPTURE, $offset)) {
+			$depth += ('/' === $tag[1][0]) ? -1 : 1;
+			if (0 === $depth) {
+				return (int) $tag[0][1];
+			}
+			$offset = (int) $tag[0][1] + strlen($tag[0][0]);
+		}
+		return null;
 	}
 
 	/**
 	 * FAQ without the AFES section anchor (alpha28): the part after the
 	 * first <h2> whose text starts with an FAQ heading, up to the next
-	 * <h2>, </section> or <footer>.
+	 * <h2>, <footer> or the </section> that closes the section around the
+	 * heading (beta2: closing tags of nested per-question sections no
+	 * longer end the FAQ).
 	 *
 	 * @param string $content Raw post content.
 	 *
@@ -184,8 +220,12 @@ final class FaqDetector
 
 			$start = (int) $heading[0][1] + strlen($heading[0][0]);
 			$rest  = substr($content, $start);
-			if (1 === preg_match('#<h2\b|</section>|<footer\b#i', $rest, $stop, PREG_OFFSET_CAPTURE)) {
+			if (1 === preg_match('#<h2\b|<footer\b#i', $rest, $stop, PREG_OFFSET_CAPTURE)) {
 				$rest = substr($rest, 0, (int) $stop[0][1]);
+			}
+			$sectionEnd = self::matchingSectionEnd($rest, 0);
+			if (null !== $sectionEnd) {
+				$rest = substr($rest, 0, $sectionEnd);
 			}
 
 			return $rest;
