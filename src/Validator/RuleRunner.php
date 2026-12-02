@@ -180,7 +180,7 @@ final class RuleRunner
 
 		$asset = [
 			'post_id' => $postId,
-			'url'     => (string) get_permalink($postId),
+			'url'     => (string) \AEG\Support\PostPermalink::get($postId),
 			'html'    => $html,
 			'content' => $postContent,
 		];
@@ -278,7 +278,7 @@ final class RuleRunner
 	 */
 	private function fetchViaHttp(int $postId): string
 	{
-		$response = wp_remote_get((string) get_permalink($postId), ['timeout' => 10]);
+		$response = wp_remote_get((string) \AEG\Support\PostPermalink::get($postId), ['timeout' => 10]);
 		if (is_wp_error($response)) {
 			return '';
 		}

@@ -31,7 +31,7 @@ final class CanonicalUrlStrategy extends AssistedStrategy
             return '<em>' . esc_html__('Preview unavailable: post context missing.', 'aeg-for-wordpress') . '</em>';
         }
 
-        $permalink = get_permalink($postId);
+        $permalink = \AEG\Support\PostPermalink::get($postId);
         if (false === $permalink) {
             return '<em>' . esc_html__('Preview unavailable: permalink not available.', 'aeg-for-wordpress') . '</em>';
         }
@@ -42,7 +42,7 @@ final class CanonicalUrlStrategy extends AssistedStrategy
     protected function doApply(RepairInstruction $instruction): array
     {
         $postId = (int) $instruction->postId;
-        $permalink = get_permalink($postId);
+        $permalink = \AEG\Support\PostPermalink::get($postId);
         if (false === $permalink) {
             throw new \RuntimeException('Permalink not available for post: ' . $postId);
         }

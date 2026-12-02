@@ -90,7 +90,7 @@ class PostContextBuilder
             'title'          => $post->post_title,
             'content'        => $content,
             'content_length' => mb_strlen($content),
-            'permalink'      => get_permalink($post),
+            'permalink'      => \AEG\Support\PostPermalink::get($post),
             'date_published' => $post->post_date,
             'date_modified'  => $post->post_modified,
             // alpha27 (variant Г step 4): UTC dates for the markup.

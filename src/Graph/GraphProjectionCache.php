@@ -66,8 +66,12 @@ final class GraphProjectionCache
 	 * v11 (1.0.0-beta2): FaqDetector reads an FAQ section up to its
 	 * matching </section> — cached v10 graphs of FAQs with one nested
 	 * section per question hold the first Question node only.
+	 *
+	 * v12 (1.0.0-beta3): the article permalink keeps the Yoast primary
+	 * category in every context (PostPermalink) — graphs cached after a
+	 * save in the admin hold the lowest-ID category address.
 	 */
-	public const CACHE_VERSION = 11;
+	public const CACHE_VERSION = 12;
 
 	/**
 	 * Transient TTL safety net (§6.4).

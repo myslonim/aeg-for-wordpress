@@ -119,8 +119,12 @@ final class SchemaProjectionCache
 	 * v23 (1.0.0-beta2): FAQPage holds every question of an FAQ section
 	 * with nested per-question sections (GraphProjectionCache v11) —
 	 * cached v22 payloads have the first Question only.
+	 *
+	 * v24 (1.0.0-beta3): Article url / @id with the Yoast primary category
+	 * (GraphProjectionCache v12) — cached v23 payloads may hold the
+	 * lowest-ID category address.
 	 */
-	public const CACHE_VERSION = 23;
+	public const CACHE_VERSION = 24;
 
 	/**
 	 * TTL safety net (mirrors Graph projection cache).

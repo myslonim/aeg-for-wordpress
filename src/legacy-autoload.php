@@ -53,6 +53,7 @@ $aegClassFiles = [
 	'src/Support/SchemaIdentifier.php',
 	'src/Support/SchemaExtra.php',
 	'src/Support/ArticleType.php',
+	'src/Support/PostPermalink.php',
 	'src/Support/ExternalArticleType.php',
 	'src/Support/AuthorProfileWatcher.php',
 

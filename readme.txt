@@ -4,7 +4,7 @@ Tags: schema, json-ld, structured data, entities, knowledge graph
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.0.0-beta2
+Stable tag: 1.0.0-beta3
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -136,6 +136,15 @@ are random. Only errors are written by default.
 * Single sites only; multisite has not been tested.
 
 == Changelog ==
+
+= 1.0.0-beta3 - 2026-12-02 =
+* Fix: with the category in the permalink structure and several
+  categories per post, the article url and @id now use the primary
+  category chosen in Yoast SEO, as visitors see it. Before, a post saved
+  in the admin (or found by "Find entities in all posts") got the
+  category with the lowest ID. Without Yoast SEO, or for posts with one
+  category, nothing changes. The cached markup of all posts is rebuilt
+  after the update.
 
 = 1.0.0-beta2 - 2026-12-01 =
 * Fix: FAQPage now holds every question of an FAQ section in which each

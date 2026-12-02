@@ -70,6 +70,27 @@ final class GraphIntegration
 				'affected_posts' => count($affectedPostIds),
 			]);
 		}, 10, 3);
+
+		/*
+		 * 1.0.0-beta3: Yoast SEO writes the primary category meta AFTER
+		 * save_post (first publish, or another primary category chosen in
+		 * the editor), so the graph rebuilt on save holds the permalink
+		 * with the lowest-ID category (gusar.by test post: /vazhno/…).
+		 * Drop the post's graph and markup when that meta changes; the
+		 * next page view rebuilds them with the new category.
+		 */
+		$onPrimaryCategory = static function ($metaIds, $objectId, $metaKey): void {
+			if (\AEG\Support\PostPermalink::YOAST_PRIMARY_META !== $metaKey || ! is_numeric($objectId)) {
+				return;
+			}
+			GraphProjectionCache::invalidate((int) $objectId);
+			if (class_exists('\AEG\Schema\SchemaProjectionCache')) {
+				\AEG\Schema\SchemaProjectionCache::invalidate((int) $objectId);
+			}
+		};
+		foreach ([ 'added_post_meta', 'updated_post_meta', 'deleted_post_meta' ] as $hook) {
+			add_action($hook, $onPrimaryCategory, 10, 3);
+		}
 	}
 
 	/**
