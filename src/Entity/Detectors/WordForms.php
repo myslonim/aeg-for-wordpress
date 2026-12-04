@@ -20,6 +20,9 @@
  * - a form of a one-word variant must keep the variant's capital first
  *   letter ("Мире" for "Мир", never "в мире"); the variant itself still
  *   matches in any letter case, as before;
+ * - 1.0.0-beta4: a variant written in capitals only (UN, ООН, ВС РФ) is
+ *   found in capitals only, for every kind ("UN" is not the word "un");
+ *   add a spelling in another case as a variant of its own ("Нато");
  * - е and ё are interchangeable (Вооружённые = Вооруженные), a space also
  *   matches a non-breaking space;
  * - alpha26, hyphen: a name is not found as the second half of a compound
@@ -276,7 +279,9 @@ final class WordForms
 			$body = implode('|', array_values(array_unique($alternatives)));
 
 			// alpha28: exact spelling / capitals only — the letter case is kept.
-			if ($isTerm && (self::TERM_EXACT === $kind || self::isCapitalsOnly($clean))) {
+			// 1.0.0-beta4: capitals only for every kind, not terms alone — the
+			// built-in "UN" matched the word "un", a "ГАЗ" entry matched "газ".
+			if (self::TERM_EXACT === $kind || self::isCapitalsOnly($clean)) {
 				$body = '(?-i:' . $body . ')';
 			}
 

@@ -283,7 +283,16 @@ if ( method_exists( '\AEG\Admin\DictionaryPage', 'handleScanPostback' ) ) {
             return -1;
         }
 
-        return self::detectAndPersist( $postId, $post )->count();
+        self::detectAndPersist( $postId, $post );
+
+        /*
+         * 1.0.0-beta4 (RC-1, defect Д1): the links stored for the post, not
+         * the entities detected. An entity the editor marked "do not link
+         * to this post" and two detected names of one merged entity were
+         * counted, so the bulk search summary showed more links than the
+         * database held (topseo.by: 26 shown, 25 stored).
+         */
+        return count( ( new EntityLinkRepository() )->findByPost( $postId ) );
     }
 
     /**

@@ -680,7 +680,9 @@ return [
 		'Preview unavailable: post not found.' => 'Предпросмотр недоступен: запись не найдена.',
 		'Rollback safety missing: enable WP_POST_REVISIONS to allow this repair.' => 'Нет возможности отката: включите редакции записей (WP_POST_REVISIONS), чтобы разрешить это исправление.',
 		'No repair needed: heading hierarchy already valid.' => 'Исправление не нужно: порядок заголовков уже правильный.',
+		'The post text has no H1: the extra H1 headings come from the theme or a block outside the text. Fix them in the theme.' => 'В тексте записи нет H1: лишние заголовки H1 выводит тема или блок вне текста. Исправьте их в теме.',
 		'No repair needed: 0 or 1 H1 found.' => 'Исправление не нужно: заголовков H1 нет или он один.',
+		'The theme already shows the post title as H1, so every H1 in the post text becomes H2.' => 'Тема уже выводит название записи как H1, поэтому все H1 в тексте записи станут H2.',
 		'Found %d H1 headings. Proposed changes:' => 'Найдено заголовков H1: %d. Предлагаемые изменения:',
 		'Repair applied successfully.' => 'Исправление применено.',
 		'Repair failed:' => 'Исправление не удалось:',
@@ -812,5 +814,6 @@ return [
 		'the rule is not active' => 'правило не активно',
 		'Rules with automatic repair' => 'Правила с автоматическим исправлением',
 		'At the moment no rule can be applied by batch repair, so a dry-run ends with "nothing to apply" on any site. This is expected and does not mean that the posts have no problems: semi-automatic and manual repairs are offered per post in the Validator report.' => 'Сейчас ни одно правило нельзя применить массовым исправлением, поэтому пробный прогон на любом сайте закончится сообщением «применять нечего». Это ожидаемо и не значит, что у записей нет проблем: полуавтоматические и ручные исправления предлагаются по каждой записи в отчёте Validator.',
+		'The former name "%s" is added to the spelling variants, so posts that use it keep the entity. Delete this variant if the former name was a typo.' => 'Прежнее название «%s» добавлено в варианты написания: записи, где оно встречается, сохранят связь с сущностью. Удалите этот вариант, если прежнее название было опечаткой.',
 	],
 ];

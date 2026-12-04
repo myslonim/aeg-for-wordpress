@@ -2565,7 +2565,7 @@ msgstr ""
 msgid "Auto repair applied."
 msgstr ""
 
-#: src/Repair/Strategies/CanonicalUrlStrategy.php:31 src/Repair/Strategies/SingleH1Strategy.php:31
+#: src/Repair/Strategies/CanonicalUrlStrategy.php:31
 msgid "Preview unavailable: post context missing."
 msgstr ""
 
@@ -2577,11 +2577,11 @@ msgstr ""
 msgid "Proposed canonical URL:"
 msgstr ""
 
-#: src/Repair/Strategies/HeadingHierarchyStrategy.php:47 src/Repair/Strategies/SingleH1Strategy.php:36
+#: src/Repair/Strategies/HeadingHierarchyStrategy.php:47 src/Repair/Strategies/SingleH1Strategy.php:62
 msgid "Preview unavailable: post not found."
 msgstr ""
 
-#: src/Repair/Strategies/HeadingHierarchyStrategy.php:51
+#: src/Repair/Strategies/HeadingHierarchyStrategy.php:51 src/Repair/Strategies/SingleH1Strategy.php:66
 msgid "Rollback safety missing: enable WP_POST_REVISIONS to allow this repair."
 msgstr ""
 
@@ -2609,12 +2609,20 @@ msgstr ""
 msgid "Automated repair is not available yet (Repair Class: %s); follow the instruction:"
 msgstr ""
 
-#: src/Repair/Strategies/SingleH1Strategy.php:44
+#: src/Repair/Strategies/SingleH1Strategy.php:76
+msgid "The post text has no H1: the extra H1 headings come from the theme or a block outside the text. Fix them in the theme."
+msgstr ""
+
+#: src/Repair/Strategies/SingleH1Strategy.php:79
 msgid "No repair needed: 0 or 1 H1 found."
 msgstr ""
 
+#: src/Repair/Strategies/SingleH1Strategy.php:84
+msgid "The theme already shows the post title as H1, so every H1 in the post text becomes H2."
+msgstr ""
+
 #. translators: %d: number of H1 headings in the post.
-#: src/Repair/Strategies/SingleH1Strategy.php:47
+#: src/Repair/Strategies/SingleH1Strategy.php:86
 #, php-format
 msgid "Found %d H1 headings. Proposed changes:"
 msgstr ""
@@ -3435,4 +3443,10 @@ msgstr ""
 
 #: templates/validator-report.php:447
 msgid "Error rules"
+msgstr ""
+
+#. translators: %s: former main name of the entry.
+#: src/Admin/DictionaryPage.php:417
+#, php-format
+msgid "The former name \"%s\" is added to the spelling variants, so posts that use it keep the entity. Delete this variant if the former name was a typo."
 msgstr ""

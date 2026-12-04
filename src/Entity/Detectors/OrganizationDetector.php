@@ -40,7 +40,7 @@ private const DICTIONARY = [
                 'МО РБ',
             ],
             'description' => 'Государственный орган военного управления Республики Беларусь',
-            'same_as'     => [],
+            'same_as'     => [ 'https://www.wikidata.org/wiki/Q2576529' ],
         ],
         [
             'canonical'   => 'Министерство обороны Российской Федерации',
@@ -50,7 +50,7 @@ private const DICTIONARY = [
                 'МО РФ',
             ],
             'description' => 'Государственный орган военного управления Российской Федерации',
-            'same_as'     => [],
+            'same_as'     => [ 'https://www.wikidata.org/wiki/Q1146492' ],
         ],
         [
             'canonical'   => 'Вооружённые Силы Республики Беларусь',
@@ -61,7 +61,7 @@ private const DICTIONARY = [
                 'ВС РБ',
             ],
             'description' => 'Военная организация Республики Беларусь',
-            'same_as'     => [],
+            'same_as'     => [ 'https://www.wikidata.org/wiki/Q276318' ],
         ],
         [
             'canonical'   => 'Вооружённые силы Российской Федерации',
@@ -72,7 +72,7 @@ private const DICTIONARY = [
                 'ВС РФ',
             ],
             'description' => 'Военная организация Российской Федерации',
-            'same_as'     => [],
+            'same_as'     => [ 'https://www.wikidata.org/wiki/Q193159' ],
         ],
         [
             'canonical'   => 'Вооружённые силы Украины',
@@ -81,7 +81,7 @@ private const DICTIONARY = [
                 'ВСУ',
             ],
             'description' => 'Военная организация Украины',
-            'same_as'     => [],
+            'same_as'     => [ 'https://www.wikidata.org/wiki/Q936105' ],
         ],
         [
             'canonical'   => 'НАТО',

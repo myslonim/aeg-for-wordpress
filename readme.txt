@@ -4,7 +4,7 @@ Tags: schema, json-ld, structured data, entities, knowledge graph
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.0.0-beta3
+Stable tag: 1.0.0-beta4
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -58,6 +58,22 @@ backup before you install it.
 * **Works with SEO plugins.** The article description is taken from Yoast SEO,
   Rank Math, SEOPress, The SEO Framework or Simple SEO Meta Tags when one of
   them is active.
+
+= Built-in entities =
+
+Besides your Site Dictionary, AEG knows 16 entities on every site:
+countries and cities (Belarus, Russia, Ukraine, Minsk, Moscow, Kyiv, Minsk
+Region), NATO, the UN, the defence ministries and armed forces of Belarus,
+Russia and Ukraine, and two people. They have Wikidata links. A Site
+Dictionary entry with the same name takes priority: every field you fill
+replaces the built-in value. To stop using a built-in entity on your
+site, set its status to "Deprecated" in AEG → Entities (the status is kept
+when posts are searched again and cannot be changed back); to leave it
+out of one post only, choose
+"do not link to this post" in the AEG box of that post.
+
+A name written in capitals only (UN, NATO) is found in capitals only. Add
+other spellings ("Nato") as variants in the Site Dictionary.
 
 = Languages =
 
@@ -136,6 +152,23 @@ are random. Only errors are written by default.
 * Single sites only; multisite has not been tested.
 
 == Changelog ==
+
+= 1.0.0-beta4 - 2026-12-04 =
+* New: the built-in entities (16, see "Built-in entities") all have
+  Wikidata links. The built-in people no longer carry a job title, which
+  goes out of date; set it in the Site Dictionary.
+* Fix: a name written in capitals only (UN, NATO) is found in capitals
+  only, for every entity type. Before, "UN" matched the word "un" in a
+  French or Spanish text.
+* Fix: the summary of "Find entities in all posts" counts the links
+  stored, not the entities found. Excluded and merged entities made the
+  numbers too high.
+* Fix: renaming a Site Dictionary entry keeps the former name as a
+  variant, so posts that use it stay linked.
+* Fix: the "Single H1" repair counts the H1 the theme prints as the post
+  title. When the theme shows one, every H1 of the post text becomes H2
+  (block editor headings included). The repair needs post revisions, so
+  it can be undone on the Revisions screen.
 
 = 1.0.0-beta3 - 2026-12-02 =
 * Fix: with the category in the permalink structure and several

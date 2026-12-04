@@ -31,6 +31,10 @@ final class PersonDetector
      * job_title   optional position (Schema.org jobTitle,
      *             RICH-ARTICLE-DESIGN §3.5.1).
      *
+     * 1.0.0-beta4: built-in entries carry no job_title and a description
+     * that does not date (positions change; a plugin update would be
+     * needed). A site sets the position in its Site Dictionary.
+     *
      * @var array<int, array<string, mixed>>
      */
     private const DICTIONARY = [
@@ -42,9 +46,8 @@ final class PersonDetector
                 'Хренин В. Г.',
                 'В. Г. Хренин',
             ],
-            'description' => 'Министр обороны Республики Беларусь',
-            'same_as'     => [],
-            'job_title'   => 'Министр обороны Республики Беларусь',
+            'description' => 'Белорусский военачальник',
+            'same_as'     => [ 'https://www.wikidata.org/wiki/Q83283317' ],
         ],
         [
             'canonical'   => 'Лукашенко Александр Григорьевич',
@@ -54,9 +57,8 @@ final class PersonDetector
                 'Лукашенко А. Г.',
                 'А. Г. Лукашенко',
             ],
-            'description' => 'Президент Республики Беларусь',
-            'same_as'     => [],
-            'job_title'   => 'Президент Республики Беларусь',
+            'description' => 'Белорусский государственный и политический деятель',
+            'same_as'     => [ 'https://www.wikidata.org/wiki/Q2866' ],
         ],
     ];
 

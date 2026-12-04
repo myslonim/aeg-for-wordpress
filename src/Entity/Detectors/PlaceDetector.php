@@ -140,7 +140,7 @@ final class PlaceDetector
                 'Minsk Region',
             ],
             'description'  => 'Административно-территориальная единица Республики Беларусь',
-            'same_as'      => [],
+            'same_as'      => [ 'https://www.wikidata.org/wiki/Q192959' ],
             'place_kind'   => 'region',
             'contained_in' => 'Республика Беларусь',
         ],

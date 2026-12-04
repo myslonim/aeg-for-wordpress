@@ -362,6 +362,31 @@ final class DictionaryPage
             ? $this->repository->findById((int) $entry['id'])
             : null;
 
+        /*
+         * 1.0.0-beta4 (RC-1, defect Д2): the former main name becomes a
+         * spelling variant. Detection looks for the main name and the
+         * variants only, so after a rename ("Тестовый термин" →
+         * "Тестовый термин RC") older posts that use the former name lost
+         * the entity at their next save or bulk search. Not added when the
+         * names differ only in letter case or е / ё, or when the variant
+         * is already there, or when the former name holds a comma or a
+         * semicolon (the variants field splits on them); the editor may
+         * delete it (a corrected typo).
+         */
+        $keptName = '';
+        if (is_array($before) && (string) ($before['entity_type'] ?? '') === $entityType) {
+            $formerName = trim((string) ($before['canonical'] ?? ''));
+            $formerKey  = self::nameKey($formerName);
+            if ('' !== $formerKey && $formerKey !== self::nameKey($entry['canonical']) && 1 !== preg_match('/[,;]/', $formerName)) {
+                $variantKeys = array_map([ self::class, 'nameKey' ], array_map('strval', (array) $entry['variants']));
+                if (! in_array($formerKey, $variantKeys, true)) {
+                    $entry['variants']   = array_values((array) $entry['variants']);
+                    $entry['variants'][] = $formerName;
+                    $keptName            = $formerName;
+                }
+            }
+        }
+
         $id = $this->repository->save($entry);
 
         if ($id > 0) {
@@ -381,6 +406,19 @@ final class DictionaryPage
                 if (null !== $notice) {
                     add_settings_error('aeg_dictionary', 'renamed', $notice[1], $notice[0]);
                 }
+            }
+
+            if ('' !== $keptName) {
+                add_settings_error(
+                    'aeg_dictionary',
+                    'former_name_kept',
+                    sprintf(
+                        /* translators: %s: former main name of the entry. */
+                        __('The former name "%s" is added to the spelling variants, so posts that use it keep the entity. Delete this variant if the former name was a typo.', 'aeg-for-wordpress'),
+                        $keptName
+                    ),
+                    'info'
+                );
             }
 
             /*
@@ -1062,6 +1100,21 @@ final class DictionaryPage
             $state['status'] = 'active';
         }
         return $state;
+    }
+
+    /**
+     * Comparison key of a name: lower case, ё → е, single spaces
+     * (1.0.0-beta4, former name kept as a variant).
+     *
+     * @param string $name Name.
+     *
+     * @return string
+     */
+    private static function nameKey(string $name): string
+    {
+        $key = str_replace('ё', 'е', mb_strtolower(trim($name), 'UTF-8'));
+
+        return trim((string) preg_replace('/\s+/u', ' ', $key));
     }
 
     /**
