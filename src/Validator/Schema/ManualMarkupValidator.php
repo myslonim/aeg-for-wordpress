@@ -130,15 +130,15 @@ final class ManualMarkupValidator implements ValidatorInterface
 				$name  = self::label($node);
 
 				if (array_intersect($types, self::ARTICLE_TYPES) !== []) {
-					$remove[] = sprintf('%s (статья — её даёт AEG)', $label);
+					$remove[] = sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('%s (article — AEG gives it)', 'aeg-for-wordpress'), $label);
 				} elseif (array_intersect($types, self::PAGE_TYPES) !== []) {
-					$remove[] = sprintf('%s (страница / сайт — их дают AEG и SEO-плагин)', $label);
+					$remove[] = sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('%s (page / site — AEG and the SEO plugin give them)', 'aeg-for-wordpress'), $label);
 				} elseif (in_array('FAQPage', $types, true)) {
 					$count = self::questionCount($node);
 					if ($aegFaq) {
-						$remove[] = sprintf('FAQPage, вопросов: %d (FAQ даёт AEG)', $count);
+						$remove[] = sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('FAQPage, questions: %d (AEG gives the FAQ)', 'aeg-for-wordpress'), $count);
 					} else {
-						$faqEmpty[] = sprintf('FAQPage, вопросов: %d', $count);
+						$faqEmpty[] = sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('FAQPage, questions: %d', 'aeg-for-wordpress'), $count);
 					}
 				} elseif (array_intersect($types, self::ENTITY_TYPES) !== []) {
 					$match = self::matching(self::keys($node), $aegEntities);
@@ -148,8 +148,8 @@ final class ManualMarkupValidator implements ValidatorInterface
 						// Data only the manual node has: compare before removing it.
 						$extra = array_values(array_diff(array_keys($node), array_keys($match), [ '@context' ]));
 						$remove[] = $extra === []
-							? sprintf('%s «%s» (есть у AEG)', $label, $name)
-							: sprintf('%s «%s» (есть у AEG; только в ручном узле: %s)', $label, $name, implode(', ', array_slice($extra, 0, 6)) . (count($extra) > 6 ? '…' : ''));
+							? sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('%s «%s» (AEG has it)', 'aeg-for-wordpress'), $label, $name)
+							: sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('%s «%s» (AEG has it; only in the manual node: %s)', 'aeg-for-wordpress'), $label, $name, implode(', ', array_slice($extra, 0, 6)) . (count($extra) > 6 ? '…' : ''));
 					}
 				} else {
 					$other[ $label ] = ($other[ $label ] ?? 0) + 1;
@@ -158,7 +158,7 @@ final class ManualMarkupValidator implements ValidatorInterface
 		}
 
 		if (0 === $manual) {
-			return self::result('PASS', 'Ручной разметки на странице нет');
+			return self::result('PASS', __('No manual markup on the page', 'aeg-for-wordpress'));
 		}
 
 		$otherList = [];
@@ -169,25 +169,25 @@ final class ManualMarkupValidator implements ValidatorInterface
 		if ($remove === [] && $add === [] && $faqEmpty === []) {
 			return self::result(
 				'PASS',
-				'Ручная разметка — только то, чего AEG не делает (тонкая настройка): ' . ($otherList !== [] ? implode(', ', $otherList) : 'узлов нет')
+				__('Manual markup — only what AEG does not do (fine-tuning): ', 'aeg-for-wordpress') . ($otherList !== [] ? implode(', ', $otherList) : __('no nodes', 'aeg-for-wordpress'))
 			);
 		}
 
 		$parts = [];
 		if ($remove !== []) {
-			$parts[] = 'можно удалить — ' . self::listed($remove);
+			$parts[] = __('can be removed — ', 'aeg-for-wordpress') . self::listed($remove);
 		}
 		if ($add !== []) {
-			$parts[] = 'AEG не нашёл на этой записи (добавьте в Словарь AEG или в варианты написания записи Словаря, затем удалите из ручной разметки) — ' . self::listed($add);
+			$parts[] = __('AEG did not find on this post (add to the AEG Site Dictionary or to the spelling variants of a Dictionary entry, then remove from the manual markup) — ', 'aeg-for-wordpress') . self::listed($add);
 		}
 		if ($faqEmpty !== []) {
-			$parts[] = 'FAQ, которого AEG не нашёл на странице (оформите вопросы блоком с заголовком «Часто задаваемые вопросы» и вопросами в h3; если вопросов на странице нет — удалите разметку) — ' . self::listed($faqEmpty);
+			$parts[] = __('FAQ that AEG did not find on the page (format the questions as a block headed “Frequently asked questions” with the questions in h3; if the page has no questions, remove the markup) — ', 'aeg-for-wordpress') . self::listed($faqEmpty);
 		}
 		if ($otherList !== []) {
-			$parts[] = 'AEG этого не делает (оставить как тонкую настройку) — ' . self::listed($otherList);
+			$parts[] = __('AEG does not do this (keep as fine-tuning) — ', 'aeg-for-wordpress') . self::listed($otherList);
 		}
 
-		return self::result('FAIL', 'Ручная разметка: ' . implode('; ', $parts));
+		return self::result('FAIL', __('Manual markup: ', 'aeg-for-wordpress') . implode('; ', $parts));
 	}
 
 	/**
@@ -398,7 +398,7 @@ final class ManualMarkupValidator implements ValidatorInterface
 		$items = array_values(array_unique($items));
 		$shown = array_slice($items, 0, self::LIST_MAX);
 		$rest  = count($items) - count($shown);
-		return implode(', ', $shown) . ($rest > 0 ? sprintf(' и ещё %d', $rest) : '');
+		return implode(', ', $shown) . ($rest > 0 ? sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __(' and %d more', 'aeg-for-wordpress'), $rest) : '');
 	}
 
 	/**

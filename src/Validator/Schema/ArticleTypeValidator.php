@@ -54,7 +54,7 @@ final class ArticleTypeValidator implements ValidatorInterface
 		$resolved = \AEG\Support\ArticleType::resolve($post);
 
 		if ('ambiguous' !== $resolved['source']) {
-			return self::result('PASS', sprintf('Тип статьи: %s (%s)', $resolved['type'], self::sourceText($resolved['source'])));
+			return self::result('PASS', sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('Article type: %s (%s)', 'aeg-for-wordpress'), $resolved['type'], self::sourceText($resolved['source'])));
 		}
 
 		$parts = [];
@@ -66,7 +66,7 @@ final class ArticleTypeValidator implements ValidatorInterface
 		return self::result(
 			'FAIL',
 			sprintf(
-				'Рубрики записи дают разные типы статьи (%s), основная рубрика не задана — в разметке Article. Выберите тип в блоке AEG записи или задайте основную рубрику в SEO-плагине',
+				/* translators: %s / %d: values filled in by the check, in this order. */ __('The post categories give different article types (%s) and no primary category is set — the markup uses Article. Choose the type in the AEG box of the post or set the primary category in the SEO plugin', 'aeg-for-wordpress'),
 				implode(', ', $parts)
 			)
 		);
@@ -81,16 +81,16 @@ final class ArticleTypeValidator implements ValidatorInterface
 	{
 		switch ($source) {
 			case 'post':
-				return 'выбран в записи';
+				return __('chosen in the post', 'aeg-for-wordpress');
 			case 'seo_post':
-				return 'выбран для записи в SEO-плагине';
+				return __('chosen for the post in the SEO plugin', 'aeg-for-wordpress');
 			case 'primary':
-				return 'по основной рубрике';
+				return __('by the primary category', 'aeg-for-wordpress');
 			case 'single':
 			case 'common':
-				return 'по рубрике';
+				return __('by the category', 'aeg-for-wordpress');
 			default:
-				return 'по умолчанию';
+				return __('by default', 'aeg-for-wordpress');
 		}
 	}
 

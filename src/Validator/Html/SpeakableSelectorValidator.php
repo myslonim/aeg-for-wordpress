@@ -78,12 +78,12 @@ final class SpeakableSelectorValidator implements ValidatorInterface
 			}
 		}
 
-		$note = $unchecked !== [] ? sprintf('; не проверены (сложные селекторы): %s', implode(', ', $unchecked)) : '';
+		$note = $unchecked !== [] ? sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('; not checked (complex selectors): %s', 'aeg-for-wordpress'), implode(', ', $unchecked)) : '';
 
 		if ($missing !== []) {
 			return self::result(
 				'FAIL',
-				sprintf('Селекторы speakable без совпадения на странице: %s%s', implode(', ', $missing), $note)
+				sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('speakable selectors without a match on the page: %s%s', 'aeg-for-wordpress'), implode(', ', $missing), $note)
 			);
 		}
 
@@ -93,7 +93,7 @@ final class SpeakableSelectorValidator implements ValidatorInterface
 
 		return self::result(
 			'PASS',
-			sprintf('Все селекторы speakable находят элемент на странице: %s%s', implode(', ', $resolved), $note)
+			sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('Every speakable selector finds an element on the page: %s%s', 'aeg-for-wordpress'), implode(', ', $resolved), $note)
 		);
 	}
 

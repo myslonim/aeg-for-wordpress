@@ -67,7 +67,7 @@ final class AiBlockValidator implements ValidatorInterface
 				'result'   => 'FAIL',
 				'target'   => 'content',
 				'evidence' => sprintf(
-					'Значения data-ai-block вне словаря: %s (допустимы: %s) — такие секции AEG не учитывает',
+					/* translators: %s / %d: values filled in by the check, in this order. */ __('data-ai-block values outside the vocabulary: %s (allowed: %s) — AEG ignores such sections', 'aeg-for-wordpress'),
 					implode(', ', $unknown),
 					implode(', ', self::VOCABULARY)
 				),
@@ -78,7 +78,7 @@ final class AiBlockValidator implements ValidatorInterface
 			'result'   => 'PASS',
 			'target'   => 'content',
 			'evidence' => sprintf(
-				'Секции data-ai-block из словаря: %s',
+				/* translators: %s / %d: values filled in by the check, in this order. */ __('data-ai-block sections from the vocabulary: %s', 'aeg-for-wordpress'),
 				implode(', ', array_values(array_unique($values)))
 			),
 		];

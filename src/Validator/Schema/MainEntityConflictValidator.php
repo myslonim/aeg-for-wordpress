@@ -79,7 +79,7 @@ final class MainEntityConflictValidator implements ValidatorInterface
             foreach ($articles as $node) {
                 $id    = isset($node['@id']) && is_string($node['@id']) ? $node['@id'] : '';
                 $types = implode('/', JsonLdExtractor::typesOf($node));
-                $names[] = $types . ' ' . ($id !== '' ? $id : '(без @id)');
+                $names[] = $types . ' ' . ($id !== '' ? $id : __('(no @id)', 'aeg-for-wordpress'));
                 if ($id !== '') {
                     $byId[$id][] = $types;
                 }
@@ -91,12 +91,12 @@ final class MainEntityConflictValidator implements ValidatorInterface
                 'target'   => 'json-ld',
                 'evidence' => $shared !== []
                     ? sprintf(
-                        'Один и тот же узел статьи описан несколько раз (%s): %s — описания с одним @id не должны расходиться; оставьте одно',
+                        /* translators: %s / %d: values filled in by the check, in this order. */ __('The same article node is described several times (%s): %s — descriptions with one @id must not differ; keep one', 'aeg-for-wordpress'),
                         implode(', ', $shared),
                         implode('; ', $names)
                     )
                     : sprintf(
-                        'На странице %d отдельных узла статьи с разными @id (%s) — дубль статьи: оставьте один источник разметки статьи',
+                        /* translators: %s / %d: values filled in by the check, in this order. */ __('The page has %d separate article nodes with different @id (%s) — a duplicate article: keep one source of the article markup', 'aeg-for-wordpress'),
                         $count,
                         implode('; ', $names)
                     ),

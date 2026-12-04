@@ -57,7 +57,7 @@ final class HeadingDepthValidator implements ValidatorInterface
 				'result'   => 'FAIL',
 				'target'   => 'content',
 				'evidence' => sprintf(
-					'Заголовки глубже H4: H5 — %d, H6 — %d (иерархия статьи — H2–H4)',
+					/* translators: %s / %d: values filled in by the check, in this order. */ __('Headings deeper than H4: H5 — %d, H6 — %d (the article hierarchy is H2–H4)', 'aeg-for-wordpress'),
 					(int) $h5,
 					(int) $h6
 				),
@@ -67,7 +67,7 @@ final class HeadingDepthValidator implements ValidatorInterface
 		return [
 			'result'   => 'PASS',
 			'target'   => 'content',
-			'evidence' => 'Заголовков глубже H4 нет',
+			'evidence' => __('No headings deeper than H4', 'aeg-for-wordpress'),
 		];
 	}
 }

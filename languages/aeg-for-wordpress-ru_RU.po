@@ -2417,3 +2417,486 @@ msgstr "Сейчас ни одно правило нельзя применит�
 
 msgid "The former name \"%s\" is added to the spelling variants, so posts that use it keep the entity. Delete this variant if the former name was a typo."
 msgstr "Прежнее название «%s» добавлено в варианты написания: записи, где оно встречается, сохранят связь с сущностью. Удалите этот вариант, если прежнее название было опечаткой."
+
+#, php-format
+msgid "data-ai-block values outside the vocabulary: %s (allowed: %s) — AEG ignores such sections"
+msgstr "Значения data-ai-block вне словаря: %s (допустимы: %s) — такие секции AEG не учитывает"
+
+#, php-format
+msgid "data-ai-block sections from the vocabulary: %s"
+msgstr "Секции data-ai-block из словаря: %s"
+
+msgid "No data-entity attributes in the post text"
+msgstr "Атрибутов data-entity в тексте записи нет"
+
+#, php-format
+msgid "data-entity attributes in the post text: %d (%s%s) — entities are passed only through the JSON-LD markup; the standard forbids such attributes"
+msgstr "В тексте записи атрибуты data-entity: %d (%s%s) — сущности передаются только через разметку JSON-LD, такие атрибуты запрещены стандартом"
+
+#, php-format
+msgid "data-fact values outside the vocabulary: %s (allowed: %s)"
+msgstr "Значения data-fact вне словаря: %s (допустимы: %s)"
+
+msgid "(empty)"
+msgstr "(пусто)"
+
+#, php-format
+msgid "data-fact from the vocabulary: %d (%s)"
+msgstr "data-fact из словаря: %d (%s)"
+
+#, php-format
+msgid "Headings deeper than H4: H5 — %d, H6 — %d (the article hierarchy is H2–H4)"
+msgstr "Заголовки глубже H4: H5 — %d, H6 — %d (иерархия статьи — H2–H4)"
+
+msgid "No headings deeper than H4"
+msgstr "Заголовков глубже H4 нет"
+
+#, php-format
+msgid "Several lead sections (%d) — one is needed (section order: %s)"
+msgstr "Секций lead несколько (%d) — нужна одна (порядок секций: %s)"
+
+#, php-format
+msgid "The lead section is not the first one (section order: %s) — move it to the beginning"
+msgstr "Секция lead не первая (порядок секций: %s) — перенесите её в начало"
+
+#, php-format
+msgid "One lead section opens the post (section order: %s)"
+msgstr "Секция lead одна и открывает публикацию (порядок секций: %s)"
+
+#, php-format
+msgid "The page is closed from indexing (meta %s): the max-image-preview directive is not needed"
+msgstr "Страница закрыта от индексации (meta %s): директива max-image-preview не нужна"
+
+msgid "The max-image-preview:large directive is missing (recommended for Google Discover)"
+msgstr "Отсутствует директива max-image-preview:large (рекомендуется для Google Discover)"
+
+msgid "The max-image-preview:large directive is present (allows large previews in Google)"
+msgstr "Директива max-image-preview:large присутствует (разрешает крупные превью в Google)"
+
+#, php-format
+msgid "; not checked (complex selectors): %s"
+msgstr "; не проверены (сложные селекторы): %s"
+
+#, php-format
+msgid "speakable selectors without a match on the page: %s%s"
+msgstr "Селекторы speakable без совпадения на странице: %s%s"
+
+#, php-format
+msgid "Every speakable selector finds an element on the page: %s%s"
+msgstr "Все селекторы speakable находят элемент на странице: %s%s"
+
+#, php-format
+msgid "Article type: %s (%s)"
+msgstr "Тип статьи: %s (%s)"
+
+#, php-format
+msgid "The post categories give different article types (%s) and no primary category is set — the markup uses Article. Choose the type in the AEG box of the post or set the primary category in the SEO plugin"
+msgstr "Рубрики записи дают разные типы статьи (%s), основная рубрика не задана — в разметке Article. Выберите тип в блоке AEG записи или задайте основную рубрику в SEO-плагине"
+
+msgid "chosen in the post"
+msgstr "выбран в записи"
+
+msgid "chosen for the post in the SEO plugin"
+msgstr "выбран для записи в SEO-плагине"
+
+msgid "by default"
+msgstr "по умолчанию"
+
+msgid "the post has no author"
+msgstr "у записи нет автора"
+
+msgid "the display name is the login — set “First Last” (Users → Profile → “Display name publicly as”)"
+msgstr "отображаемое имя совпадает с логином — задайте «Имя Фамилия» (Пользователи → Профиль → «Отображать как»)"
+
+msgid "the biography is empty (Users → Profile → “Biographical Info”): without it the author has no description in the markup"
+msgstr "биография не заполнена (Пользователи → Профиль → «Биография»): без неё у автора нет описания в разметке"
+
+#, php-format
+msgid "Author profile %s: %s"
+msgstr "Профиль автора %s: %s"
+
+#, php-format
+msgid "Author profile %s: name and biography (%d chars) are filled in"
+msgstr "Профиль автора %s: имя и биография (%d симв.) заполнены"
+
+msgid "in the AEG markup the modification date is earlier than the publication date"
+msgstr "в разметке AEG дата изменения раньше даты публикации"
+
+msgid "apart from the AEG markup, the page has no dates"
+msgstr "кроме разметки AEG, дат на странице нет"
+
+#, php-format
+msgid "Dates differ from the AEG markup (publication %s%s, site time): %s"
+msgstr "Даты расходятся с разметкой AEG (публикация %s%s, время сайта): %s"
+
+msgid ", modification "
+msgstr ", изменение "
+
+#, php-format
+msgid "Dates match the AEG markup: %s"
+msgstr "Даты совпадают с разметкой AEG: %s"
+
+msgid "publication"
+msgstr "публикация"
+
+msgid "modification"
+msgstr "изменение"
+
+msgid "earlier"
+msgstr "раньше"
+
+msgid "later"
+msgstr "позже"
+
+#, php-format
+msgid "%d d."
+msgstr "%d дн."
+
+#, php-format
+msgid "%d h %d min"
+msgstr "%d ч %d мин"
+
+#, php-format
+msgid "%d min"
+msgstr "%d мин"
+
+#, php-format
+msgid "%1$s %2$s"
+msgstr "на %1$s %2$s"
+
+msgid "meta tag "
+msgstr "метатег "
+
+msgid "date in the theme (<time>)"
+msgstr "дата в теме (<time>)"
+
+msgid "Yoast SEO markup"
+msgstr "разметка Yoast SEO"
+
+msgid "Rank Math markup"
+msgstr "разметка Rank Math"
+
+msgid "All in One SEO markup"
+msgstr "разметка All in One SEO"
+
+msgid "another markup block (manual, theme or plugin)"
+msgstr "другой блок разметки (ручной, темы или плагина)"
+
+#, php-format
+msgid "The meta description and the article description in the markup differ: meta «%s» (%d chars) ≠ JSON-LD «%s» (%d chars)"
+msgstr "Мета-описание и описание статьи в разметке различаются: meta «%s» (%d симв.) ≠ JSON-LD «%s» (%d симв.)"
+
+#, php-format
+msgid "The meta description matches the article description in the markup (%d chars)"
+msgstr "Мета-описание совпадает с описанием статьи в разметке (%d симв.)"
+
+#, php-format
+msgid "Additional markup repeats properties of the AEG article — %s"
+msgstr "Дополнительная разметка повторяет свойства статьи AEG — %s"
+
+#, php-format
+msgid "Additional markup (%d nodes) does not repeat properties of the AEG article"
+msgstr "Дополнительная разметка (%d узл.) не повторяет свойства статьи AEG"
+
+msgid "the AEG markup has no article image"
+msgstr "в разметке AEG нет картинки статьи"
+
+msgid "image in the AEG markup"
+msgstr "картинка в разметке AEG"
+
+#, php-format
+msgid "the AEG markup and og:image have different images (%s and %s) — previews in social networks and in search will not show the image of the markup"
+msgstr "в разметке AEG и в og:image разные картинки (%s и %s) — превью в соцсетях и в поиске покажет не то, что в разметке"
+
+#, php-format
+msgid "the main image on the page (%s) is not the one in the AEG markup (%s)"
+msgstr "главная картинка на странице (%s) не та, что в разметке AEG (%s)"
+
+msgid "Article image: "
+msgstr "Картинка статьи: "
+
+msgid "AEG markup"
+msgstr "разметка AEG"
+
+msgid "image on the page"
+msgstr "картинка на странице"
+
+#, php-format
+msgid "Article image is consistent: %s%s — %s"
+msgstr "Картинка статьи согласована: %s%s — %s"
+
+#, php-format
+msgid "%s — file %s does not open"
+msgstr "%s — файл %s не открывается"
+
+#, php-format
+msgid "%s — %d×%d given, the file %s is %d×%d"
+msgstr "%s — указано %d×%d, у файла %s %d×%d"
+
+#, php-format
+msgid "%s — a reduced copy %s, a larger original exists: %s %d×%d"
+msgstr "%s — уменьшенная копия %s, есть оригинал больше: %s %d×%d"
+
+msgid "the article has no image"
+msgstr "у статьи нет картинки"
+
+#, php-format
+msgid "width of image %s is unknown"
+msgstr "ширина картинки %s неизвестна"
+
+#, php-format
+msgid "Article image %s — %d×%d, narrower than %d px: for a large preview (Google Discover) upload an original at least %d px wide. A recommendation, not a requirement for every post"
+msgstr "Картинка статьи %s — %d×%d, уже %d px: для крупного превью (Google Discover) загрузите оригинал шириной от %d px. Рекомендация, не требование к каждой записи"
+
+#, php-format
+msgid "Article image %s — %d×%d (from %d px)"
+msgstr "Картинка статьи %s — %d×%d (от %d px)"
+
+msgid "(no @id)"
+msgstr "(без @id)"
+
+#, php-format
+msgid "The same article node is described several times (%s): %s — descriptions with one @id must not differ; keep one"
+msgstr "Один и тот же узел статьи описан несколько раз (%s): %s — описания с одним @id не должны расходиться; оставьте одно"
+
+#, php-format
+msgid "The page has %d separate article nodes with different @id (%s) — a duplicate article: keep one source of the article markup"
+msgstr "На странице %d отдельных узла статьи с разными @id (%s) — дубль статьи: оставьте один источник разметки статьи"
+
+#, php-format
+msgid "%s (article — AEG gives it)"
+msgstr "%s (статья — её даёт AEG)"
+
+#, php-format
+msgid "%s (page / site — AEG and the SEO plugin give them)"
+msgstr "%s (страница / сайт — их дают AEG и SEO-плагин)"
+
+#, php-format
+msgid "FAQPage, questions: %d (AEG gives the FAQ)"
+msgstr "FAQPage, вопросов: %d (FAQ даёт AEG)"
+
+#, php-format
+msgid "FAQPage, questions: %d"
+msgstr "FAQPage, вопросов: %d"
+
+#, php-format
+msgid "%s «%s» (AEG has it)"
+msgstr "%s «%s» (есть у AEG)"
+
+#, php-format
+msgid "%s «%s» (AEG has it; only in the manual node: %s)"
+msgstr "%s «%s» (есть у AEG; только в ручном узле: %s)"
+
+msgid "No manual markup on the page"
+msgstr "Ручной разметки на странице нет"
+
+msgid "Manual markup — only what AEG does not do (fine-tuning): "
+msgstr "Ручная разметка — только то, чего AEG не делает (тонкая настройка): "
+
+msgid "no nodes"
+msgstr "узлов нет"
+
+msgid "can be removed — "
+msgstr "можно удалить — "
+
+msgid "AEG did not find on this post (add to the AEG Site Dictionary or to the spelling variants of a Dictionary entry, then remove from the manual markup) — "
+msgstr "AEG не нашёл на этой записи (добавьте в Словарь AEG или в варианты написания записи Словаря, затем удалите из ручной разметки) — "
+
+msgid "FAQ that AEG did not find on the page (format the questions as a block headed “Frequently asked questions” with the questions in h3; if the page has no questions, remove the markup) — "
+msgstr "FAQ, которого AEG не нашёл на странице (оформите вопросы блоком с заголовком «Часто задаваемые вопросы» и вопросами в h3; если вопросов на странице нет — удалите разметку) — "
+
+msgid "AEG does not do this (keep as fine-tuning) — "
+msgstr "AEG этого не делает (оставить как тонкую настройку) — "
+
+msgid "Manual markup: "
+msgstr "Ручная разметка: "
+
+#, php-format
+msgid " and %d more"
+msgstr " и ещё %d"
+
+msgid "Keep one H1; change the others to H2"
+msgstr "Оставить один H1; остальные заменить на H2"
+
+msgid "Make sure there is a single non-empty title"
+msgstr "Обеспечить единственный непустой title"
+
+msgid "Fill in the meta description (in Yoast SEO or by hand)"
+msgstr "Заполнить мета-описание (через Yoast SEO или вручную)"
+
+msgid "Set a single absolute canonical URL"
+msgstr "Установить единственный абсолютный canonical"
+
+msgid "Set lang from the site locale (ru_RU → ru)"
+msgstr "Установить lang из локали сайта (ru_RU → ru)"
+
+msgid "Generate the Article schema from the Knowledge Graph"
+msgstr "Сгенерировать Article-схему из Knowledge Graph"
+
+msgid "Generate the FAQPage schema from FAQ blocks"
+msgstr "Сгенерировать FAQPage-схему из FAQ-блоков"
+
+msgid "Add the post author and a Person entity to the schema"
+msgstr "Добавить автора публикации и Person-сущность в схему"
+
+msgid "Fill in dateModified from the date of the last modification"
+msgstr "Заполнить dateModified из даты последней модификации"
+
+msgid "Generate BreadcrumbList from the section hierarchy"
+msgstr "Сгенерировать BreadcrumbList из иерархии разделов"
+
+msgid "Normalise the heading levels"
+msgstr "Нормализовать уровни заголовков"
+
+msgid "Allow large image previews in Google (in the SEO plugin settings or the theme)"
+msgstr "Разрешить крупные превью изображений в Google (через настройки SEO-плагина или тему)"
+
+msgid "Add meta tags for share previews in the SEO plugin (Yoast/Rank Math) or by hand in Header and Footer Scripts: twitter:card/title/description/image or og:title/description/image"
+msgstr "Добавить метатеги для превью при расшаривании через SEO-плагин (Yoast/Rank Math) или вручную в Header and Footer Scripts: twitter:card/title/description/image или og:title/description/image"
+
+msgid "Add alt text to all significant images (featured image and images in the content) for accessibility (WCAG 2.1) and SEO"
+msgstr "Добавить alt-текст ко всем значимым изображениям (featured image и изображения в контенте) для доступности (WCAG 2.1) и SEO"
+
+msgid "The meta description of the page and the article description in the markup differ. Usually the meta description is built by an SEO plugin template (title, category, site name) because the post has no description of its own: write it in the SEO plugin (Yoast SEO — the “Meta description” field in the post editor), and AEG will take the same text. If the description is set, check whether the theme or another plugin changes it"
+msgstr "Мета-описание страницы и описание статьи в разметке различаются. Обычно мета-описание собрано шаблоном SEO-плагина (заголовок, рубрика, название сайта), потому что у записи нет своего описания: напишите его в SEO-плагине (Yoast SEO — поле «Мета-описание» в редакторе записи), и AEG возьмёт тот же текст. Если описание задано, проверьте, не изменено ли оно темой или другим плагином"
+
+msgid "Replace data-ai-block values outside the vocabulary (lead/facts/analysis/faq/sources/empty) with allowed ones; the list of values — RICH-ARTICLE-DESIGN §4.1.2"
+msgstr "Заменить значения data-ai-block вне словаря (lead/facts/analysis/faq/sources/empty) на допустимые; список значений — RICH-ARTICLE-DESIGN §4.1.2"
+
+msgid "Move the lead section to the beginning of the post; remove repeated lead sections"
+msgstr "Переместить секцию lead в начало публикации; удалить повторные lead-секции"
+
+msgid "Remove from the speakable list the selectors without a match in the HTML (filter aeg_speakable_selectors or another markup source) or bring the matching elements back to the page; adding sections is an editorial action"
+msgstr "Убрать из speakable-списка селекторы без совпадения в HTML (фильтр aeg_speakable_selectors или другой источник разметки) либо вернуть на страницу соответствующие элементы; добавление секций — редакционное действие"
+
+msgid "Remove from the additional markup (Event, FAQPage, HowTo and the like, usually inserted by hand or from a generator) the properties that repeat the AEG article: headline, datePublished, author, publisher, description — the article already gives them. Page and site nodes (WebPage, WebSite, Organization, Person — for example, the Yoast SEO block) are not checked; Article duplicates — see the repair text of SCHEMA-012 (ARCHITECTURE §1.13)"
+msgstr "Уберите из дополнительной разметки (Event, FAQPage, HowTo и т. п., обычно вставленной вручную или из генератора) свойства, которые повторяют статью AEG: headline, datePublished, author, publisher, description — их уже даёт статья. Узлы страницы и сайта (WebPage, WebSite, Organization, Person — например, блок Yoast SEO) не проверяются; Article-дубли — по repair-тексту SCHEMA-012 (ARCHITECTURE §1.13)"
+
+msgid "Manual markup (JSON-LD inserted by hand, by the theme or by another plugin; not AEG and not the SEO plugin) is phased out — AEG gives the markup. “Can be removed” — the article, page, FAQ and entities that are already in the AEG markup: remove these nodes from the manual block (compare first — if the manual node has data that AEG lacks, for example an address or a phone number, move it to the Site Dictionary or to “Site organization”). “AEG did not find on this post” — add the entity to the AEG Site Dictionary (or a spelling variant to an existing entry), then remove it from the manual block. “FAQ that AEG did not find” — format the questions as a block headed “Frequently asked questions” with the questions in h3; if the page has no questions, remove this markup (visible content only). “AEG does not do this” (services, prices, LocalBusiness, HowTo, events…) — keep it as fine-tuning"
+msgstr "Ручная разметка (JSON-LD, вставленный вручную, темой или другим плагином; не AEG и не SEO-плагин) постепенно убирается — разметку даёт AEG. «Можно удалить» — статья, страница, FAQ и сущности, которые уже есть в разметке AEG: удалите эти узлы из ручного блока (сначала сравните — если в ручном узле есть данные, которых нет у AEG, например адрес или телефон, перенесите их в Словарь или «Организацию сайта»). «AEG не нашёл на этой записи» — добавьте сущность в Словарь AEG (или вариант написания в существующую запись), затем удалите её из ручного блока. «FAQ, которого AEG не нашёл» — оформите вопросы блоком с заголовком «Часто задаваемые вопросы» и вопросами в h3; если вопросов на странице нет, удалите эту разметку (только видимый контент). «AEG этого не делает» (услуги, цены, LocalBusiness, HowTo, события…) — оставьте как тонкую настройку"
+
+msgid "The publication and modification dates on the page must match the AEG article markup. If a date differs in a manual markup block, remove the article node from it (AEG gives the article). If it differs in the SEO plugin meta tags or in the date the theme shows, check the date settings of that plugin or theme. The time zone of the post does not matter: +03:00 and +00:00 of the same moment are not an error"
+msgstr "Даты публикации и изменения на странице должны совпадать с разметкой статьи AEG. Если дата другая в ручном блоке разметки — удалите из него узел статьи (статью даёт AEG). Если в метатегах SEO-плагина или в дате, которую показывает тема, — проверьте настройки дат этого плагина или темы. Часовой пояс записи не важен: +03:00 и +00:00 одного и того же момента — не ошибка"
+
+msgid "The author markup is built from the WordPress profile. Fill in “Biographical Info” with facts (specialisation, experience) — it goes into the markup as the author description; in “Display name publicly as” choose “First Last”, not the login. Users → Profile (or the profile of the post author)"
+msgstr "Разметка автора строится из профиля WordPress. Заполните «Биографию» фактами (специализация, опыт) — она попадает в разметку как описание автора; в поле «Отображать как» выберите «Имя Фамилия», а не логин. Пользователи → Профиль (или профиль автора записи)"
+
+msgid "The article image in the AEG markup, og:image and the main image on the page must be one full-size file with correct dimensions. Give the post a full-size featured image (AEG takes it); check which image the SEO plugin puts into og:image (Yoast SEO — the “Social” tab in the post editor); if the file does not open, upload it again to the Media Library"
+msgstr "Картинка статьи в разметке AEG, og:image и главная картинка на странице должны быть одним файлом полного размера с верными размерами. Задайте записи миниатюру полного размера (AEG берёт её); проверьте, какую картинку SEO-плагин ставит в og:image (Yoast SEO — вкладка «Соцсети» в редакторе записи); если файл не открывается — загрузите его заново в Медиафайлы"
+
+msgid "A recommendation for a large preview (Google Discover), not a requirement for every post: for posts meant for large display, upload an original image at least 1200 px wide and make it the featured image of the post. AEG does not enlarge images"
+msgstr "Рекомендация для крупного превью (Google Discover), не требование к каждой записи: для материалов, рассчитанных на крупный показ, загрузите оригинал картинки шириной от 1200 px и сделайте его миниатюрой записи. AEG картинку не увеличивает"
+
+msgid "Remove the data-entity, data-entity-id, data-entity-type attributes from the post text (code view in the editor): entities are passed only through the JSON-LD markup that AEG builds. Add the entity you need to the AEG Site Dictionary"
+msgstr "Удалите атрибуты data-entity, data-entity-id, data-entity-type из текста записи (режим кода в редакторе): сущности передаются только через разметку JSON-LD, которую строит AEG. Нужную сущность добавьте в Словарь AEG"
+
+msgid "Replace the data-fact value with confirmed, estimated or disputed"
+msgstr "Замените значение data-fact на confirmed (подтверждено), estimated (оценка) или disputed (оспаривается)"
+
+msgid "Raise H5 / H6 headings to H4 or make them a plain paragraph with emphasis: the article hierarchy is H2–H4"
+msgstr "Поднимите заголовки H5 / H6 до H4 или оформите их обычным абзацем с выделением: иерархия статьи — H2–H4"
+
+msgid "The post categories give different article types and no primary category is set: AEG uses Article. Choose the type in the AEG box of the post (“Article type”) or set the primary category in the SEO plugin (Yoast SEO, Rank Math). Category types — AEG → Site organization → Article types"
+msgstr "Рубрики записи дают разные типы статьи, а основная рубрика не задана: AEG ставит Article. Выберите тип в блоке AEG записи («Тип статьи») или задайте основную рубрику в SEO-плагине (Yoast SEO, Rank Math). Типы рубрик — AEG → Организация сайта → Типы статей"
+
+msgid "Shorten or extend the title to 30–60 characters"
+msgstr "Сократить или дополнить title до диапазона 30–60 символов"
+
+msgid "Bring the description length to 70–160 characters"
+msgstr "Привести длину description к диапазону 70–160 символов"
+
+msgid "Transliterate the slug; remove parameters from the URL"
+msgstr "Транслитерировать slug; убрать параметры из URL"
+
+msgid "Restore the missing endpoint node or drop the edge"
+msgstr "Восстановить недостающий узел-эндпоинт либо исключить ребро"
+
+msgid "Link the node to the graph or exclude it from the projection"
+msgstr "Связать узел с графом либо исключить из проекции"
+
+msgid "Finish the merge/deprecation in the Entity Manager"
+msgstr "Завершить merge/deprecation через Entity Manager"
+
+msgid "Fix how GraphBuilder forms the provenance"
+msgstr "Исправить формирование provenance в GraphBuilder"
+
+msgid "Specify the source: the detector name or a manual origin"
+msgstr "Уточнить источник: имя детектора либо manual-происхождение"
+
+msgid "Register the type in the vocabulary or fix the builder"
+msgstr "Зарегистрировать тип в словаре либо исправить builder"
+
+msgid "Remove the duplication in the GraphBuilder assembly"
+msgstr "Устранить дубликацию в сборке GraphBuilder"
+
+msgid "Deduplicate the edges in the GraphBuilder assembly"
+msgstr "Дедуплицировать рёбра в сборке GraphBuilder"
+
+msgid "Fix the assembly of system nodes in GraphBuilder"
+msgstr "Исправить сборку system-узлов GraphBuilder"
+
+msgid "Fix the Mapper/Renderer contract"
+msgstr "Исправить контракт Mapper/Renderer"
+
+msgid "Check the Mapper: a document without nodes must not reach the Renderer"
+msgstr "Проверить Mapper: документ без узлов не должен достигать Renderer"
+
+msgid "Resolve the @id collision"
+msgstr "Устранить коллизию @id"
+
+msgid "Restore the target node or remove the reference"
+msgstr "Восстановить целевой узел либо убрать ссылку"
+
+msgid "Fix sameAs in the Entity Storage"
+msgstr "Исправить sameAs в Entity Storage"
+
+msgid "Resolve the M7 contract violation"
+msgstr "Устранить нарушение контракта M7"
+
+msgid "Fix the MAIN_ENTITY edge or remove the reference"
+msgstr "Исправить ребро MAIN_ENTITY либо убрать ссылку"
+
+msgid "Restore the blocking fields in the graph/mapper"
+msgstr "Восстановить блокирующие поля в графе/маппере"
+
+msgid "Complete the graph properties"
+msgstr "Дополнить graph-свойства"
+
+msgid "Deduplicate the references in RelationMapper"
+msgstr "Дедуплицировать ссылки в RelationMapper"
+
+msgid "An editorial decision: check whether the entity should be about (Entity Browser / graph links); AEG does not automate the semantic choice"
+msgstr "Редакционное решение: проверьте, должна ли сущность быть about (Entity Browser / связи графа); AEG не автоматизирует семантический выбор"
+
+msgid "Duplicate Article markup: exactly one Article/NewsArticle node must describe the page. Choose which markup source to keep and turn off the other: (1) manual markup (JSON-LD in Header/Footer Scripts) — remove the manual Article node; (2) Yoast SEO — post editor → “Schema” tab → “Article type” = None (the per-post setting overrides the global one) or for all posts: Content types → Posts → Schema; (3) Rank Math — turn off the Article output in the schema settings. AEG keeps adding entities (Person, Place, Organization) from the knowledge graph and does not interfere with the SEO plugin."
+msgstr "Дубль разметки Article: страницу должен описывать ровно один узел Article/NewsArticle. Выберите, какой источник разметки оставить, и отключите второй: (1) ручная разметка (JSON-LD в Header/Footer Scripts) — удалите ручной узел Article; (2) Yoast SEO — редактор записи → вкладка «Схема» → «Тип статьи» = Пусто (настройка для конкретной записи переопределяет общую) либо для всех записей: Типы содержимого → Записи → Схема; (3) Rank Math — отключите вывод Article в настройках схемы. AEG продолжает добавлять сущности (Person, Place, Organization) из графа знаний и не мешает SEO-плагину."
+
+msgid "Remove the guard bypass"
+msgstr "Устранить обход guard"
+
+msgid "Add the mandatory Product fields: name, offers (price, priceCurrency), sku/gtin"
+msgstr "Добавить обязательные поля Product: name, offers (price, priceCurrency), sku/gtin"
+
+msgid "Add the mandatory Article fields: headline, datePublished, author, publisher"
+msgstr "Добавить обязательные поля Article: headline, datePublished, author, publisher"
+
+msgid "Fix the semantics: roles, aria attributes"
+msgstr "Исправить семантику: роли, aria-атрибуты"
+
+msgid "Remove layout shifts"
+msgstr "Устранить сдвиги макета"
+
+msgid "Bring llms.txt in line with the recommendations"
+msgstr "Привести llms.txt к рекомендациям"
+
+msgid "Register the WebMCP tools"
+msgstr "Зарегистрировать инструменты WebMCP"
+
+msgid "Declare the forms as WebMCP tools"
+msgstr "Декларировать формы как инструменты WebMCP"
+
+msgid "Fix the WebMCP tool schemas"
+msgstr "Исправить схемы инструментов WebMCP"
+
+msgid "Move rendering to the server (SSR/SSG)"
+msgstr "Перенести рендеринг на сервер (SSR/SSG)"

@@ -17,7 +17,8 @@
  *
  * Cache coherence: the graph and schema projection cache keys include
  * revision(); it is bumped when the AEG settings, the site title, the site
- * icon, the Customizer (logo) or the Yoast settings change, so every
+ * icon, the Customizer (logo), the Yoast settings change or a plugin is
+ * activated or deactivated, so every
  * cached projection is rebuilt with the new identity on its next view.
  *
  * @package AEG\Support
@@ -74,6 +75,19 @@ final class SiteIdentity
 				}
 			});
 		}
+
+		/*
+		 * 1.0.0-rc1 (rc gate, RC-8 check): a plugin activated or deactivated
+		 * can change the sources of the markup — the SEO plugin that gives
+		 * the description (Yoast, Rank Math, SEOPress, The SEO Framework,
+		 * Simple SEO Meta Tags), Yoast's site representation, the primary
+		 * category. Cached projections kept the old values for up to a day
+		 * (TTL): topseo.by, Rank Math deactivated — the description of
+		 * Rank Math stayed in the markup. Projections are rebuilt lazily,
+		 * on the next view of each page, as after an AEG settings change.
+		 */
+		add_action('activated_plugin', [ self::class, 'bumpRevision' ]);
+		add_action('deactivated_plugin', [ self::class, 'bumpRevision' ]);
 	}
 
 	/**

@@ -71,8 +71,8 @@ final class DataFactValidator implements ValidatorInterface
 				'result'   => 'FAIL',
 				'target'   => 'content',
 				'evidence' => sprintf(
-					'Значения data-fact вне словаря: %s (допустимы: %s)',
-					implode(', ', array_map(static fn (string $v): string => '' === $v ? '(пусто)' : $v, $unknown)),
+					/* translators: %s / %d: values filled in by the check, in this order. */ __('data-fact values outside the vocabulary: %s (allowed: %s)', 'aeg-for-wordpress'),
+					implode(', ', array_map(static fn (string $v): string => '' === $v ? __('(empty)', 'aeg-for-wordpress') : $v, $unknown)),
 					implode(', ', self::VOCABULARY)
 				),
 			];
@@ -81,7 +81,7 @@ final class DataFactValidator implements ValidatorInterface
 		return [
 			'result'   => 'PASS',
 			'target'   => 'content',
-			'evidence' => sprintf('data-fact из словаря: %d (%s)', count($values), implode(', ', array_values(array_unique($values)))),
+			'evidence' => sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('data-fact from the vocabulary: %d (%s)', 'aeg-for-wordpress'), count($values), implode(', ', array_values(array_unique($values)))),
 		];
 	}
 }

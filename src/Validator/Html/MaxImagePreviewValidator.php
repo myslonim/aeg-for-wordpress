@@ -62,7 +62,7 @@ final class MaxImagePreviewValidator implements ValidatorInterface
             return [
                 'result'   => 'NOT_APPLICABLE',
                 'target'   => 'html',
-                'evidence' => sprintf('Страница закрыта от индексации (meta %s): директива max-image-preview не нужна', $robots),
+                'evidence' => sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('The page is closed from indexing (meta %s): the max-image-preview directive is not needed', 'aeg-for-wordpress'), $robots),
             ];
         }
 
@@ -85,14 +85,14 @@ final class MaxImagePreviewValidator implements ValidatorInterface
             return [
                 'result'   => 'FAIL',
                 'target'   => 'html',
-                'evidence' => 'Отсутствует директива max-image-preview:large (рекомендуется для Google Discover)',
+                'evidence' => __('The max-image-preview:large directive is missing (recommended for Google Discover)', 'aeg-for-wordpress'),
             ];
         }
 
         return [
             'result'   => 'PASS',
             'target'   => 'html',
-            'evidence' => 'Директива max-image-preview:large присутствует (разрешает крупные превью в Google)',
+            'evidence' => __('The max-image-preview:large directive is present (allows large previews in Google)', 'aeg-for-wordpress'),
         ];
     }
 

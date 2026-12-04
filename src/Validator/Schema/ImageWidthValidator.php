@@ -53,7 +53,7 @@ final class ImageWidthValidator implements ValidatorInterface
 		$image = ArticleImageFacts::aegImage($html, (int) ($asset['post_id'] ?? 0), (string) ($asset['url'] ?? ''))
 			?? ArticleImageFacts::ogImage($html);
 		if (null === $image) {
-			return self::result('NOT_APPLICABLE', 'у статьи нет картинки');
+			return self::result('NOT_APPLICABLE', __('the article has no image', 'aeg-for-wordpress'));
 		}
 
 		$file   = ArticleImageFacts::file($image['url']);
@@ -62,14 +62,14 @@ final class ImageWidthValidator implements ValidatorInterface
 		$name   = ArticleImageFacts::name($image['url']);
 
 		if ($width <= 0) {
-			return self::result('NOT_APPLICABLE', sprintf('ширина картинки %s неизвестна', $name));
+			return self::result('NOT_APPLICABLE', sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('width of image %s is unknown', 'aeg-for-wordpress'), $name));
 		}
 
 		if ($width < self::MIN_WIDTH) {
 			return self::result(
 				'FAIL',
 				sprintf(
-					'Картинка статьи %s — %d×%d, уже %d px: для крупного превью (Google Discover) загрузите оригинал шириной от %d px. Рекомендация, не требование к каждой записи',
+					/* translators: %s / %d: values filled in by the check, in this order. */ __('Article image %s — %d×%d, narrower than %d px: for a large preview (Google Discover) upload an original at least %d px wide. A recommendation, not a requirement for every post', 'aeg-for-wordpress'),
 					$name,
 					$width,
 					$height,
@@ -79,7 +79,7 @@ final class ImageWidthValidator implements ValidatorInterface
 			);
 		}
 
-		return self::result('PASS', sprintf('Картинка статьи %s — %d×%d (от %d px)', $name, $width, $height, self::MIN_WIDTH));
+		return self::result('PASS', sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('Article image %s — %d×%d (from %d px)', 'aeg-for-wordpress'), $name, $width, $height, self::MIN_WIDTH));
 	}
 
 	/**

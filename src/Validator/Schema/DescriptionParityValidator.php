@@ -81,7 +81,7 @@ final class DescriptionParityValidator implements ValidatorInterface
 				return self::result(
 					'FAIL',
 					sprintf(
-						'Мета-описание и описание статьи в разметке различаются: meta «%s» (%d симв.) ≠ JSON-LD «%s» (%d симв.)',
+						/* translators: %s / %d: values filled in by the check, in this order. */ __('The meta description and the article description in the markup differ: meta «%s» (%d chars) ≠ JSON-LD «%s» (%d chars)', 'aeg-for-wordpress'),
 						self::excerpt($metaText),
 						mb_strlen($metaText, 'UTF-8'),
 						self::excerpt($schemaText),
@@ -93,7 +93,7 @@ final class DescriptionParityValidator implements ValidatorInterface
 
 		return self::result(
 			'PASS',
-			sprintf('Мета-описание совпадает с описанием статьи в разметке (%d симв.)', mb_strlen($metaText, 'UTF-8'))
+			sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('The meta description matches the article description in the markup (%d chars)', 'aeg-for-wordpress'), mb_strlen($metaText, 'UTF-8'))
 		);
 	}
 

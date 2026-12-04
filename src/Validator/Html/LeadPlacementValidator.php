@@ -67,7 +67,7 @@ final class LeadPlacementValidator implements ValidatorInterface
 			return [
 				'result'   => 'FAIL',
 				'target'   => 'content',
-				'evidence' => sprintf('Секций lead несколько (%d) — нужна одна (порядок секций: %s)', $leads, implode(', ', $sections)),
+				'evidence' => sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('Several lead sections (%d) — one is needed (section order: %s)', 'aeg-for-wordpress'), $leads, implode(', ', $sections)),
 			];
 		}
 
@@ -75,14 +75,14 @@ final class LeadPlacementValidator implements ValidatorInterface
 			return [
 				'result'   => 'FAIL',
 				'target'   => 'content',
-				'evidence' => sprintf('Секция lead не первая (порядок секций: %s) — перенесите её в начало', implode(', ', $sections)),
+				'evidence' => sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('The lead section is not the first one (section order: %s) — move it to the beginning', 'aeg-for-wordpress'), implode(', ', $sections)),
 			];
 		}
 
 		return [
 			'result'   => 'PASS',
 			'target'   => 'content',
-			'evidence' => sprintf('Секция lead одна и открывает публикацию (порядок секций: %s)', implode(', ', $sections)),
+			'evidence' => sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('One lead section opens the post (section order: %s)', 'aeg-for-wordpress'), implode(', ', $sections)),
 		];
 	}
 }

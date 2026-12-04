@@ -4,7 +4,7 @@ Tags: schema, json-ld, structured data, entities, knowledge graph
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.0.0-beta4
+Stable tag: 1.0.0-rc1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,9 +22,10 @@ page, so search engines and AI systems see one consistent picture of the site.
 AEG prepares content to be understood better. It does not promise rankings,
 rich results or inclusion in AI answers.
 
-**This is a beta version.** It has been tested on eight live sites of the
-author for several weeks. Please read "Known limitations" below and make a
-backup before you install it.
+**This is a release candidate.** It has been tested on eight live sites of
+the author for several weeks. Coding-standard checks and automated tests are
+still to come before the stable version. Please read "Known limitations"
+below and make a backup before you install it.
 
 = What AEG does =
 
@@ -143,8 +144,6 @@ are random. Only errors are written by default.
   other languages, abbreviations and words with digits are found only in
   the spelling given in the Site Dictionary (any letter case); add other
   forms as dictionary variants.
-* Some explanations of the newer checks are in Russian only and cannot be
-  translated yet.
 * Batch Repair has no automatic rule that can be applied yet, so a dry run
   ends with "nothing to apply".
 * Check results are written to the AEG log at error level and without the
@@ -152,6 +151,16 @@ are random. Only errors are written by default.
 * Single sites only; multisite has not been tested.
 
 == Changelog ==
+
+= 1.0.0-rc1 - 2026-12-04 =
+* Fix: the markup is rebuilt when any plugin is activated or deactivated.
+  AEG takes the article description from the active SEO plugin, and before
+  this the cached markup kept the old description for up to a day.
+* Change: the explanations and repair hints of the newer checks have an
+  English source text and can be translated; the Russian translation is
+  unchanged.
+* Checked: with Rank Math SEO the article address follows its primary
+  category without extra code.
 
 = 1.0.0-beta4 - 2026-12-04 =
 * New: the built-in entities (16, see "Built-in entities") all have

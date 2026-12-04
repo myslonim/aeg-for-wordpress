@@ -15,8 +15,12 @@
  *   was removed does not count: WordPress then uses the lowest-ID
  *   category on the front end too);
  * - only when that category exists and is assigned to the post;
- * - Rank Math's primary category is NOT used here (not verified on the
- *   owner's sites); other SEO plugins can plug in through the
+ * - Rank Math needs nothing here: it filters `post_link_category` with
+ *   its primary category in every context (front end, admin, admin-ajax,
+ *   WP-CLI), so get_permalink() already returns the visitors' address
+ *   (checked on topseo.by, Rank Math SEO, 2026-12-04: primary category
+ *   changed in the editor and back, and the bulk search re-run — url and
+ *   @id followed it each time); other SEO plugins can plug in through the
  *   `aeg_primary_category` filter;
  * - otherwise the plain get_permalink() result, as before.
  *

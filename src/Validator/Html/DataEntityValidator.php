@@ -58,7 +58,7 @@ final class DataEntityValidator implements ValidatorInterface
 			return [
 				'result'   => 'PASS',
 				'target'   => 'content',
-				'evidence' => 'Атрибутов data-entity в тексте записи нет',
+				'evidence' => __('No data-entity attributes in the post text', 'aeg-for-wordpress'),
 			];
 		}
 
@@ -66,7 +66,7 @@ final class DataEntityValidator implements ValidatorInterface
 			'result'   => 'FAIL',
 			'target'   => 'content',
 			'evidence' => sprintf(
-				'В тексте записи атрибуты data-entity: %d (%s%s) — сущности передаются только через разметку JSON-LD, такие атрибуты запрещены стандартом',
+				/* translators: %s / %d: values filled in by the check, in this order. */ __('data-entity attributes in the post text: %d (%s%s) — entities are passed only through the JSON-LD markup; the standard forbids such attributes', 'aeg-for-wordpress'),
 				count($found),
 				implode(', ', array_slice(array_values(array_unique($found)), 0, 3)),
 				count(array_unique($found)) > 3 ? ', …' : ''

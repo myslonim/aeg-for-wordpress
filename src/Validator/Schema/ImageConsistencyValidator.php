@@ -53,18 +53,18 @@ final class ImageConsistencyValidator implements ValidatorInterface
 		$postId = (int) ($asset['post_id'] ?? 0);
 		$aeg    = ArticleImageFacts::aegImage($html, $postId, (string) ($asset['url'] ?? ''));
 		if (null === $aeg) {
-			return self::result('NOT_APPLICABLE', 'в разметке AEG нет картинки статьи');
+			return self::result('NOT_APPLICABLE', __('the AEG markup has no article image', 'aeg-for-wordpress'));
 		}
 
 		$og       = ArticleImageFacts::ogImage($html);
 		$featured = ArticleImageFacts::featuredSrc($html, $postId);
-		$problems = self::fileProblems('картинка в разметке AEG', $aeg);
+		$problems = self::fileProblems(__('image in the AEG markup', 'aeg-for-wordpress'), $aeg);
 
 		if (null !== $og) {
 			$problems = array_merge($problems, self::fileProblems('og:image', $og));
 			if (ArticleImageFacts::sameFileKey($og['url']) !== ArticleImageFacts::sameFileKey($aeg['url'])) {
 				$problems[] = sprintf(
-					'в разметке AEG и в og:image разные картинки (%s и %s) — превью в соцсетях и в поиске покажет не то, что в разметке',
+					/* translators: %s / %d: values filled in by the check, in this order. */ __('the AEG markup and og:image have different images (%s and %s) — previews in social networks and in search will not show the image of the markup', 'aeg-for-wordpress'),
 					ArticleImageFacts::name($aeg['url']),
 					ArticleImageFacts::name($og['url'])
 				);
@@ -73,27 +73,27 @@ final class ImageConsistencyValidator implements ValidatorInterface
 
 		if ('' !== $featured && ArticleImageFacts::sameFileKey($featured) !== ArticleImageFacts::sameFileKey($aeg['url'])) {
 			$problems[] = sprintf(
-				'главная картинка на странице (%s) не та, что в разметке AEG (%s)',
+				/* translators: %s / %d: values filled in by the check, in this order. */ __('the main image on the page (%s) is not the one in the AEG markup (%s)', 'aeg-for-wordpress'),
 				ArticleImageFacts::name($featured),
 				ArticleImageFacts::name($aeg['url'])
 			);
 		}
 
 		if ($problems !== []) {
-			return self::result('FAIL', 'Картинка статьи: ' . implode('; ', $problems));
+			return self::result('FAIL', __('Article image: ', 'aeg-for-wordpress') . implode('; ', $problems));
 		}
 
 		$file    = ArticleImageFacts::file($aeg['url']);
 		$size    = $file['width'] > 0 ? sprintf(' %d×%d', $file['width'], $file['height']) : '';
 		$sources = array_filter([
-			'разметка AEG',
+			__('AEG markup', 'aeg-for-wordpress'),
 			null !== $og ? 'og:image' : '',
-			'' !== $featured ? 'картинка на странице' : '',
+			'' !== $featured ? __('image on the page', 'aeg-for-wordpress') : '',
 		]);
 
 		return self::result(
 			'PASS',
-			sprintf('Картинка статьи согласована: %s%s — %s', ArticleImageFacts::name($aeg['url']), $size, implode(', ', $sources))
+			sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('Article image is consistent: %s%s — %s', 'aeg-for-wordpress'), ArticleImageFacts::name($aeg['url']), $size, implode(', ', $sources))
 		);
 	}
 
@@ -111,7 +111,7 @@ final class ImageConsistencyValidator implements ValidatorInterface
 		$name = ArticleImageFacts::name($image['url']);
 
 		if (false === $file['exists']) {
-			return [ sprintf('%s — файл %s не открывается', $label, $name) ];
+			return [ sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('%s — file %s does not open', 'aeg-for-wordpress'), $label, $name) ];
 		}
 
 		$problems = [];
@@ -119,7 +119,7 @@ final class ImageConsistencyValidator implements ValidatorInterface
 			&& ($image['width'] !== $file['width'] || ($image['height'] > 0 && $image['height'] !== $file['height']))
 		) {
 			$problems[] = sprintf(
-				'%s — указано %d×%d, у файла %s %d×%d',
+				/* translators: %s / %d: values filled in by the check, in this order. */ __('%s — %d×%d given, the file %s is %d×%d', 'aeg-for-wordpress'),
 				$label,
 				$image['width'],
 				$image['height'],
@@ -133,7 +133,7 @@ final class ImageConsistencyValidator implements ValidatorInterface
 		if ('' !== $original) {
 			$full       = ArticleImageFacts::file($original);
 			$problems[] = sprintf(
-				'%s — уменьшенная копия %s, есть оригинал больше: %s %d×%d',
+				/* translators: %s / %d: values filled in by the check, in this order. */ __('%s — a reduced copy %s, a larger original exists: %s %d×%d', 'aeg-for-wordpress'),
 				$label,
 				$name,
 				ArticleImageFacts::name($original),

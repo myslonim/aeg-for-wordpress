@@ -127,13 +127,13 @@ final class ExtensionBaseDupValidator implements ValidatorInterface
 		if ($duplicates !== []) {
 			return self::result(
 				'FAIL',
-				sprintf('Дополнительная разметка повторяет свойства статьи AEG — %s', implode('; ', $duplicates))
+				sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('Additional markup repeats properties of the AEG article — %s', 'aeg-for-wordpress'), implode('; ', $duplicates))
 			);
 		}
 
 		return self::result(
 			'PASS',
-			sprintf('Дополнительная разметка (%d узл.) не повторяет свойства статьи AEG', $checked)
+			sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('Additional markup (%d nodes) does not repeat properties of the AEG article', 'aeg-for-wordpress'), $checked)
 		);
 	}
 

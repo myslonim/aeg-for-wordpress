@@ -95,7 +95,7 @@ final class DateParityValidator implements ValidatorInterface
 		$checked  = [];
 
 		if (null !== $modified && $modified['time'] + self::TOLERANCE < $published['time']) {
-			$problems[] = 'в разметке AEG дата изменения раньше даты публикации';
+			$problems[] = __('in the AEG markup the modification date is earlier than the publication date', 'aeg-for-wordpress');
 		}
 
 		foreach (self::sources($html, $blocks, $baseIndex, $postId, $url) as $source) {
@@ -107,16 +107,16 @@ final class DateParityValidator implements ValidatorInterface
 		}
 
 		if ($checked === [] && $problems === []) {
-			return self::result('NOT_APPLICABLE', 'кроме разметки AEG, дат на странице нет');
+			return self::result('NOT_APPLICABLE', __('apart from the AEG markup, the page has no dates', 'aeg-for-wordpress'));
 		}
 
 		if ($problems !== []) {
 			return self::result(
 				'FAIL',
 				sprintf(
-					'Даты расходятся с разметкой AEG (публикация %s%s, время сайта): %s',
+					/* translators: %s / %d: values filled in by the check, in this order. */ __('Dates differ from the AEG markup (publication %s%s, site time): %s', 'aeg-for-wordpress'),
 					self::local($published['time']),
-					null !== $modified ? ', изменение ' . self::local($modified['time']) : '',
+					null !== $modified ? __(', modification ', 'aeg-for-wordpress') . self::local($modified['time']) : '',
 					implode('; ', array_unique($problems))
 				)
 			);
@@ -124,7 +124,7 @@ final class DateParityValidator implements ValidatorInterface
 
 		return self::result(
 			'PASS',
-			sprintf('Даты совпадают с разметкой AEG: %s', implode(', ', array_keys($checked)))
+			sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('Dates match the AEG markup: %s', 'aeg-for-wordpress'), implode(', ', array_keys($checked)))
 		);
 	}
 
@@ -145,9 +145,9 @@ final class DateParityValidator implements ValidatorInterface
 		}
 
 		$targets = match ($source['kind']) {
-			'published' => [ 'публикация' => $published ],
-			'modified'  => null !== $modified ? [ 'изменение' => $modified ] : [],
-			default     => array_filter([ 'публикация' => $published, 'изменение' => $modified ]),
+			'published' => [ __('publication', 'aeg-for-wordpress') => $published ],
+			'modified'  => null !== $modified ? [ __('modification', 'aeg-for-wordpress') => $modified ] : [],
+			default     => array_filter([ __('publication', 'aeg-for-wordpress') => $published, __('modification', 'aeg-for-wordpress') => $modified ]),
 		};
 		if ($targets === []) {
 			return null;
@@ -207,17 +207,17 @@ final class DateParityValidator implements ValidatorInterface
 	private static function describe(int $diff, bool $day): string
 	{
 		$abs  = abs($diff);
-		$side = $diff < 0 ? 'раньше' : 'позже';
+		$side = $diff < 0 ? __('earlier', 'aeg-for-wordpress') : __('later', 'aeg-for-wordpress');
 
 		if ($day || $abs >= 2 * 86400) {
-			$text = sprintf('%d дн.', (int) round($abs / 86400));
+			$text = sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('%d d.', 'aeg-for-wordpress'), (int) round($abs / 86400));
 		} elseif ($abs >= 3600) {
-			$text = sprintf('%d ч %d мин', intdiv($abs, 3600), intdiv($abs % 3600, 60));
+			$text = sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('%d h %d min', 'aeg-for-wordpress'), intdiv($abs, 3600), intdiv($abs % 3600, 60));
 		} else {
-			$text = sprintf('%d мин', max(1, intdiv($abs, 60)));
+			$text = sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('%d min', 'aeg-for-wordpress'), max(1, intdiv($abs, 60)));
 		}
 
-		return sprintf('на %s %s', $text, $side);
+		return sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('%1$s %2$s', 'aeg-for-wordpress'), $text, $side);
 	}
 
 	/**
@@ -242,12 +242,12 @@ final class DateParityValidator implements ValidatorInterface
 		] as $property => $kind) {
 			$value = self::meta($html, $property);
 			if ('' !== $value) {
-				$sources[] = [ 'label' => 'метатег ' . $property, 'kind' => $kind, 'value' => $value ];
+				$sources[] = [ 'label' => __('meta tag ', 'aeg-for-wordpress') . $property, 'kind' => $kind, 'value' => $value ];
 			}
 		}
 
 		foreach (self::themeTimes($html, $postId) as $time) {
-			$sources[] = [ 'label' => 'дата в теме (<time>)', 'kind' => $time['kind'], 'value' => $time['value'] ];
+			$sources[] = [ 'label' => __('date in the theme (<time>)', 'aeg-for-wordpress'), 'kind' => $time['kind'], 'value' => $time['value'] ];
 		}
 
 		$pageUrl = self::normalizeUrl($url);
@@ -443,22 +443,22 @@ final class DateParityValidator implements ValidatorInterface
 	{
 		$class = $block['class'];
 		if (str_contains($class, 'yoast')) {
-			return 'разметка Yoast SEO';
+			return __('Yoast SEO markup', 'aeg-for-wordpress');
 		}
 		if (str_contains($class, 'rank-math')) {
-			return 'разметка Rank Math';
+			return __('Rank Math markup', 'aeg-for-wordpress');
 		}
 		if (str_contains($class, 'aioseo')) {
-			return 'разметка All in One SEO';
+			return __('All in One SEO markup', 'aeg-for-wordpress');
 		}
 		$json = (string) wp_json_encode($block['data']);
 		if (str_contains($json, '\/#\/schema\/') || str_contains($json, '/#/schema/')) {
-			return 'разметка Yoast SEO';
+			return __('Yoast SEO markup', 'aeg-for-wordpress');
 		}
 		if (str_contains($json, '#richSnippet')) {
-			return 'разметка Rank Math';
+			return __('Rank Math markup', 'aeg-for-wordpress');
 		}
-		return 'другой блок разметки (ручной, темы или плагина)';
+		return __('another markup block (manual, theme or plugin)', 'aeg-for-wordpress');
 	}
 
 	/**
