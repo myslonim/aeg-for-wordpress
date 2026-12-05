@@ -23,7 +23,7 @@ final class EnvironmentDebugger
             'wordpress'           => get_bloginfo('version'),
             'php'                 => PHP_VERSION,
             'database'            => $wpdb->db_version(),
-            'server'              => $_SERVER['SERVER_SOFTWARE'] ?? 'unknown',
+            'server'              => isset($_SERVER['SERVER_SOFTWARE']) ? sanitize_text_field(wp_unslash($_SERVER['SERVER_SOFTWARE'])) : 'unknown',
             'site_url'            => get_site_url(),
             'home_url'            => get_home_url(),
             'language'            => get_locale(),

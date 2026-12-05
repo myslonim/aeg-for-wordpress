@@ -42,9 +42,9 @@ final class ArticleTypesTab
 
 		settings_errors('aeg_article_types');
 
-		echo '<p>' . esc_html__('The type of the articles in the markup, by category: Article for articles, analysis and reviews; NewsArticle for news about an event or a fact; BlogPosting for author blog posts. Google supports the three alike: the type tells search engines and AI what the publication is, it gives no extra ranking. Choose by the nature of the publications, not because the site is a blog.', 'aeg-for-wordpress') . '</p>';
-		echo '<p>' . esc_html__('A subcategory without its own type takes the type of its parent. A post in several categories takes the type of its primary category (Yoast SEO, Rank Math); with no primary category — the type shared by its categories; if they differ, Article, and the validator suggests choosing. The type chosen in the AEG box of a post wins over the categories.', 'aeg-for-wordpress') . '</p>';
-		echo '<p>' . esc_html__('The type chosen for a post in the SEO plugin (Yoast SEO: "Schema" tab of the post; Rank Math: "Schema" → Article) also wins over the categories: AEG keeps the choices of the editors, also after the article markup of the SEO plugin is turned off. Order: AEG box of the post → SEO plugin choice of the post → categories.', 'aeg-for-wordpress') . '</p>';
+		echo '<p>' . esc_html__('The type of the articles in the markup, by category: Article for articles, analysis and reviews; NewsArticle for news about an event or a fact; BlogPosting for author blog posts. Google supports the three alike: the type tells search engines and AI what the publication is, it gives no extra ranking. Choose by the nature of the publications, not because the site is a blog.', 'aeg-ai-entity-graph') . '</p>';
+		echo '<p>' . esc_html__('A subcategory without its own type takes the type of its parent. A post in several categories takes the type of its primary category (Yoast SEO, Rank Math); with no primary category — the type shared by its categories; if they differ, Article, and the validator suggests choosing. The type chosen in the AEG box of a post wins over the categories.', 'aeg-ai-entity-graph') . '</p>';
+		echo '<p>' . esc_html__('The type chosen for a post in the SEO plugin (Yoast SEO: "Schema" tab of the post; Rank Math: "Schema" → Article) also wins over the categories: AEG keeps the choices of the editors, also after the article markup of the SEO plugin is turned off. Order: AEG box of the post → SEO plugin choice of the post → categories.', 'aeg-ai-entity-graph') . '</p>';
 
 		$categories = get_terms([
 			'taxonomy'   => 'category',
@@ -52,7 +52,7 @@ final class ArticleTypesTab
 			'orderby'    => 'name',
 		]);
 		if (! is_array($categories) || $categories === []) {
-			echo '<p>' . esc_html__('The site has no categories.', 'aeg-for-wordpress') . '</p>';
+			echo '<p>' . esc_html__('The site has no categories.', 'aeg-ai-entity-graph') . '</p>';
 			return;
 		}
 
@@ -65,25 +65,25 @@ final class ArticleTypesTab
 			if ('' !== $yoast) {
 				echo '<div class="notice notice-info inline"><p>' . esc_html(sprintf(
 					/* translators: %s: Schema.org type or "none". */
-					__('Yoast SEO setting (confirmed): the default article type of posts is %s (Yoast SEO → Settings → Content types → Posts). A post may have its own type in its Yoast "Schema" tab.', 'aeg-for-wordpress'),
-					'None' === $yoast ? __('none (Yoast prints no article unless a post has its own type)', 'aeg-for-wordpress') : $yoast
+					__('Yoast SEO setting (confirmed): the default article type of posts is %s (Yoast SEO → Settings → Content types → Posts). A post may have its own type in its Yoast "Schema" tab.', 'aeg-ai-entity-graph'),
+					'None' === $yoast ? __('none (Yoast prints no article unless a post has its own type)', 'aeg-ai-entity-graph') : $yoast
 				)) . '</p></div>';
 			}
-			echo '<p>' . esc_html__('"Other markup" — the article type that Yoast SEO, Rank Math, the theme or another plugin prints on the checked posts of the category (the data comes from the validation of a post: when it is saved or in the bulk validation of AEG → Validator). The source "Yoast SEO" / "Rank Math" is confirmed by their markup block; "theme or another block" is an assumption from the page only. "Suggestion" — the type every checked post of the category prints (at least two posts), when it differs from AEG: move it to AEG, then turn the other article markup off (validator AEG-SCHEMA-012 shows the duplicate).', 'aeg-for-wordpress') . '</p>';
+			echo '<p>' . esc_html__('"Other markup" — the article type that Yoast SEO, Rank Math, the theme or another plugin prints on the checked posts of the category (the data comes from the validation of a post: when it is saved or in the bulk validation of AEG → Validator). The source "Yoast SEO" / "Rank Math" is confirmed by their markup block; "theme or another block" is an assumption from the page only. "Suggestion" — the type every checked post of the category prints (at least two posts), when it differs from AEG: move it to AEG, then turn the other article markup off (validator AEG-SCHEMA-012 shows the duplicate).', 'aeg-ai-entity-graph') . '</p>';
 			if ($external === []) {
-				echo '<div class="notice notice-warning inline"><p>' . esc_html__('No data on other markup yet: run the bulk validation (AEG → Validator) or save a few posts.', 'aeg-for-wordpress') . '</p></div>';
+				echo '<div class="notice notice-warning inline"><p>' . esc_html__('No data on other markup yet: run the bulk validation (AEG → Validator) or save a few posts.', 'aeg-ai-entity-graph') . '</p></div>';
 			}
 		}
 
 		echo '<form method="post">';
 		wp_nonce_field(self::NONCE_ACTION, self::NONCE_FIELD);
 		echo '<table class="widefat striped" style="max-width: 1200px;"><thead><tr>'
-			. '<th>' . esc_html__('Category', 'aeg-for-wordpress') . '</th>'
-			. '<th>' . esc_html__('Posts', 'aeg-for-wordpress') . '</th>'
-			. '<th>' . esc_html__('Article type', 'aeg-for-wordpress') . '</th>'
-			. '<th>' . esc_html__('In the markup', 'aeg-for-wordpress') . '</th>'
-			. '<th>' . esc_html__('Other markup (checked posts)', 'aeg-for-wordpress') . '</th>'
-			. '<th>' . esc_html__('Suggestion', 'aeg-for-wordpress') . '</th>'
+			. '<th>' . esc_html__('Category', 'aeg-ai-entity-graph') . '</th>'
+			. '<th>' . esc_html__('Posts', 'aeg-ai-entity-graph') . '</th>'
+			. '<th>' . esc_html__('Article type', 'aeg-ai-entity-graph') . '</th>'
+			. '<th>' . esc_html__('In the markup', 'aeg-ai-entity-graph') . '</th>'
+			. '<th>' . esc_html__('Other markup (checked posts)', 'aeg-ai-entity-graph') . '</th>'
+			. '<th>' . esc_html__('Suggestion', 'aeg-ai-entity-graph') . '</th>'
 			. '</tr></thead><tbody>';
 		$suggested = 0;
 
@@ -92,8 +92,8 @@ final class ArticleTypesTab
 			$value     = $own[$termId] ?? self::INHERIT;
 			$effective = ArticleType::forCategory($termId);
 			$inherit   = $term->parent > 0
-				? __('As the parent category', 'aeg-for-wordpress')
-				: __('Default (Article)', 'aeg-for-wordpress');
+				? __('As the parent category', 'aeg-ai-entity-graph')
+				: __('Default (Article)', 'aeg-ai-entity-graph');
 
 			echo '<tr><td>' . esc_html(str_repeat('— ', $depth) . $term->name) . ' <code>' . esc_html($term->slug) . '</code></td>';
 			echo '<td>' . esc_html((string) (int) $term->count) . '</td>';
@@ -110,7 +110,7 @@ final class ArticleTypesTab
 				$from   = $parent instanceof \WP_Term
 					? ' ' . sprintf(
 						/* translators: %s: category name. */
-						__('(from «%s»)', 'aeg-for-wordpress'),
+						__('(from «%s»)', 'aeg-ai-entity-graph'),
 						$parent->name
 					)
 					: '';
@@ -130,7 +130,7 @@ final class ArticleTypesTab
 				foreach (array_keys($stats['sources']) as $source) {
 					$sources[] = self::sourceLabel((string) $source);
 				}
-				$otherText = ($parts === [] ? __('none', 'aeg-for-wordpress') : implode(', ', $parts) . ' — ' . implode(', ', $sources))
+				$otherText = ($parts === [] ? __('none', 'aeg-ai-entity-graph') : implode(', ', $parts) . ' — ' . implode(', ', $sources))
 					. ' (' . $stats['checked'] . ')';
 				$candidate = \AEG\Support\ExternalArticleType::suggestion($stats);
 				if ('' !== $candidate && $candidate !== $effective['type']) {
@@ -143,19 +143,19 @@ final class ArticleTypesTab
 		}
 
 		echo '</tbody></table>';
-		submit_button(__('Save', 'aeg-for-wordpress'));
+		submit_button(__('Save', 'aeg-ai-entity-graph'));
 		if ($suggested > 0) {
 			submit_button(
 				sprintf(
 					/* translators: %d: number of categories. */
-					__('Apply the suggestions (%d)', 'aeg-for-wordpress'),
+					__('Apply the suggestions (%d)', 'aeg-ai-entity-graph'),
 					$suggested
 				),
 				'secondary',
 				'aeg_apply_suggestions',
 				false
 			);
-			echo '<p class="description">' . esc_html__('Sets the suggested type as the own type of those categories; the other rows of the table are saved as they are shown.', 'aeg-for-wordpress') . '</p>';
+			echo '<p class="description">' . esc_html__('Sets the suggested type as the own type of those categories; the other rows of the table are saved as they are shown.', 'aeg-ai-entity-graph') . '</p>';
 		}
 		echo '</form>';
 	}
@@ -175,7 +175,7 @@ final class ArticleTypesTab
 			case 'rankmath':
 				return 'Rank Math';
 			default:
-				return __('theme or another block (assumption)', 'aeg-for-wordpress');
+				return __('theme or another block (assumption)', 'aeg-ai-entity-graph');
 		}
 	}
 
@@ -232,7 +232,7 @@ final class ArticleTypesTab
 		}
 
 		$posted = isset($_POST['aeg_article_type']) && is_array($_POST['aeg_article_type'])
-			? wp_unslash($_POST['aeg_article_type'])
+			? wp_unslash($_POST['aeg_article_type']) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- array: keys go through absint() and values through sanitize_text_field() and the ArticleType::TYPES list in the loop below.
 			: [];
 
 		$map = [];
@@ -258,7 +258,7 @@ final class ArticleTypesTab
 		add_settings_error(
 			'aeg_article_types',
 			'saved',
-			__('Article types saved. The markup of all pages is refreshed the next time they are opened; clear the page cache (WP Fastest Cache etc.) so that visitors see it.', 'aeg-for-wordpress'),
+			__('Article types saved. The markup of all pages is refreshed the next time they are opened; clear the page cache (WP Fastest Cache etc.) so that visitors see it.', 'aeg-ai-entity-graph'),
 			'success'
 		);
 	}

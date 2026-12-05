@@ -59,12 +59,12 @@ echo '<style>
 $repair_available = class_exists('\AEG\Repair\RepairUi');
 
 echo '<div class="wrap">';
-echo '<h1 class="wp-heading-inline">' . esc_html__('AEG Validator', 'aeg-for-wordpress') . '</h1>';
+echo '<h1 class="wp-heading-inline">' . esc_html__('AEG Validator', 'aeg-ai-entity-graph') . '</h1>';
 echo '<hr class="wp-header-end">';
 
 /* M10.4-UI: post-repair notice (toast) after admin-post redirect. */
 if ($repair_available) {
-	echo \AEG\Repair\RepairUi::renderNotice();
+	echo \AEG\Repair\RepairUi::renderNotice(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- RepairUi::renderNotice() builds the notice from esc_html() / esc_attr() parts.
 }
 
 /*
@@ -72,11 +72,11 @@ if ($repair_available) {
  * page with bulk=done when the last post is checked; the totals come from
  * the report just saved (same numbers as the quality control line below).
  */
-if (is_array($bulk) && isset($_GET['bulk']) && 'done' === sanitize_key(wp_unslash($_GET['bulk']))) {
+if (is_array($bulk) && isset($_GET['bulk']) && 'done' === sanitize_key(wp_unslash($_GET['bulk']))) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only: picks the notice shown after a redirect.
 	$aegDoneCounters = isset($bulk['counters']) && is_array($bulk['counters']) ? $bulk['counters'] : [];
 	echo '<div class="notice notice-success inline" style="margin: 12px 0;"><p>' . esc_html(sprintf(
 		/* translators: 1: posts checked, 2: AI-ready posts, 3: errors, 4: warnings, 5: notices. */
-		__('Bulk validation finished: posts checked: %1$d, AI-ready: %2$d, errors: %3$d, warnings: %4$d, notices: %5$d. The report is below.', 'aeg-for-wordpress'),
+		__('Bulk validation finished: posts checked: %1$d, AI-ready: %2$d, errors: %3$d, warnings: %4$d, notices: %5$d. The report is below.', 'aeg-ai-entity-graph'),
 		(int) ($bulk['posts_scanned'] ?? 0),
 		(int) ($bulk['ai_ready_count'] ?? 0),
 		(int) ($aegDoneCounters['errors'] ?? 0),
@@ -89,24 +89,24 @@ if (is_array($bulk) && isset($_GET['bulk']) && 'done' === sanitize_key(wp_unslas
 if (is_array($bulk)) {
 	$siteCounters = isset($bulk['counters']) && is_array($bulk['counters']) ? $bulk['counters'] : [];
 
-	echo '<h2>' . esc_html__('Knowledge base quality control', 'aeg-for-wordpress') . '</h2>';
+	echo '<h2>' . esc_html__('Knowledge base quality control', 'aeg-ai-entity-graph') . '</h2>';
 	echo '<p class="description">'
-		. esc_html__('AI-ready is an internal AEG criterion (Overall >= 80 and 0 errors). It does not guarantee inclusion in AI search.', 'aeg-for-wordpress')
+		. esc_html__('AI-ready is an internal AEG criterion (Overall >= 80 and 0 errors). It does not guarantee inclusion in AI search.', 'aeg-ai-entity-graph')
 		. '</p>';
 	echo '<p><strong>'
-		. esc_html(sprintf(__('AI-ready: %d / %d', 'aeg-for-wordpress'), (int) ($bulk['ai_ready_count'] ?? 0), (int) ($bulk['posts_scanned'] ?? 0)))
+		. esc_html(sprintf(/* translators: 1: AI-ready posts, 2: posts scanned */ __('AI-ready: %1$d / %2$d', 'aeg-ai-entity-graph'), (int) ($bulk['ai_ready_count'] ?? 0), (int) ($bulk['posts_scanned'] ?? 0)))
 		. '</strong>'
-		. ' | ' . esc_html(sprintf(__('Quality: %d/100', 'aeg-for-wordpress'), (int) ($bulk['overall_avg'] ?? 0)))
-		. ' | ' . esc_html(sprintf(__('Errors: %d', 'aeg-for-wordpress'), (int) ($siteCounters['errors'] ?? 0)))
-		. ' | ' . esc_html(sprintf(__('Warnings: %d', 'aeg-for-wordpress'), (int) ($siteCounters['warnings'] ?? 0)))
-		. ' | ' . esc_html(sprintf(__('Notices: %d', 'aeg-for-wordpress'), (int) ($siteCounters['notices'] ?? 0)))
-		. ' | ' . esc_html(sprintf(__('Generated: %s', 'aeg-for-wordpress'), (string) ($bulk['generated_at'] ?? '')))
+		. ' | ' . esc_html(sprintf(/* translators: %d: quality score out of 100 */ __('Quality: %d/100', 'aeg-ai-entity-graph'), (int) ($bulk['overall_avg'] ?? 0)))
+		. ' | ' . esc_html(sprintf(/* translators: %d: number of errors */ __('Errors: %d', 'aeg-ai-entity-graph'), (int) ($siteCounters['errors'] ?? 0)))
+		. ' | ' . esc_html(sprintf(/* translators: %d: number of warnings */ __('Warnings: %d', 'aeg-ai-entity-graph'), (int) ($siteCounters['warnings'] ?? 0)))
+		. ' | ' . esc_html(sprintf(/* translators: %d: number of notices */ __('Notices: %d', 'aeg-ai-entity-graph'), (int) ($siteCounters['notices'] ?? 0)))
+		. ' | ' . esc_html(sprintf(/* translators: %s: date and time the report was generated */ __('Generated: %s', 'aeg-ai-entity-graph'), (string) ($bulk['generated_at'] ?? '')))
 		. '</p>';
 
 	$tierLabels = [
-		'blocking'    => __('Blocking (ERROR)', 'aeg-for-wordpress'),
-		'recommended' => __('Recommended fix (WARNING)', 'aeg-for-wordpress'),
-		'editorial'   => __('Editorial review (NOTICE)', 'aeg-for-wordpress'),
+		'blocking'    => __('Blocking (ERROR)', 'aeg-ai-entity-graph'),
+		'recommended' => __('Recommended fix (WARNING)', 'aeg-ai-entity-graph'),
+		'editorial'   => __('Editorial review (NOTICE)', 'aeg-ai-entity-graph'),
 	];
 
 	foreach ($tierLabels as $tierKey => $tierLabel) {
@@ -126,11 +126,11 @@ if (is_array($bulk)) {
 			);
 
 			echo '<li>'
-				. esc_html(sprintf(__('Post %d', 'aeg-for-wordpress'), $tierPostId))
+				. esc_html(sprintf(/* translators: %d: post ID */ __('Post %d', 'aeg-ai-entity-graph'), $tierPostId))
 				. ' — ' . (int) ($tierRow['overall'] ?? 0) . '/100'
 				. ' — <code>' . esc_html(implode(', ', $tierRules)) . '</code>'
-				. ' — <a href="' . esc_url((string) get_edit_post_link($tierPostId)) . '">' . esc_html__('Open', 'aeg-for-wordpress') . '</a>'
-				. ' | <a href="' . esc_url(\AEG\Admin\ValidatorReportPage::reportUrl($tierPostId)) . '">' . esc_html__('Verify', 'aeg-for-wordpress') . '</a>'
+				. ' — <a href="' . esc_url((string) get_edit_post_link($tierPostId)) . '">' . esc_html__('Open', 'aeg-ai-entity-graph') . '</a>'
+				. ' | <a href="' . esc_url(\AEG\Admin\ValidatorReportPage::reportUrl($tierPostId)) . '">' . esc_html__('Verify', 'aeg-ai-entity-graph') . '</a>'
 				. '</li>';
 		}
 		echo '</ul>';
@@ -138,13 +138,13 @@ if (is_array($bulk)) {
 }
 
 /* Per-post report form. */
-echo '<h2>' . esc_html__('Per-post report', 'aeg-for-wordpress') . '</h2>';
+echo '<h2>' . esc_html__('Per-post report', 'aeg-ai-entity-graph') . '</h2>';
 echo '<form method="get">';
 echo '<input type="hidden" name="page" value="' . esc_attr(\AEG\Admin\ValidatorReportPage::PAGE_SLUG) . '" />';
 \AEG\Admin\ValidatorReportPage::nonceField();
-echo '<label for="report_post" style="margin-right:6px;">' . esc_html__('Post ID:', 'aeg-for-wordpress') . '</label>';
+echo '<label for="report_post" style="margin-right:6px;">' . esc_html__('Post ID:', 'aeg-ai-entity-graph') . '</label>';
 echo '<input type="number" id="report_post" name="report_post" min="1" value="' . esc_attr((string) $postId) . '" />';
-submit_button(__('Run report', 'aeg-for-wordpress'), 'secondary', 'submit', false);
+submit_button(__('Run report', 'aeg-ai-entity-graph'), 'secondary', 'submit', false);
 echo '</form>';
 
 /* M10.9-UI: Back to editor link (when coming from post editor). */
@@ -152,7 +152,7 @@ if ($postId > 0) {
 	$editUrl = get_edit_post_link($postId);
 	if ($editUrl) {
 		echo '<p style="margin-top: 12px;">';
-		echo '<a href="' . esc_url($editUrl) . '" class="button button-small">' . esc_html__('← Back to editor', 'aeg-for-wordpress') . '</a>';
+		echo '<a href="' . esc_url($editUrl) . '" class="button button-small">' . esc_html__('← Back to editor', 'aeg-ai-entity-graph') . '</a>';
 		echo '</p>';
 	}
 }
@@ -165,7 +165,7 @@ if ($report instanceof \AEG\Validator\ValidatorReport) {
 		echo '<div class="notice notice-error inline"><p>'
 			. esc_html(sprintf(
 				/* translators: %s: reason. */
-				__('The report was not built: %s', 'aeg-for-wordpress'),
+				__('The report was not built: %s', 'aeg-ai-entity-graph'),
 				(string) $reportFailed
 			))
 			. '</p></div>';
@@ -173,21 +173,21 @@ if ($report instanceof \AEG\Validator\ValidatorReport) {
 	/* M9.4-UI status line: status → quality → reasons. */
 	echo '<p><strong>'
 		. esc_html(sprintf(
-			__('AI-ready: %s', 'aeg-for-wordpress'),
+			/* translators: %s: AI-ready status (yes / no) */ __('AI-ready: %s', 'aeg-ai-entity-graph'),
 			($score instanceof \AEG\Validator\ValidatorScore && $score->aiReady)
-				? __('yes', 'aeg-for-wordpress')
-				: __('no', 'aeg-for-wordpress')
+				? __('yes', 'aeg-ai-entity-graph')
+				: __('no', 'aeg-ai-entity-graph')
 		))
 		. '</strong>'
-		. ' | ' . esc_html(sprintf(__('Quality: %d/100', 'aeg-for-wordpress'), $score instanceof \AEG\Validator\ValidatorScore ? $score->overall : 0))
+		. ' | ' . esc_html(sprintf(/* translators: %d: quality score out of 100 */ __('Quality: %d/100', 'aeg-ai-entity-graph'), $score instanceof \AEG\Validator\ValidatorScore ? $score->overall : 0))
 		. ' | ' . esc_html(sprintf(
-			__('Errors: %d | Warnings: %d | Notices: %d | Passed: %d', 'aeg-for-wordpress'),
+			/* translators: 1: errors, 2: warnings, 3: notices, 4: passed checks */ __('Errors: %1$d | Warnings: %2$d | Notices: %3$d | Passed: %4$d', 'aeg-ai-entity-graph'),
 			$counters['errors'],
 			$counters['warnings'],
 			$counters['notices'],
 			$report->passedCount
 		))
-		. ' | ' . esc_html(sprintf(__('Generated: %s', 'aeg-for-wordpress'), $report->generatedAt))
+		. ' | ' . esc_html(sprintf(/* translators: %s: date and time the report was generated */ __('Generated: %s', 'aeg-ai-entity-graph'), $report->generatedAt))
 		. '</p>';
 	}
 
@@ -220,20 +220,20 @@ if ($report instanceof \AEG\Validator\ValidatorReport) {
 			return $a['context'] === 'about' ? -1 : 1;
 		});
 
-		echo '<h3>' . esc_html__('Detected Entities', 'aeg-for-wordpress') . '</h3>';
+		echo '<h3>' . esc_html__('Detected Entities', 'aeg-ai-entity-graph') . '</h3>';
 
 		if (empty($detectedEntities)) {
 			echo '<div class="notice notice-info inline" style="margin-top:12px;"><p>'
-				. esc_html__('No entities were detected in this post. Check the text or add variants to AEG → Dictionary.', 'aeg-for-wordpress')
+				. esc_html__('No entities were detected in this post. Check the text or add variants to AEG → Dictionary.', 'aeg-ai-entity-graph')
 				. '</p></div>';
 		} else {
 			echo '<table class="widefat striped aeg-entities-table">';
 			echo '<thead><tr>'
-				. '<th style="width: 40%;">' . esc_html__('Entity Name', 'aeg-for-wordpress') . '</th>'
-				. '<th style="width: 15%;">' . esc_html__('Type', 'aeg-for-wordpress') . '</th>'
-				. '<th style="width: 15%;">' . esc_html__('Context', 'aeg-for-wordpress') . '</th>'
-				. '<th style="width: 15%;">' . esc_html__('Confidence', 'aeg-for-wordpress') . '</th>'
-				. '<th style="width: 15%;">' . esc_html__('Status', 'aeg-for-wordpress') . '</th>'
+				. '<th style="width: 40%;">' . esc_html__('Entity Name', 'aeg-ai-entity-graph') . '</th>'
+				. '<th style="width: 15%;">' . esc_html__('Type', 'aeg-ai-entity-graph') . '</th>'
+				. '<th style="width: 15%;">' . esc_html__('Context', 'aeg-ai-entity-graph') . '</th>'
+				. '<th style="width: 15%;">' . esc_html__('Confidence', 'aeg-ai-entity-graph') . '</th>'
+				. '<th style="width: 15%;">' . esc_html__('Status', 'aeg-ai-entity-graph') . '</th>'
 				. '</tr></thead><tbody>';
 
 			foreach ($detectedEntities as $ent) {
@@ -256,12 +256,12 @@ if ($report instanceof \AEG\Validator\ValidatorReport) {
 	/* M10.5-UI: "What was checked" tranche (passed rules, tech leg). */
 	$passed_rules = method_exists($report, 'getPassedRules') ? $report->getPassedRules() : [];
 	if ([] !== $passed_rules) {
-		echo '<h3>' . esc_html(sprintf(__('What was checked: %d', 'aeg-for-wordpress'), count($passed_rules))) . '</h3>';
+		echo '<h3>' . esc_html(sprintf(/* translators: %d: number of passed checks */ __('What was checked: %d', 'aeg-ai-entity-graph'), count($passed_rules))) . '</h3>';
 		echo '<table class="widefat striped">';
 		echo '<thead><tr>'
-			. '<th>' . esc_html__('Rule ID', 'aeg-for-wordpress') . '</th>'
-			. '<th>' . esc_html__('Dimension', 'aeg-for-wordpress') . '</th>'
-			. '<th>' . esc_html__('Evidence', 'aeg-for-wordpress') . '</th>'
+			. '<th>' . esc_html__('Rule ID', 'aeg-ai-entity-graph') . '</th>'
+			. '<th>' . esc_html__('Dimension', 'aeg-ai-entity-graph') . '</th>'
+			. '<th>' . esc_html__('Evidence', 'aeg-ai-entity-graph') . '</th>'
 			. '</tr></thead><tbody>';
 		foreach ($passed_rules as $passed) {
 			echo '<tr>'
@@ -277,23 +277,23 @@ if ($report instanceof \AEG\Validator\ValidatorReport) {
 	if ($report->diagnostics === []) {
 		if ($report->passedCount > 0) {
 			echo '<div class="notice notice-success inline" style="margin-top:12px;"><p>'
-				. esc_html__('No problems detected: all executed rules passed. See the "What was checked" list above for evidence.', 'aeg-for-wordpress')
+				. esc_html__('No problems detected: all executed rules passed. See the "What was checked" list above for evidence.', 'aeg-ai-entity-graph')
 				. '</p></div>';
 		} else {
 			echo '<div class="notice notice-info inline" style="margin-top:12px;"><p>'
-				. esc_html__('No diagnostics recorded for this post (no rules were executed).', 'aeg-for-wordpress')
+				. esc_html__('No diagnostics recorded for this post (no rules were executed).', 'aeg-ai-entity-graph')
 				. '</p></div>';
 		}
 	} else {
 		echo '<table class="widefat striped">';
 		echo '<thead><tr>'
-			. '<th>' . esc_html__('Rule ID', 'aeg-for-wordpress') . '</th>'
-			. '<th>' . esc_html__('Severity', 'aeg-for-wordpress') . '</th>'
-			. '<th>' . esc_html__('Dimension', 'aeg-for-wordpress') . '</th>'
-			. '<th>' . esc_html__('Source', 'aeg-for-wordpress') . '</th>'
-			. '<th>' . esc_html__('Message', 'aeg-for-wordpress') . '</th>'
-			. '<th>' . esc_html__('Ref', 'aeg-for-wordpress') . '</th>'
-			. ($repair_available ? '<th>' . esc_html__('Repair', 'aeg-for-wordpress') . '</th>' : '')
+			. '<th>' . esc_html__('Rule ID', 'aeg-ai-entity-graph') . '</th>'
+			. '<th>' . esc_html__('Severity', 'aeg-ai-entity-graph') . '</th>'
+			. '<th>' . esc_html__('Dimension', 'aeg-ai-entity-graph') . '</th>'
+			. '<th>' . esc_html__('Source', 'aeg-ai-entity-graph') . '</th>'
+			. '<th>' . esc_html__('Message', 'aeg-ai-entity-graph') . '</th>'
+			. '<th>' . esc_html__('Ref', 'aeg-ai-entity-graph') . '</th>'
+			. ($repair_available ? '<th>' . esc_html__('Repair', 'aeg-ai-entity-graph') . '</th>' : '')
 			. '</tr></thead><tbody>';
 
 		foreach ($report->diagnostics as $diagnostic) {
@@ -304,7 +304,7 @@ if ($report instanceof \AEG\Validator\ValidatorReport) {
 				. '<td>' . esc_html($diagnostic['source']) . '</td>'
 				. '<td>' . esc_html($diagnostic['message']) . '</td>'
 				. '<td>' . esc_html((string) $diagnostic['ref']) . '</td>'
-				. ($repair_available ? '<td>' . \AEG\Repair\RepairUi::renderCell($diagnostic, $report->postId) . '</td>' : '')
+				. ($repair_available ? '<td>' . \AEG\Repair\RepairUi::renderCell($diagnostic, $report->postId) . '</td>' : '') // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- RepairUi::renderCell() builds the form from esc_html() / esc_attr() / esc_url() parts.
 				. '</tr>';
 		}
 		echo '</tbody></table>';
@@ -312,7 +312,7 @@ if ($report instanceof \AEG\Validator\ValidatorReport) {
 }
 
 /* M9.4 bulk section (compact table: Error rules column hidden at zero errors). */
-echo '<h2>' . esc_html__('Bulk validation', 'aeg-for-wordpress') . '</h2>';
+echo '<h2>' . esc_html__('Bulk validation', 'aeg-ai-entity-graph') . '</h2>';
 
 /*
  * alpha24: step-by-step run. While a run exists, the progress box
@@ -324,25 +324,25 @@ $aegBulkProgress = method_exists('\AEG\Admin\ValidatorReportPage', 'bulkProgress
 	: null;
 $aegBulkRun = is_array($aegBulkProgress) ? $aegBulkProgress['run'] : null;
 
-if (isset($_GET['bulk']) && 'cancelled' === sanitize_key(wp_unslash($_GET['bulk'])) && null === $aegBulkRun) {
-	echo '<div class="notice notice-info inline"><p>' . esc_html__('The bulk check was cancelled. The previous report, if any, is kept.', 'aeg-for-wordpress') . '</p></div>';
+if (isset($_GET['bulk']) && 'cancelled' === sanitize_key(wp_unslash($_GET['bulk'])) && null === $aegBulkRun) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only: picks the notice shown after a redirect.
+	echo '<div class="notice notice-info inline"><p>' . esc_html__('The bulk check was cancelled. The previous report, if any, is kept.', 'aeg-ai-entity-graph') . '</p></div>';
 }
 
 if (null === $aegBulkRun) {
 	echo '<form method="post">';
 	\AEG\Admin\ValidatorReportPage::bulkNonceField();
-	submit_button(__('Run bulk validation (published posts)', 'aeg-for-wordpress'), 'secondary', 'aeg_run_bulk', false);
+	submit_button(__('Run bulk validation (published posts)', 'aeg-ai-entity-graph'), 'secondary', 'aeg_run_bulk', false);
 	echo '</form>';
-	echo '<p class="description">' . esc_html__('The posts are checked in portions while this page is open; on a large site this takes a while.', 'aeg-for-wordpress') . '</p>';
+	echo '<p class="description">' . esc_html__('The posts are checked in portions while this page is open; on a large site this takes a while.', 'aeg-ai-entity-graph') . '</p>';
 } else {
 	$aegTexts = [
-		'count'   => __('Checked: %1$d of %2$d posts', 'aeg-for-wordpress'),
-		'running' => __('The check runs in portions while this page is open. If you close the page, the check stops and continues from the same post next time.', 'aeg-for-wordpress'),
-		'paused'  => __('Paused. Press Continue to go on from the same post.', 'aeg-for-wordpress'),
-		'busy'    => __('Another tab is running this check; waiting…', 'aeg-for-wordpress'),
-		'retry'   => __('Connection problem; trying again in a few seconds…', 'aeg-for-wordpress'),
-		'failed'  => __('The check stopped after several failed attempts. Press Continue to try again.', 'aeg-for-wordpress'),
-		'done'    => __('Done. Loading the report…', 'aeg-for-wordpress'),
+		'count'   => /* translators: 1: posts checked, 2: posts in total */ __('Checked: %1$d of %2$d posts', 'aeg-ai-entity-graph'),
+		'running' => __('The check runs in portions while this page is open. If you close the page, the check stops and continues from the same post next time.', 'aeg-ai-entity-graph'),
+		'paused'  => __('Paused. Press Continue to go on from the same post.', 'aeg-ai-entity-graph'),
+		'busy'    => __('Another tab is running this check; waiting…', 'aeg-ai-entity-graph'),
+		'retry'   => __('Connection problem; trying again in a few seconds…', 'aeg-ai-entity-graph'),
+		'failed'  => __('The check stopped after several failed attempts. Press Continue to try again.', 'aeg-ai-entity-graph'),
+		'done'    => __('Done. Loading the report…', 'aeg-ai-entity-graph'),
 	];
 	echo '<div id="aeg-bulk-progress" class="notice notice-info inline" style="padding: 8px 12px;"'
 		. ' data-nonce="' . esc_attr($aegBulkProgress['nonce']) . '"'
@@ -351,15 +351,15 @@ if (null === $aegBulkRun) {
 		. ' data-autostart="' . ($aegBulkProgress['autostart'] ? '1' : '0') . '"'
 		. ' data-texts="' . esc_attr((string) wp_json_encode($aegTexts)) . '">';
 	echo '<p><strong id="aeg-bulk-count">' . esc_html(sprintf($aegTexts['count'], (int) $aegBulkRun['scanned'], (int) $aegBulkRun['total'])) . '</strong></p>';
-	echo '<progress id="aeg-bulk-bar" max="' . max(1, (int) $aegBulkRun['total']) . '" value="' . (int) $aegBulkRun['scanned'] . '" style="width: 100%; height: 18px;"></progress>';
+	echo '<progress id="aeg-bulk-bar" max="' . esc_attr((string) max(1, (int) $aegBulkRun['total'])) . '" value="' . (int) $aegBulkRun['scanned'] . '" style="width: 100%; height: 18px;"></progress>';
 	echo '<p id="aeg-bulk-status">' . esc_html($aegBulkProgress['autostart'] ? $aegTexts['running'] : $aegTexts['paused']) . '</p>';
 	echo '<p>'
-		. '<button type="button" class="button" id="aeg-bulk-pause"' . ($aegBulkProgress['autostart'] ? '' : ' style="display: none;"') . '>' . esc_html__('Pause', 'aeg-for-wordpress') . '</button> '
-		. '<button type="button" class="button button-primary" id="aeg-bulk-resume"' . ($aegBulkProgress['autostart'] ? ' style="display: none;"' : '') . '>' . esc_html__('Continue', 'aeg-for-wordpress') . '</button> ';
+		. '<button type="button" class="button" id="aeg-bulk-pause"' . ($aegBulkProgress['autostart'] ? '' : ' style="display: none;"') . '>' . esc_html__('Pause', 'aeg-ai-entity-graph') . '</button> '
+		. '<button type="button" class="button button-primary" id="aeg-bulk-resume"' . ($aegBulkProgress['autostart'] ? ' style="display: none;"' : '') . '>' . esc_html__('Continue', 'aeg-ai-entity-graph') . '</button> ';
 	echo '</p>';
 	echo '<form method="post" style="margin: 0 0 8px;">';
 	\AEG\Admin\ValidatorReportPage::bulkNonceField();
-	echo '<button type="submit" class="button-link button-link-delete" name="aeg_cancel_bulk" value="1">' . esc_html__('Cancel the check', 'aeg-for-wordpress') . '</button>';
+	echo '<button type="submit" class="button-link button-link-delete" name="aeg_cancel_bulk" value="1">' . esc_html__('Cancel the check', 'aeg-ai-entity-graph') . '</button>';
 	echo '</form>';
 	echo '</div>';
 	?>
@@ -438,28 +438,28 @@ if (is_array($bulk)) {
 	if ($bulkPosts !== []) {
 		echo '<table class="widefat striped">';
 		echo '<thead><tr>'
-			. '<th>' . esc_html__('Post ID', 'aeg-for-wordpress') . '</th>'
-			. '<th>' . esc_html__('Overall', 'aeg-for-wordpress') . '</th>'
-			. '<th>' . esc_html__('ai_ready', 'aeg-for-wordpress') . '</th>'
-			. '<th>' . esc_html__('Errors', 'aeg-for-wordpress') . '</th>'
-			. '<th>' . esc_html__('Warnings', 'aeg-for-wordpress') . '</th>'
-			. '<th>' . esc_html__('Notices', 'aeg-for-wordpress') . '</th>'
-			. ($showErrors ? '<th>' . esc_html__('Error rules', 'aeg-for-wordpress') . '</th>' : '')
-			. '<th>' . esc_html__('Actions', 'aeg-for-wordpress') . '</th>'
+			. '<th>' . esc_html__('Post ID', 'aeg-ai-entity-graph') . '</th>'
+			. '<th>' . esc_html__('Overall', 'aeg-ai-entity-graph') . '</th>'
+			. '<th>' . esc_html__('ai_ready', 'aeg-ai-entity-graph') . '</th>'
+			. '<th>' . esc_html__('Errors', 'aeg-ai-entity-graph') . '</th>'
+			. '<th>' . esc_html__('Warnings', 'aeg-ai-entity-graph') . '</th>'
+			. '<th>' . esc_html__('Notices', 'aeg-ai-entity-graph') . '</th>'
+			. ($showErrors ? '<th>' . esc_html__('Error rules', 'aeg-ai-entity-graph') . '</th>' : '')
+			. '<th>' . esc_html__('Actions', 'aeg-ai-entity-graph') . '</th>'
 			. '</tr></thead><tbody>';
 
 		foreach ($bulkPosts as $row) {
 			$rowPostId = (int) ($row['post_id'] ?? 0);
 			echo '<tr>'
-				. '<td>' . $rowPostId . '</td>'
+				. '<td>' . (int) $rowPostId . '</td>'
 				. '<td>' . (int) ($row['overall'] ?? 0) . '</td>'
-				. '<td>' . esc_html(empty($row['ai_ready']) ? __('no', 'aeg-for-wordpress') : __('yes', 'aeg-for-wordpress')) . '</td>'
+				. '<td>' . esc_html(empty($row['ai_ready']) ? __('no', 'aeg-ai-entity-graph') : __('yes', 'aeg-ai-entity-graph')) . '</td>'
 				. '<td>' . (int) ($row['errors'] ?? 0) . '</td>'
 				. '<td>' . (int) ($row['warnings'] ?? 0) . '</td>'
 				. '<td>' . (int) ($row['notices'] ?? 0) . '</td>'
 				. ($showErrors ? '<td><code>' . esc_html(implode(', ', (array) ($row['error_rules'] ?? []))) . '</code></td>' : '')
-				. '<td><a href="' . esc_url((string) get_edit_post_link($rowPostId)) . '">' . esc_html__('Open', 'aeg-for-wordpress') . '</a>'
-				. ' | <a href="' . esc_url(\AEG\Admin\ValidatorReportPage::reportUrl($rowPostId)) . '">' . esc_html__('Verify', 'aeg-for-wordpress') . '</a></td>'
+				. '<td><a href="' . esc_url((string) get_edit_post_link($rowPostId)) . '">' . esc_html__('Open', 'aeg-ai-entity-graph') . '</a>'
+				. ' | <a href="' . esc_url(\AEG\Admin\ValidatorReportPage::reportUrl($rowPostId)) . '">' . esc_html__('Verify', 'aeg-ai-entity-graph') . '</a></td>'
 				. '</tr>';
 		}
 		echo '</tbody></table>';

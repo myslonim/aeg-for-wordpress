@@ -137,7 +137,7 @@ final class ExternalArticleType
 			'order'          => 'DESC',
 			'fields'         => 'ids',
 			'no_found_rows'  => true,
-			'meta_query'     => [ [ 'key' => self::META, 'compare' => 'EXISTS' ] ],
+			'meta_query'     => [ [ 'key' => self::META, 'compare' => 'EXISTS' ] ], // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- one EXISTS key, at most MAX_POSTS ids, only on the admin tab «Article types».
 		]);
 		$ids = array_map('intval', $query->posts);
 		if ($ids === []) {

@@ -26,6 +26,16 @@
 
 declare(strict_types=1);
 
+/*
+ * Justified exceptions (SECURITY-AUDIT.md §8), checked by hand:
+ * - direct queries: the plugin's own aeg_* tables and set-based reads of core tables that the
+ *   WordPress API cannot express; results are used once per request or batch, not cached;
+ * - interpolated SQL: only table names ($wpdb->prefix . 'aeg_*', $wpdb->posts, ...) and
+ *   placeholder lists built as implode(',', array_fill(..., '%s')); every value goes through
+ *   $wpdb->prepare(), so the placeholder-count sniffs misread the spread arguments.
+ */
+// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, PluginCheck.Security.DirectDB.UnescapedDBParameter
+
 namespace AEG\Entity;
 
 use AEG\Repository\EntityLinkRepository;
@@ -69,7 +79,7 @@ final class DictionaryRename
 					'success',
 					sprintf(
 						/* translators: 1: old name, 2: new name. */
-						__('The entity "%1$s" is renamed to "%2$s": its links to posts, description, links and roles in posts are kept. Clear the page cache so that visitors see the new name.', 'aeg-for-wordpress'),
+						__('The entity "%1$s" is renamed to "%2$s": its links to posts, description, links and roles in posts are kept. Clear the page cache so that visitors see the new name.', 'aeg-ai-entity-graph'),
 						$oldName,
 						$newName
 					),
@@ -108,7 +118,7 @@ final class DictionaryRename
 			'success',
 			sprintf(
 				/* translators: 1: old name, 2: new name. */
-				__('The entity "%1$s" is merged into "%2$s", which already existed: links to posts and roles in posts moved to it, the old one is marked as merged. Clear the page cache so that visitors see the new name.', 'aeg-for-wordpress'),
+				__('The entity "%1$s" is merged into "%2$s", which already existed: links to posts and roles in posts moved to it, the old one is marked as merged. Clear the page cache so that visitors see the new name.', 'aeg-ai-entity-graph'),
 				$oldName,
 				$target->getName()
 			),
@@ -137,7 +147,7 @@ final class DictionaryRename
 			'warning',
 			sprintf(
 				/* translators: 1: old name, 2: new name. */
-				__('The entity "%1$s" could not be renamed to "%2$s" automatically. After "Find entities in all posts" merge them in AEG → Entities (Merge).', 'aeg-for-wordpress'),
+				__('The entity "%1$s" could not be renamed to "%2$s" automatically. After "Find entities in all posts" merge them in AEG → Entities (Merge).', 'aeg-ai-entity-graph'),
 				$oldName,
 				$newName
 			),

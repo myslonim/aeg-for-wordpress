@@ -202,7 +202,7 @@ final class BatchActionHandler
 	public function handleRollback(): void
 	{
 		$redirect = admin_url('admin.php?page=' . BatchRepairPage::PAGE_SLUG . '&mode=result');
-		$batchId  = isset($_POST['batch_id']) && is_string($_POST['batch_id']) ? sanitize_text_field(wp_unslash($_POST['batch_id'])) : '';
+		$batchId  = isset($_POST['batch_id']) && is_string($_POST['batch_id']) ? sanitize_text_field(wp_unslash($_POST['batch_id'])) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- the batch id is part of the nonce action; verify() checks it on the next line.
 
 		if ('' === $batchId || ! $this->verify('aeg_batch_rollback_' . $batchId)) {
 			wp_safe_redirect(add_query_arg('aeg_batch_status', 'denied', $redirect));

@@ -179,7 +179,7 @@ final class SchemaExtra
 		if (mb_strlen($json, 'UTF-8') > self::MAX_LENGTH) {
 			$errors[] = sprintf(
 				/* translators: %d: maximum number of characters. */
-				__('Additional markup: too long (up to %d characters).', 'aeg-for-wordpress'),
+				__('Additional markup: too long (up to %d characters).', 'aeg-ai-entity-graph'),
 				self::MAX_LENGTH
 			);
 			return [];
@@ -190,10 +190,10 @@ final class SchemaExtra
 			$errors[] = JSON_ERROR_NONE !== json_last_error()
 				? sprintf(
 					/* translators: %s: technical reason from the JSON parser. */
-					__('Additional markup: the JSON is not valid (%s). Check the quotes, commas and braces.', 'aeg-for-wordpress'),
+					__('Additional markup: the JSON is not valid (%s). Check the quotes, commas and braces.', 'aeg-ai-entity-graph'),
 					json_last_error_msg()
 				)
-				: __('Additional markup: an object in curly braces {…} is expected.', 'aeg-for-wordpress');
+				: __('Additional markup: an object in curly braces {…} is expected.', 'aeg-ai-entity-graph');
 			return [];
 		}
 
@@ -204,19 +204,19 @@ final class SchemaExtra
 			if (in_array($key, self::COMMERCE, true)) {
 				$errors[] = sprintf(
 					/* translators: %s: property name. */
-					__('Additional markup: "%s" is not used here — price, rating and reviews belong to the product page of a shop (WooCommerce, the SEO plugin).', 'aeg-for-wordpress'),
+					__('Additional markup: "%s" is not used here — price, rating and reviews belong to the product page of a shop (WooCommerce, the SEO plugin).', 'aeg-ai-entity-graph'),
 					$key
 				);
 				continue;
 			}
 			if ('' === $key || '@' === $key[0]) {
-				$errors[] = __('Additional markup: "@id", "@type" and "@context" are set by AEG. Name a related object instead: {"@type": "Person", "name": "…"}.', 'aeg-for-wordpress');
+				$errors[] = __('Additional markup: "@id", "@type" and "@context" are set by AEG. Name a related object instead: {"@type": "Person", "name": "…"}.', 'aeg-ai-entity-graph');
 				continue;
 			}
 			if (in_array($key, self::MANAGED, true)) {
 				$errors[] = sprintf(
 					/* translators: %s: property name. */
-					__('Additional markup: "%s" is filled by its own field or by AEG — use that field.', 'aeg-for-wordpress'),
+					__('Additional markup: "%s" is filled by its own field or by AEG — use that field.', 'aeg-ai-entity-graph'),
 					$key
 				);
 				continue;
@@ -224,7 +224,7 @@ final class SchemaExtra
 			if (! in_array($key, $allowed, true)) {
 				$errors[] = sprintf(
 					/* translators: 1: property name, 2: Schema.org type, 3: allowed properties. */
-					__('Additional markup: "%1$s" does not fit the type %2$s. Allowed: %3$s.', 'aeg-for-wordpress'),
+					__('Additional markup: "%1$s" does not fit the type %2$s. Allowed: %3$s.', 'aeg-ai-entity-graph'),
 					$key,
 					$schemaType,
 					implode(', ', $allowed)
@@ -286,7 +286,7 @@ final class SchemaExtra
 	private static function cleanValue(mixed $value, int $depth, array &$errors): mixed
 	{
 		if (is_string($value)) {
-			$text = trim(function_exists('wp_strip_all_tags') ? wp_strip_all_tags($value) : strip_tags($value));
+			$text = wp_strip_all_tags($value);
 			return '' === $text ? null : mb_substr($text, 0, self::MAX_STRING, 'UTF-8');
 		}
 		if (is_int($value) || is_float($value) || is_bool($value)) {
@@ -298,7 +298,7 @@ final class SchemaExtra
 		if ($depth >= self::MAX_DEPTH) {
 			$errors[] = sprintf(
 				/* translators: %d: maximum nesting. */
-				__('Additional markup: nesting deeper than %d levels is not kept.', 'aeg-for-wordpress'),
+				__('Additional markup: nesting deeper than %d levels is not kept.', 'aeg-ai-entity-graph'),
 				self::MAX_DEPTH
 			);
 			return null;
@@ -321,7 +321,7 @@ final class SchemaExtra
 				if (! is_string($item) || ! in_array($item, self::NESTED_TYPES, true)) {
 					$errors[] = sprintf(
 						/* translators: 1: nested type, 2: allowed types. */
-						__('Additional markup: nested type "%1$s" is not supported. Allowed: %2$s.', 'aeg-for-wordpress'),
+						__('Additional markup: nested type "%1$s" is not supported. Allowed: %2$s.', 'aeg-ai-entity-graph'),
 						is_string($item) ? $item : '?',
 						implode(', ', self::NESTED_TYPES)
 					);
@@ -331,7 +331,7 @@ final class SchemaExtra
 				continue;
 			}
 			if ('' === $key || '@' === $key[0]) {
-				$errors[] = __('Additional markup: "@id", "@type" and "@context" are set by AEG. Name a related object instead: {"@type": "Person", "name": "…"}.', 'aeg-for-wordpress');
+				$errors[] = __('Additional markup: "@id", "@type" and "@context" are set by AEG. Name a related object instead: {"@type": "Person", "name": "…"}.', 'aeg-ai-entity-graph');
 				continue;
 			}
 			$item = self::cleanValue($item, $depth + 1, $errors);

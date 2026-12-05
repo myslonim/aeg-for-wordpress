@@ -20,7 +20,7 @@ final class RepairEngine
     public function apply(RepairInstruction $instruction): RepairResult
     {
         if (! $instruction->executable) {
-            return new RepairResult($instruction->ruleId, RepairResult::STATUS_MANUAL_REQUIRED, __('Manual repair required:', 'aeg-for-wordpress') . ' ' . $instruction->description);
+            return new RepairResult($instruction->ruleId, RepairResult::STATUS_MANUAL_REQUIRED, __('Manual repair required:', 'aeg-ai-entity-graph') . ' ' . $instruction->description);
         }
         return RepairStrategyRegistry::resolve($instruction->ruleId)->apply($instruction);
     }

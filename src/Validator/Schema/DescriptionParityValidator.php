@@ -51,13 +51,13 @@ final class DescriptionParityValidator implements ValidatorInterface
 		$html = (string) ($asset['html'] ?? '');
 
 		if ($html === '') {
-			return self::result('NOT_APPLICABLE', __('rendered HTML not available', 'aeg-for-wordpress'));
+			return self::result('NOT_APPLICABLE', __('rendered HTML not available', 'aeg-ai-entity-graph'));
 		}
 
 		$meta = self::metaDescription($html);
 
 		if (null === $meta) {
-			return self::result('NOT_APPLICABLE', __('no <meta name="description"> on the page', 'aeg-for-wordpress'));
+			return self::result('NOT_APPLICABLE', __('no <meta name="description"> on the page', 'aeg-ai-entity-graph'));
 		}
 
 		$descriptions = [];
@@ -69,7 +69,7 @@ final class DescriptionParityValidator implements ValidatorInterface
 		}
 
 		if ($descriptions === []) {
-			return self::result('NOT_APPLICABLE', __('no Article/NewsArticle description in JSON-LD', 'aeg-for-wordpress'));
+			return self::result('NOT_APPLICABLE', __('no Article/NewsArticle description in JSON-LD', 'aeg-ai-entity-graph'));
 		}
 
 		$metaText = self::normalize($meta);
@@ -81,7 +81,7 @@ final class DescriptionParityValidator implements ValidatorInterface
 				return self::result(
 					'FAIL',
 					sprintf(
-						/* translators: %s / %d: values filled in by the check, in this order. */ __('The meta description and the article description in the markup differ: meta «%s» (%d chars) ≠ JSON-LD «%s» (%d chars)', 'aeg-for-wordpress'),
+						/* translators: %s / %d: values filled in by the check, in this order. */ __('The meta description and the article description in the markup differ: meta «%1$s» (%2$d chars) ≠ JSON-LD «%3$s» (%4$d chars)', 'aeg-ai-entity-graph'),
 						self::excerpt($metaText),
 						mb_strlen($metaText, 'UTF-8'),
 						self::excerpt($schemaText),
@@ -93,7 +93,7 @@ final class DescriptionParityValidator implements ValidatorInterface
 
 		return self::result(
 			'PASS',
-			sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('The meta description matches the article description in the markup (%d chars)', 'aeg-for-wordpress'), mb_strlen($metaText, 'UTF-8'))
+			sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('The meta description matches the article description in the markup (%d chars)', 'aeg-ai-entity-graph'), mb_strlen($metaText, 'UTF-8'))
 		);
 	}
 

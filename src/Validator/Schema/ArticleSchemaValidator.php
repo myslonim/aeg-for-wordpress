@@ -51,7 +51,7 @@ final class ArticleSchemaValidator implements ValidatorInterface
 				return [
 					'result'   => 'NOT_APPLICABLE',
 					'target'   => 'json-ld',
-					'evidence' => sprintf(/* translators: %s: page type. */ __('page typed %s, not an article', 'aeg-for-wordpress'), $type),
+					'evidence' => sprintf(/* translators: %s: page type. */ __('page typed %s, not an article', 'aeg-ai-entity-graph'), $type),
 				];
 			}
 		}
@@ -64,7 +64,7 @@ final class ArticleSchemaValidator implements ValidatorInterface
 			return [
 				'result'   => 'FAIL',
 				'target'   => 'json-ld',
-				'evidence' => __('no JSON-LD node of type Article/NewsArticle/BlogPosting', 'aeg-for-wordpress'),
+				'evidence' => __('no JSON-LD node of type Article/NewsArticle/BlogPosting', 'aeg-ai-entity-graph'),
 			];
 		}
 
@@ -80,7 +80,7 @@ final class ArticleSchemaValidator implements ValidatorInterface
 		return [
 			'result'   => 'PASS',
 			'target'   => 'json-ld',
-			'evidence' => sprintf(/* translators: %s: article types, %d: number of nodes. */ __('article schema present: %s (%d node(s))', 'aeg-for-wordpress'), implode(',', array_unique($types)), count($found)),
+			'evidence' => sprintf(/* translators: %s: article types, %d: number of nodes. */ __('article schema present: %1$s (%2$d node(s))', 'aeg-ai-entity-graph'), implode(',', array_unique($types)), count($found)),
 		];
 	}
 } 

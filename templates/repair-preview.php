@@ -27,7 +27,7 @@ defined( 'ABSPATH' ) || exit;
 $noop = str_contains( $instruction->preview, 'aeg-repair-noop' );
 
 echo '<div class="wrap">';
-echo '<h1 class="wp-heading-inline">' . esc_html__( 'AEG Repair preview', 'aeg-for-wordpress' ) . '</h1>';
+echo '<h1 class="wp-heading-inline">' . esc_html__( 'AEG Repair preview', 'aeg-ai-entity-graph' ) . '</h1>';
 echo '<hr class="wp-header-end">';
 
 echo '<p><code>' . esc_html( $instruction->ruleId ) . '</code> — '
@@ -48,9 +48,9 @@ if ( ! $noop ) {
 	echo '<input type="hidden" name="post_id" value="' . esc_attr( (string) $postId ) . '" />';
 	echo '<input type="hidden" name="redirect_to" value="' . esc_attr( $redirectTo ) . '" />';
 	echo '<input type="hidden" name="aeg_repair_nonce" value="' . esc_attr( $nonce ) . '" />';
-	submit_button( __( 'Confirm and apply', 'aeg-for-wordpress' ), 'primary', 'submit', false );
+	submit_button( __( 'Confirm and apply', 'aeg-ai-entity-graph' ), 'primary', 'submit', false );
 	echo '</form>';
 }
 
-echo '<p><a href="' . esc_url( $cancelUrl ) . '">' . esc_html__( 'Cancel', 'aeg-for-wordpress' ) . '</a></p>';
+echo '<p><a href="' . esc_url( $cancelUrl ) . '">' . esc_html__( 'Cancel', 'aeg-ai-entity-graph' ) . '</a></p>';
 echo '</div>';

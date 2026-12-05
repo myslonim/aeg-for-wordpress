@@ -47,7 +47,7 @@ final class MaxImagePreviewValidator implements ValidatorInterface
             return [
                 'result'   => 'NOT_APPLICABLE',
                 'target'   => 'html',
-                'evidence' => __('rendered HTML not available', 'aeg-for-wordpress'),
+                'evidence' => __('rendered HTML not available', 'aeg-ai-entity-graph'),
             ];
         }
 
@@ -62,7 +62,7 @@ final class MaxImagePreviewValidator implements ValidatorInterface
             return [
                 'result'   => 'NOT_APPLICABLE',
                 'target'   => 'html',
-                'evidence' => sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('The page is closed from indexing (meta %s): the max-image-preview directive is not needed', 'aeg-for-wordpress'), $robots),
+                'evidence' => sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('The page is closed from indexing (meta %s): the max-image-preview directive is not needed', 'aeg-ai-entity-graph'), $robots),
             ];
         }
 
@@ -85,14 +85,14 @@ final class MaxImagePreviewValidator implements ValidatorInterface
             return [
                 'result'   => 'FAIL',
                 'target'   => 'html',
-                'evidence' => __('The max-image-preview:large directive is missing (recommended for Google Discover)', 'aeg-for-wordpress'),
+                'evidence' => __('The max-image-preview:large directive is missing (recommended for Google Discover)', 'aeg-ai-entity-graph'),
             ];
         }
 
         return [
             'result'   => 'PASS',
             'target'   => 'html',
-            'evidence' => __('The max-image-preview:large directive is present (allows large previews in Google)', 'aeg-for-wordpress'),
+            'evidence' => __('The max-image-preview:large directive is present (allows large previews in Google)', 'aeg-ai-entity-graph'),
         ];
     }
 

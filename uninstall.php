@@ -1,6 +1,6 @@
 <?php
 /**
- * AEG for WordPress — uninstall handler (M10.2 audit).
+ * AEG — AI Entity Graph — uninstall handler (M10.2 audit).
  *
  * Runs ONLY on plugin deletion (WordPress defines WP_UNINSTALL_PLUGIN).
  * Full cleanup by default: aeg_* options, graph/schema cache transients,
@@ -26,6 +26,16 @@
  *
  * @package AEG
  */
+
+/*
+ * Justified exceptions (SECURITY-AUDIT.md §8), checked by hand:
+ * - direct queries: the plugin's own aeg_* tables and set-based reads of core tables that the
+ *   WordPress API cannot express; results are used once per request or batch, not cached;
+ * - interpolated SQL: only table names ($wpdb->prefix . 'aeg_*', $wpdb->posts, ...) and
+ *   placeholder lists built as implode(',', array_fill(..., '%s')); every value goes through
+ *   $wpdb->prepare(), so the placeholder-count sniffs misread the spread arguments.
+ */
+// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.DirectDatabaseQuery.SchemaChange, PluginCheck.Security.DirectDB.UnescapedDBParameter
 
 if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
@@ -60,12 +70,12 @@ function aeg_uninstall_remove_directory( string $dir ): bool {
 	);
 	foreach ( $items as $item ) {
 		if ( $item->isDir() ) {
-			rmdir( $item->getPathname() );
+			rmdir( $item->getPathname() ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- removes only the plugin's own log folders (aeg-logs, logs/) on deletion, inside wp-content or the plugin folder.
 		} else {
-			unlink( $item->getPathname() );
+			unlink( $item->getPathname() ); // phpcs:ignore WordPress.WP.AlternativeFunctions.unlink_unlink -- removes only files inside the plugin's own log folders (aeg-logs, logs/) on deletion.
 		}
 	}
-	return rmdir( $dir );
+	return rmdir( $dir ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir -- removes only the plugin's own log folders (aeg-logs, logs/) on deletion, inside wp-content or the plugin folder.
 }
 
 /**
@@ -221,7 +231,7 @@ function aeg_uninstall_clean_global( bool $dry_run ): array {
  * @return void
  */
 function aeg_uninstall_log_inventory( int $site_id, array $inv ): void {
-	error_log( 'AEG uninstall DRY-RUN site=' . $site_id . ' ' . wp_json_encode( $inv ) );
+	error_log( 'AEG uninstall DRY-RUN site=' . $site_id . ' ' . wp_json_encode( $inv ) ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- SEC-09: the dry-run inventory goes to the server log; the plugin is being deleted, there is no screen to show it.
 }
 
 $dry_run     = defined( 'AEG_UNINSTALL_DRY_RUN' ) && AEG_UNINSTALL_DRY_RUN;

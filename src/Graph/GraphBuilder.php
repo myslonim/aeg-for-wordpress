@@ -154,7 +154,7 @@ final class GraphBuilder
 		$post = get_post($postId);
 		if (null === $post) {
 			throw new \InvalidArgumentException(
-				sprintf('GraphBuilder: post %d does not exist.', $postId)
+				sprintf('GraphBuilder: post %d does not exist.', $postId) // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- internal message, never echoed raw: shown only through esc_html() in the admin screens and the log.
 			);
 		}
 

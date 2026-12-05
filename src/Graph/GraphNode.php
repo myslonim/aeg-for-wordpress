@@ -64,20 +64,20 @@ final class GraphNode
 		}
 		if (!NodeCategory::isValid($category)) {
 			throw new \InvalidArgumentException(
-				sprintf('GraphNode::category "%s" is not in the controlled dictionary.', $category)
+				sprintf('GraphNode::category "%s" is not in the controlled dictionary.', $category) // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- internal message, never echoed raw: shown only through esc_html() in the admin screens and the log.
 			);
 		}
 		if (!NodeType::isValid($type)) {
 			throw new \InvalidArgumentException(
-				sprintf('GraphNode::type "%s" is not in the controlled dictionary.', $type)
+				sprintf('GraphNode::type "%s" is not in the controlled dictionary.', $type) // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- internal message, never echoed raw: shown only through esc_html() in the admin screens and the log.
 			);
 		}
 		if (NodeType::categoryOf($type) !== $category) {
 			throw new \InvalidArgumentException(
 				sprintf(
 					'GraphNode::type "%s" does not belong to category "%s".',
-					$type,
-					$category
+					$type, // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- internal message, never echoed raw: shown only through esc_html() in the admin screens and the log.
+					$category // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- internal message, never echoed raw: shown only through esc_html() in the admin screens and the log.
 				)
 			);
 		}
@@ -95,7 +95,7 @@ final class GraphNode
 			}
 			if (!in_array($status, self::ALLOWED_STATUSES, true)) {
 				throw new \InvalidArgumentException(
-					sprintf('GraphNode::status "%s" is not in the v1 inclusion set.', $status)
+					sprintf('GraphNode::status "%s" is not in the v1 inclusion set.', $status) // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- internal message, never echoed raw: shown only through esc_html() in the admin screens and the log.
 				);
 			}
 			if ($confidence < 0.0 || $confidence > 1.0) {

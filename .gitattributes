@@ -3,7 +3,7 @@
 *.mo binary
 
 # Installation ZIP (git archive): only the plugin itself.
-# Kept: aeg-for-wordpress.php, uninstall.php, src/, templates/, languages/,
+# Kept: aeg-ai-entity-graph.php, uninstall.php, src/, templates/, languages/,
 # readme.txt, LICENSE. Everything below stays in the repository only.
 /.gitattributes export-ignore
 /.gitignore export-ignore
@@ -13,3 +13,5 @@
 /phpunit.xml.dist export-ignore
 /tests export-ignore
 /tools export-ignore
+/.github export-ignore
+/.phpcs.xml.dist export-ignore

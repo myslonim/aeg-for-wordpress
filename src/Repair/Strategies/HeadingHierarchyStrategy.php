@@ -44,24 +44,24 @@ final class HeadingHierarchyStrategy extends AssistedStrategy
 	{
 		$post = get_post((int) ($context['post_id'] ?? 0));
 		if (null === $post) {
-			return '<em class="aeg-repair-noop">' . esc_html__('Preview unavailable: post not found.', 'aeg-for-wordpress') . '</em>';
+			return '<em class="aeg-repair-noop">' . esc_html__('Preview unavailable: post not found.', 'aeg-ai-entity-graph') . '</em>';
 		}
 
 		if (! $this->revisionsEnabled($post)) {
-			return '<em class="aeg-repair-noop">' . esc_html__('Rollback safety missing: enable WP_POST_REVISIONS to allow this repair.', 'aeg-for-wordpress') . '</em>';
+			return '<em class="aeg-repair-noop">' . esc_html__('Rollback safety missing: enable WP_POST_REVISIONS to allow this repair.', 'aeg-ai-entity-graph') . '</em>';
 		}
 
 		$plan = $this->buildPlan((string) $post->post_content);
 		if ([] === $plan['changes']) {
-			return '<em class="aeg-repair-noop">' . esc_html__('No repair needed: heading hierarchy already valid.', 'aeg-for-wordpress') . '</em>';
+			return '<em class="aeg-repair-noop">' . esc_html__('No repair needed: heading hierarchy already valid.', 'aeg-ai-entity-graph') . '</em>';
 		}
 
-		$html = '<p>' . esc_html__( 'Proposed changes (post_content only):', 'aeg-for-wordpress' ) . '</p><ul>';
+		$html = '<p>' . esc_html__( 'Proposed changes (post_content only):', 'aeg-ai-entity-graph' ) . '</p><ul>';
 		foreach ( $plan['changes'] as $change ) {
 			$html .= '<li>' . esc_html(
 				sprintf(
 					/* translators: 1: heading index, 2: from level, 3: to level, 4: excerpt. */
-					__( 'heading #%1$d: h%2$d → h%3$d — "%4$s"', 'aeg-for-wordpress' ),
+					__( 'heading #%1$d: h%2$d → h%3$d — "%4$s"', 'aeg-ai-entity-graph' ),
 					$change['index'],
 					$change['from'],
 					$change['to'],
@@ -69,7 +69,7 @@ final class HeadingHierarchyStrategy extends AssistedStrategy
 				)
 			) . '</li>';
 		}
-		$html .= '</ul><p>' . esc_html__( 'Rollback: WordPress Revisions UI.', 'aeg-for-wordpress' ) . '</p>';
+		$html .= '</ul><p>' . esc_html__( 'Rollback: WordPress Revisions UI.', 'aeg-ai-entity-graph' ) . '</p>';
 
 		return $html;
 	}
@@ -79,7 +79,7 @@ final class HeadingHierarchyStrategy extends AssistedStrategy
 		$postId = (int) $instruction->postId;
 		$post   = get_post( $postId );
 		if ( null === $post ) {
-			throw new \RuntimeException( 'Post not found: ' . $postId );
+			throw new \RuntimeException( 'Post not found: ' . $postId ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- internal message, never echoed raw: shown only through esc_html() in the admin screens and the log.
 		}
 
 		if ( ! $this->revisionsEnabled( $post ) ) {
@@ -99,7 +99,7 @@ final class HeadingHierarchyStrategy extends AssistedStrategy
 			true
 		);
 		if ( is_wp_error( $result ) ) {
-			throw new \RuntimeException( 'wp_update_post failed: ' . $result->get_error_message() );
+			throw new \RuntimeException( 'wp_update_post failed: ' . $result->get_error_message() ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- internal message, never echoed raw: shown only through esc_html() in the admin screens and the log.
 		}
 
 		Logger::info(
@@ -212,7 +212,7 @@ final class HeadingHierarchyStrategy extends AssistedStrategy
 	private function excerptAfter( string $content, int $start ): string {
 		$chunk = substr( $content, $start, 120 );
 		$chunk = (string) preg_replace( '/<\/h[1-6]\s*>.*/is', '', $chunk );
-		$chunk = trim( strip_tags( $chunk ) );
+		$chunk = trim( wp_strip_all_tags( $chunk ) );
 
 		return mb_substr( $chunk, 0, 60, 'UTF-8' );
 	}

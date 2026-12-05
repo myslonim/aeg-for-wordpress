@@ -15,6 +15,14 @@
 
 declare(strict_types=1);
 
+/*
+ * Justified exception (SECURITY-AUDIT.md §8): the GET parameters read here only choose what the
+ * admin screen shows (tab, filter, page, the notice after a redirect, the start of a run whose
+ * AJAX steps check their own nonce). Every change of data is a POST checked with a nonce and
+ * current_user_can().
+ */
+// phpcs:disable WordPress.Security.NonceVerification.Recommended
+
 namespace AEG\Admin;
 
 use AEG\Support\SiteIdentity;
@@ -39,7 +47,7 @@ final class SiteIdentityPage
 	public static function render(): void
 	{
 		if (! current_user_can('manage_options')) {
-			wp_die(esc_html__('You do not have permission to access this page.', 'aeg-for-wordpress'));
+			wp_die(esc_html__('You do not have permission to access this page.', 'aeg-ai-entity-graph'));
 		}
 
 		self::handleSave();
@@ -58,7 +66,7 @@ final class SiteIdentityPage
 		$defaultSite = SiteIdentity::website([]);
 
 		echo '<div class="wrap">';
-		echo '<h1>' . esc_html__('Site Organization', 'aeg-for-wordpress') . '</h1>';
+		echo '<h1>' . esc_html__('Site Organization', 'aeg-ai-entity-graph') . '</h1>';
 
 		// alpha28 (AEO/GEO item 7): tab "Article types". Guarded for partial deploys.
 		if (class_exists('\AEG\Admin\ArticleTypesTab') && class_exists('\AEG\Support\ArticleType')) {
@@ -66,9 +74,9 @@ final class SiteIdentityPage
 			$url = admin_url('admin.php?page=' . self::PAGE_SLUG);
 			echo '<nav class="nav-tab-wrapper" style="margin-bottom: 12px;">';
 			echo '<a href="' . esc_url($url) . '" class="nav-tab' . (ArticleTypesTab::TAB !== $tab ? ' nav-tab-active' : '') . '">'
-				. esc_html__('Organization and website', 'aeg-for-wordpress') . '</a>';
+				. esc_html__('Organization and website', 'aeg-ai-entity-graph') . '</a>';
 			echo '<a href="' . esc_url(add_query_arg('tab', ArticleTypesTab::TAB, $url)) . '" class="nav-tab' . (ArticleTypesTab::TAB === $tab ? ' nav-tab-active' : '') . '">'
-				. esc_html__('Article types', 'aeg-for-wordpress') . '</a>';
+				. esc_html__('Article types', 'aeg-ai-entity-graph') . '</a>';
 			echo '</nav>';
 			if (ArticleTypesTab::TAB === $tab) {
 				ArticleTypesTab::render();
@@ -79,45 +87,45 @@ final class SiteIdentityPage
 
 		settings_errors('aeg_site_identity');
 
-		echo '<p>' . esc_html__('The organization that publishes this site: in the markup it is the publisher of every article. Every field is optional: an empty field takes the value shown under it.', 'aeg-for-wordpress') . '</p>';
+		echo '<p>' . esc_html__('The organization that publishes this site: in the markup it is the publisher of every article. Every field is optional: an empty field takes the value shown under it.', 'aeg-ai-entity-graph') . '</p>';
 
 		if (class_exists('WPSEO_Options')) {
 			echo '<div class="notice notice-info inline"><p>'
-				. esc_html__('Yoast SEO is active: leave the fields empty, and AEG takes the same values as Yoast, so the two markup blocks agree.', 'aeg-for-wordpress')
+				. esc_html__('Yoast SEO is active: leave the fields empty, and AEG takes the same values as Yoast, so the two markup blocks agree.', 'aeg-ai-entity-graph')
 				. '</p></div>';
 		}
 
 		echo '<form method="post">';
 		wp_nonce_field(self::NONCE_ACTION, self::NONCE_FIELD);
 
-		echo '<h2>' . esc_html__('Organization (publisher)', 'aeg-for-wordpress') . '</h2>';
+		echo '<h2>' . esc_html__('Organization (publisher)', 'aeg-ai-entity-graph') . '</h2>';
 		echo '<table class="form-table" role="presentation"><tbody>';
-		self::textRow('org_name', __('Organization name', 'aeg-for-wordpress'), $values['org_name'], self::ifEmpty($defaultOrg['name'], $defaultOrg['sources']['name']));
-		self::textRow('org_alternate_name', __('Other name of the organization', 'aeg-for-wordpress'), $values['org_alternate_name'], self::ifEmpty($defaultOrg['alternate_name'], $defaultOrg['sources']['alternate_name']));
+		self::textRow('org_name', __('Organization name', 'aeg-ai-entity-graph'), $values['org_name'], self::ifEmpty($defaultOrg['name'], $defaultOrg['sources']['name']));
+		self::textRow('org_alternate_name', __('Other name of the organization', 'aeg-ai-entity-graph'), $values['org_alternate_name'], self::ifEmpty($defaultOrg['alternate_name'], $defaultOrg['sources']['alternate_name']));
 		self::textRow(
 			'logo_url',
-			__('Logo', 'aeg-for-wordpress'),
+			__('Logo', 'aeg-ai-entity-graph'),
 			$values['logo_url'],
-			__('A square image of at least 112×112 pixels: Media → open the image → Copy URL.', 'aeg-for-wordpress')
+			__('A square image of at least 112×112 pixels: Media → open the image → Copy URL.', 'aeg-ai-entity-graph')
 				. ' ' . self::ifEmpty(null !== $defaultOrg['logo'] ? self::imageLabel($defaultOrg['logo']) : '', $defaultOrg['sources']['logo']),
 			'url'
 		);
 		self::textareaRow(
 			'same_as',
-			__('Links to the organization pages', 'aeg-for-wordpress'),
+			__('Links to the organization pages', 'aeg-ai-entity-graph'),
 			$values['same_as'],
-			__('One link per line: pages of this very organization — social networks, Wikipedia, Wikidata.', 'aeg-for-wordpress')
+			__('One link per line: pages of this very organization — social networks, Wikipedia, Wikidata.', 'aeg-ai-entity-graph')
 				. ' ' . self::ifEmpty(implode(', ', $defaultOrg['same_as']), $defaultOrg['sources']['same_as'])
 		);
 		echo '</tbody></table>';
 
-		echo '<h2>' . esc_html__('Website', 'aeg-for-wordpress') . '</h2>';
+		echo '<h2>' . esc_html__('Website', 'aeg-ai-entity-graph') . '</h2>';
 		echo '<table class="form-table" role="presentation"><tbody>';
-		self::textRow('website_name', __('Website name', 'aeg-for-wordpress'), $values['website_name'], self::ifEmpty($defaultSite['name'], $defaultSite['sources']['name']));
-		self::textRow('website_alternate_name', __('Other name of the website', 'aeg-for-wordpress'), $values['website_alternate_name'], self::ifEmpty($defaultSite['alternate_name'], $defaultSite['sources']['alternate_name']));
+		self::textRow('website_name', __('Website name', 'aeg-ai-entity-graph'), $values['website_name'], self::ifEmpty($defaultSite['name'], $defaultSite['sources']['name']));
+		self::textRow('website_alternate_name', __('Other name of the website', 'aeg-ai-entity-graph'), $values['website_alternate_name'], self::ifEmpty($defaultSite['alternate_name'], $defaultSite['sources']['alternate_name']));
 		echo '</tbody></table>';
 
-		submit_button(__('Save', 'aeg-for-wordpress'));
+		submit_button(__('Save', 'aeg-ai-entity-graph'));
 		echo '</form>';
 
 		self::renderPreview();
@@ -153,7 +161,7 @@ final class SiteIdentityPage
 		if ($entered['logo_url'] !== '') {
 			$logo = self::validUrl($entered['logo_url']);
 			if (null === $logo) {
-				$errors[] = __('Logo: enter a valid image link (https://…).', 'aeg-for-wordpress');
+				$errors[] = __('Logo: enter a valid image link (https://…).', 'aeg-ai-entity-graph');
 				$logo     = '';
 			}
 		}
@@ -174,7 +182,7 @@ final class SiteIdentityPage
 		}
 		if ($invalid !== []) {
 			/* translators: %s: list of invalid links. */
-			$errors[] = sprintf(__('Links: not valid addresses — %s.', 'aeg-for-wordpress'), implode(', ', $invalid));
+			$errors[] = sprintf(__('Links: not valid addresses — %s.', 'aeg-ai-entity-graph'), implode(', ', $invalid));
 		}
 
 		if ($errors !== []) {
@@ -184,7 +192,7 @@ final class SiteIdentityPage
 			add_settings_error(
 				'aeg_site_identity',
 				'not_saved',
-				__('Settings not saved. Fix the fields and save again: what you entered is kept in the form.', 'aeg-for-wordpress'),
+				__('Settings not saved. Fix the fields and save again: what you entered is kept in the form.', 'aeg-ai-entity-graph'),
 				'error'
 			);
 			self::$formState = $entered;
@@ -207,7 +215,7 @@ final class SiteIdentityPage
 		add_settings_error(
 			'aeg_site_identity',
 			'saved',
-			__('Settings saved. The markup of all pages is refreshed the next time they are opened.', 'aeg-for-wordpress'),
+			__('Settings saved. The markup of all pages is refreshed the next time they are opened.', 'aeg-ai-entity-graph'),
 			'success'
 		);
 	}
@@ -221,17 +229,17 @@ final class SiteIdentityPage
 	{
 		$org  = SiteIdentity::organization();
 		$site = SiteIdentity::website();
-		$none = __('none', 'aeg-for-wordpress');
+		$none = __('none', 'aeg-ai-entity-graph');
 
-		echo '<h2>' . esc_html__('Now in the markup', 'aeg-for-wordpress') . '</h2>';
+		echo '<h2>' . esc_html__('Now in the markup', 'aeg-ai-entity-graph') . '</h2>';
 		echo '<table class="widefat striped" style="max-width: 900px;"><tbody>';
-		self::previewRow(__('Organization name', 'aeg-for-wordpress'), $org['name'], $org['sources']['name']);
-		self::previewRow(__('Other name of the organization', 'aeg-for-wordpress'), '' !== $org['alternate_name'] ? $org['alternate_name'] : $none, $org['sources']['alternate_name']);
-		self::previewRow(__('Site address', 'aeg-for-wordpress'), $org['url'], '');
-		self::previewRow(__('Logo', 'aeg-for-wordpress'), null !== $org['logo'] ? self::imageLabel($org['logo']) : $none, $org['sources']['logo']);
-		self::previewRow(__('Links to the organization pages', 'aeg-for-wordpress'), [] !== $org['same_as'] ? implode("\n", $org['same_as']) : $none, $org['sources']['same_as']);
-		self::previewRow(__('Website name', 'aeg-for-wordpress'), $site['name'], $site['sources']['name']);
-		self::previewRow(__('Other name of the website', 'aeg-for-wordpress'), '' !== $site['alternate_name'] ? $site['alternate_name'] : $none, $site['sources']['alternate_name']);
+		self::previewRow(__('Organization name', 'aeg-ai-entity-graph'), $org['name'], $org['sources']['name']);
+		self::previewRow(__('Other name of the organization', 'aeg-ai-entity-graph'), '' !== $org['alternate_name'] ? $org['alternate_name'] : $none, $org['sources']['alternate_name']);
+		self::previewRow(__('Site address', 'aeg-ai-entity-graph'), $org['url'], '');
+		self::previewRow(__('Logo', 'aeg-ai-entity-graph'), null !== $org['logo'] ? self::imageLabel($org['logo']) : $none, $org['sources']['logo']);
+		self::previewRow(__('Links to the organization pages', 'aeg-ai-entity-graph'), [] !== $org['same_as'] ? implode("\n", $org['same_as']) : $none, $org['sources']['same_as']);
+		self::previewRow(__('Website name', 'aeg-ai-entity-graph'), $site['name'], $site['sources']['name']);
+		self::previewRow(__('Other name of the website', 'aeg-ai-entity-graph'), '' !== $site['alternate_name'] ? $site['alternate_name'] : $none, $site['sources']['alternate_name']);
 		echo '</tbody></table>';
 	}
 
@@ -298,11 +306,11 @@ final class SiteIdentityPage
 	private static function ifEmpty(string $value, string $source): string
 	{
 		if ('' === $value) {
-			return __('If empty: not set.', 'aeg-for-wordpress');
+			return __('If empty: not set.', 'aeg-ai-entity-graph');
 		}
 
 		/* translators: 1: value, 2: where it comes from (Yoast SEO / WordPress settings). */
-		return sprintf(__('If empty: %1$s (%2$s).', 'aeg-for-wordpress'), $value, self::sourceLabel($source));
+		return sprintf(__('If empty: %1$s (%2$s).', 'aeg-ai-entity-graph'), $value, self::sourceLabel($source));
 	}
 
 	/**
@@ -316,11 +324,11 @@ final class SiteIdentityPage
 	{
 		switch ($source) {
 			case SiteIdentity::SOURCE_AEG:
-				return __('this page', 'aeg-for-wordpress');
+				return __('this page', 'aeg-ai-entity-graph');
 			case SiteIdentity::SOURCE_YOAST:
-				return __('Yoast SEO settings', 'aeg-for-wordpress');
+				return __('Yoast SEO settings', 'aeg-ai-entity-graph');
 			case SiteIdentity::SOURCE_WORDPRESS:
-				return __('WordPress settings', 'aeg-for-wordpress');
+				return __('WordPress settings', 'aeg-ai-entity-graph');
 			default:
 				return '';
 		}

@@ -61,7 +61,7 @@ final class SchemaOutput
 			return;
 		}
 
-		echo '<script type="application/ld+json">' . str_replace('</', '<\/', $json) . '</script>' . "\n";
+		echo '<script type="application/ld+json">' . str_replace('</', '<\/', $json) . '</script>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON-LD from wp_json_encode(); '</' is escaped so the script cannot be closed early; HTML escaping would break the JSON.
 	}
 
 	/**

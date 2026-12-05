@@ -46,7 +46,7 @@ final class DateModifiedValidator implements ValidatorInterface
 				return [
 					'result'   => 'FAIL',
 					'target'   => 'json-ld',
-					'evidence' => __('article node missing dateModified', 'aeg-for-wordpress'),
+					'evidence' => __('article node missing dateModified', 'aeg-ai-entity-graph'),
 				];
 			}
 
@@ -55,21 +55,21 @@ final class DateModifiedValidator implements ValidatorInterface
 				return [
 					'result'   => 'FAIL',
 					'target'   => 'json-ld',
-					'evidence' => sprintf(/* translators: %s: date value from the markup. */ __('dateModified is not valid ISO 8601: %s', 'aeg-for-wordpress'), $date),
+					'evidence' => sprintf(/* translators: %s: date value from the markup. */ __('dateModified is not valid ISO 8601: %s', 'aeg-ai-entity-graph'), $date),
 				];
 			}
 
 			return [
 				'result'   => 'PASS',
 				'target'   => 'json-ld',
-				'evidence' => sprintf(/* translators: %s: date value from the markup. */ __('dateModified present: %s', 'aeg-for-wordpress'), $date),
+				'evidence' => sprintf(/* translators: %s: date value from the markup. */ __('dateModified present: %s', 'aeg-ai-entity-graph'), $date),
 			];
 		}
 
 		return [
 			'result'   => 'NOT_APPLICABLE',
 			'target'   => 'json-ld',
-			'evidence' => __('no Article-type node in JSON-LD', 'aeg-for-wordpress'),
+			'evidence' => __('no Article-type node in JSON-LD', 'aeg-ai-entity-graph'),
 		];
 	}
 

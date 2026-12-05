@@ -15,6 +15,14 @@
 
 declare(strict_types=1);
 
+/*
+ * Justified exception (SECURITY-AUDIT.md §8): the GET parameters read here only choose what the
+ * admin screen shows (tab, filter, page, the notice after a redirect, the start of a run whose
+ * AJAX steps check their own nonce). Every change of data is a POST checked with a nonce and
+ * current_user_can().
+ */
+// phpcs:disable WordPress.Security.NonceVerification.Recommended
+
 namespace AEG\Admin;
 
 use AEG\Entity\EntityMergeService;
@@ -99,7 +107,7 @@ final class EntityMergePage
 			wp_die(
 				esc_html__(
 					'You do not have permission to access this page.',
-					'aeg-for-wordpress'
+					'aeg-ai-entity-graph'
 				)
 			);
 		}
@@ -116,7 +124,7 @@ final class EntityMergePage
 		 * POST handling: merge redirects (PRG), preview renders
 		 * inline.
 		 */
-		if ('POST' === ($_SERVER['REQUEST_METHOD'] ?? '')
+		if (isset($_SERVER['REQUEST_METHOD']) && 'POST' === sanitize_text_field(wp_unslash($_SERVER['REQUEST_METHOD']))
 			&& isset($_POST[self::NONCE_FIELD])
 		) {
 			check_admin_referer(self::NONCE_ACTION, self::NONCE_FIELD);
@@ -125,7 +133,7 @@ final class EntityMergePage
 				wp_die(
 					esc_html__(
 						'You do not have permission to access this page.',
-						'aeg-for-wordpress'
+						'aeg-ai-entity-graph'
 					)
 				);
 			}
@@ -151,7 +159,7 @@ final class EntityMergePage
 		}
 
 		echo '<div class="wrap">';
-		echo '<h1>' . esc_html__('AEG Entity Merger', 'aeg-for-wordpress') . '</h1>';
+		echo '<h1>' . esc_html__('AEG Entity Merger', 'aeg-ai-entity-graph') . '</h1>';
 
 		self::renderGetNotices();
 		self::renderSelectionForm($entityService, $selectedSource, $selectedCanonical);
@@ -222,32 +230,32 @@ final class EntityMergePage
 			: '';
 
 		if ('merge_done' === $notice) {
-			$text = esc_html__('Entities merged. The duplicate is now status = merged; links and relations transferred.', 'aeg-for-wordpress');
+			$text = esc_html__('Entities merged. The duplicate is now status = merged; links and relations transferred.', 'aeg-ai-entity-graph');
 
 			if (isset($_GET['canonical'])) {
-				$canonicalId = (int) $_GET['canonical'];
+				$canonicalId = absint(wp_unslash($_GET['canonical']));
 				$url         = admin_url('admin.php?page=' . EntityEditPage::PAGE_SLUG . '&id=' . $canonicalId);
 
 				$text .= ' <a href="' . esc_url($url) . '">' . sprintf(
-					esc_html__('Open canonical entity #%d', 'aeg-for-wordpress'),
+					/* translators: %d: entity ID */ esc_html__('Open canonical entity #%d', 'aeg-ai-entity-graph'),
 					$canonicalId
 				) . '</a>';
 			}
 
-			echo '<div class="notice notice-success"><p>' . $text . '</p></div>';
+			echo '<div class="notice notice-success"><p>' . $text . '</p></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $text is built from esc_html__() and esc_url() parts above.
 		}
 
 		if ('merge_rejected' === $notice) {
 			echo '<div class="notice notice-warning"><p>' . esc_html__(
 				'Merge rejected by validation. See the audit log for reasons.',
-				'aeg-for-wordpress'
+				'aeg-ai-entity-graph'
 			) . '</p></div>';
 		}
 
 		if ('merge_partial' === $notice) {
 			echo '<div class="notice notice-error"><p>' . esc_html__(
 				'Merge completed partially: status changed, but the transfer of links/relations did not finish. Check the audit log.',
-				'aeg-for-wordpress'
+				'aeg-ai-entity-graph'
 			) . '</p></div>';
 		}
 	}
@@ -269,7 +277,7 @@ final class EntityMergePage
 		$result = $service->findFiltered(null, null, null, 1, self::SELECT_LIMIT);
 		$items  = $result['items'];
 
-		echo '<h2>' . esc_html__('Select entities', 'aeg-for-wordpress') . '</h2>';
+		echo '<h2>' . esc_html__('Select entities', 'aeg-ai-entity-graph') . '</h2>';
 		echo '<form method="post" action="">';
 		wp_nonce_field(self::NONCE_ACTION, self::NONCE_FIELD);
 		echo '<input type="hidden" name="aeg_merge_action" value="preview" />';
@@ -279,18 +287,18 @@ final class EntityMergePage
 			'aeg_merge_source',
 			$items,
 			$selectedSource,
-			__('Source (duplicate)', 'aeg-for-wordpress')
+			__('Source (duplicate)', 'aeg-ai-entity-graph')
 		);
 
 		self::renderEntitySelect(
 			'aeg_merge_canonical',
 			$items,
 			$selectedCanonical,
-			__('Canonical entity', 'aeg-for-wordpress')
+			__('Canonical entity', 'aeg-ai-entity-graph')
 		);
 
 		echo '</table>';
-		submit_button(__('Preview merge', 'aeg-for-wordpress'));
+		submit_button(__('Preview merge', 'aeg-ai-entity-graph'));
 		echo '</form>';
 	}
 
@@ -313,7 +321,7 @@ final class EntityMergePage
 		echo '<tr><th scope="row"><label for="' . esc_attr($name) . '">'
 			. esc_html($label) . '</label></th><td>';
 		echo '<select name="' . esc_attr($name) . '" id="' . esc_attr($name) . '">';
-		echo '<option value="0">' . esc_html__('— select —', 'aeg-for-wordpress') . '</option>';
+		echo '<option value="0">' . esc_html__('— select —', 'aeg-ai-entity-graph') . '</option>';
 
 		foreach ($items as $item) {
 			$id          = (int) ($item['id'] ?? 0);
@@ -327,7 +335,7 @@ final class EntityMergePage
 
 			printf(
 				'<option value="%d"%s>%s</option>',
-				$id,
+				(int) $id,
 				selected($selected, $id, false),
 				esc_html($optionLabel)
 			);
@@ -350,11 +358,11 @@ final class EntityMergePage
 		int $selectedSource,
 		int $selectedCanonical
 	): void {
-		echo '<h2>' . esc_html__('Merge preview', 'aeg-for-wordpress') . '</h2>';
+		echo '<h2>' . esc_html__('Merge preview', 'aeg-ai-entity-graph') . '</h2>';
 
 		if ($preview['errors'] !== []) {
 			echo '<div class="notice notice-error"><p>'
-				. esc_html__('Merge is not possible:', 'aeg-for-wordpress')
+				. esc_html__('Merge is not possible:', 'aeg-ai-entity-graph')
 				. ' ' . esc_html(implode(', ', $preview['errors']))
 				. '</p></div>';
 
@@ -363,8 +371,8 @@ final class EntityMergePage
 				$url         = admin_url('admin.php?page=' . self::PAGE_SLUG . '&source=' . $selectedSource . '#aeg_merge_canonical');
 
 				echo '<p>' . sprintf(
-					esc_html__('The chosen canonical is itself merged. Suggested canonical: #%d.', 'aeg-for-wordpress'),
-					$suggestedId
+					/* translators: %d: suggested canonical entity ID */ esc_html__('The chosen canonical is itself merged. Suggested canonical: #%d.', 'aeg-ai-entity-graph'),
+					(int) $suggestedId
 				) . '</p>';
 			}
 
@@ -373,14 +381,14 @@ final class EntityMergePage
 
 		if (is_array($preview['source'])) {
 			self::renderSummary(
-				__('Source (duplicate)', 'aeg-for-wordpress'),
+				__('Source (duplicate)', 'aeg-ai-entity-graph'),
 				$preview['source']
 			);
 		}
 
 		if (is_array($preview['canonical'])) {
 			self::renderSummary(
-				__('Canonical entity', 'aeg-for-wordpress'),
+				__('Canonical entity', 'aeg-ai-entity-graph'),
 				$preview['canonical']
 			);
 		}
@@ -388,16 +396,16 @@ final class EntityMergePage
 		/*
 		 * Links plan.
 		 */
-		echo '<h3>' . esc_html__('Linked posts plan', 'aeg-for-wordpress') . '</h3>';
+		echo '<h3>' . esc_html__('Linked posts plan', 'aeg-ai-entity-graph') . '</h3>';
 
 		if ($preview['links_plan'] === []) {
-			echo '<p>' . esc_html__('No linked posts to transfer.', 'aeg-for-wordpress') . '</p>';
+			echo '<p>' . esc_html__('No linked posts to transfer.', 'aeg-ai-entity-graph') . '</p>';
 		} else {
 			echo '<table class="widefat striped" style="max-width:720px;">';
 			echo '<thead><tr>'
-				. '<th>' . esc_html__('Post ID', 'aeg-for-wordpress') . '</th>'
-				. '<th>' . esc_html__('Context', 'aeg-for-wordpress') . '</th>'
-				. '<th>' . esc_html__('Decision', 'aeg-for-wordpress') . '</th>'
+				. '<th>' . esc_html__('Post ID', 'aeg-ai-entity-graph') . '</th>'
+				. '<th>' . esc_html__('Context', 'aeg-ai-entity-graph') . '</th>'
+				. '<th>' . esc_html__('Decision', 'aeg-ai-entity-graph') . '</th>'
 				. '</tr></thead><tbody>';
 
 			foreach ($preview['links_plan'] as $row) {
@@ -414,17 +422,17 @@ final class EntityMergePage
 		/*
 		 * Relations plan.
 		 */
-		echo '<h3>' . esc_html__('Relations plan', 'aeg-for-wordpress') . '</h3>';
+		echo '<h3>' . esc_html__('Relations plan', 'aeg-ai-entity-graph') . '</h3>';
 
 		if ($preview['relations_plan'] === []) {
-			echo '<p>' . esc_html__('No relations to transfer.', 'aeg-for-wordpress') . '</p>';
+			echo '<p>' . esc_html__('No relations to transfer.', 'aeg-ai-entity-graph') . '</p>';
 		} else {
 			echo '<table class="widefat striped" style="max-width:720px;">';
 			echo '<thead><tr>'
-				. '<th>' . esc_html__('Relation', 'aeg-for-wordpress') . '</th>'
-				. '<th>' . esc_html__('Direction', 'aeg-for-wordpress') . '</th>'
-				. '<th>' . esc_html__('Other entity', 'aeg-for-wordpress') . '</th>'
-				. '<th>' . esc_html__('Decision', 'aeg-for-wordpress') . '</th>'
+				. '<th>' . esc_html__('Relation', 'aeg-ai-entity-graph') . '</th>'
+				. '<th>' . esc_html__('Direction', 'aeg-ai-entity-graph') . '</th>'
+				. '<th>' . esc_html__('Other entity', 'aeg-ai-entity-graph') . '</th>'
+				. '<th>' . esc_html__('Decision', 'aeg-ai-entity-graph') . '</th>'
 				. '</tr></thead><tbody>';
 
 			foreach ($preview['relations_plan'] as $row) {
@@ -445,7 +453,7 @@ final class EntityMergePage
 		$counts = $preview['counts'];
 
 		echo '<p>' . sprintf(
-			esc_html__('Links: %d will be moved, %d dropped. Relations: %d will be moved, %d dropped.', 'aeg-for-wordpress'),
+			/* translators: 1: links moved, 2: links dropped, 3: relations moved, 4: relations dropped */ esc_html__('Links: %1$d will be moved, %2$d dropped. Relations: %3$d will be moved, %4$d dropped.', 'aeg-ai-entity-graph'),
 			(int) $counts['links_moved'],
 			(int) $counts['links_dropped'],
 			(int) $counts['relations_moved'],
@@ -454,7 +462,7 @@ final class EntityMergePage
 
 		echo '<p><em>' . esc_html__(
 			'This operation cannot be undone in M6.3 (unmerge is deferred to M6.4+).',
-			'aeg-for-wordpress'
+			'aeg-ai-entity-graph'
 		) . '</em></p>';
 
 		echo '<form method="post" action="">';
@@ -462,7 +470,7 @@ final class EntityMergePage
 		echo '<input type="hidden" name="aeg_merge_action" value="merge" />';
 		echo '<input type="hidden" name="aeg_merge_source" value="' . esc_attr((string) $selectedSource) . '" />';
 		echo '<input type="hidden" name="aeg_merge_canonical" value="' . esc_attr((string) $selectedCanonical) . '" />';
-		submit_button(__('Confirm merge', 'aeg-for-wordpress'));
+		submit_button(__('Confirm merge', 'aeg-ai-entity-graph'));
 		echo '</form>';
 	}
 

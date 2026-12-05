@@ -18,6 +18,13 @@
 
 declare(strict_types=1);
 
+/*
+ * Justified exception (SECURITY-AUDIT.md §8): the plugin writes its own log files in
+ * uploads/aeg-logs (append with LOCK_EX, old file names renamed, index.php / .htaccess / web.config guards).
+ * WP_Filesystem may ask for FTP credentials and cannot append, so it does not fit a log.
+ */
+// phpcs:disable WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents, WordPress.WP.AlternativeFunctions.file_system_operations_is_writable, WordPress.WP.AlternativeFunctions.rename_rename
+
 namespace AEG\Support;
 
 /**
@@ -268,7 +275,7 @@ final class Logger
             try {
                 $token = bin2hex(random_bytes(12));
             } catch (\Throwable $e) {
-                $token = substr(md5(uniqid((string) mt_rand(), true)), 0, 24);
+                $token = substr(md5(uniqid('', true)), 0, 24);
             }
 
             update_option(self::TOKEN_OPTION, $token, true);

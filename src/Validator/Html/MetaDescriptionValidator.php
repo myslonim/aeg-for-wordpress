@@ -47,7 +47,7 @@ final class MetaDescriptionValidator implements ValidatorInterface
             return [
                 'result'   => 'NOT_APPLICABLE',
                 'target'   => 'html',
-                'evidence' => __('rendered HTML not available', 'aeg-for-wordpress'),
+                'evidence' => __('rendered HTML not available', 'aeg-ai-entity-graph'),
             ];
         }
 
@@ -62,7 +62,7 @@ final class MetaDescriptionValidator implements ValidatorInterface
             return [
                 'result'   => 'FAIL',
                 'target'   => 'html',
-                'evidence' => __('meta description missing', 'aeg-for-wordpress'),
+                'evidence' => __('meta description missing', 'aeg-ai-entity-graph'),
             ];
         }
 
@@ -85,7 +85,7 @@ final class MetaDescriptionValidator implements ValidatorInterface
         return [
             'result'   => 'PASS',
             'target'   => 'html',
-            'evidence' => sprintf(/* translators: %d: length of the meta description in characters. */ __('meta description present (%d characters)', 'aeg-for-wordpress'), $contentLength),
+            'evidence' => sprintf(/* translators: %d: length of the meta description in characters. */ __('meta description present (%d characters)', 'aeg-ai-entity-graph'), $contentLength),
         ];
     }
 }

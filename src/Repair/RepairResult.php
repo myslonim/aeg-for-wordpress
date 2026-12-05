@@ -15,11 +15,11 @@ final class RepairResult
     public static function statusLabel(string $status): string
     {
         return match ($status) {
-            self::STATUS_APPLIED         => __('Applied', 'aeg-for-wordpress'),
-            self::STATUS_PREVIEW_ONLY    => __('Preview only', 'aeg-for-wordpress'),
-            self::STATUS_MANUAL_REQUIRED => __('Manual repair', 'aeg-for-wordpress'),
-            self::STATUS_FAILED          => __('Failed', 'aeg-for-wordpress'),
-            self::STATUS_SKIPPED         => __('Skipped', 'aeg-for-wordpress'),
+            self::STATUS_APPLIED         => __('Applied', 'aeg-ai-entity-graph'),
+            self::STATUS_PREVIEW_ONLY    => __('Preview only', 'aeg-ai-entity-graph'),
+            self::STATUS_MANUAL_REQUIRED => __('Manual repair', 'aeg-ai-entity-graph'),
+            self::STATUS_FAILED          => __('Failed', 'aeg-ai-entity-graph'),
+            self::STATUS_SKIPPED         => __('Skipped', 'aeg-ai-entity-graph'),
             default                      => $status,
         };
     }

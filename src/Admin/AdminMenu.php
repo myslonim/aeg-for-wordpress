@@ -70,8 +70,8 @@ add_action(
 public static function registerMenu(): void
 {
 add_menu_page(
-__( 'AEG Entities', 'aeg-for-wordpress' ),
-__( 'AEG', 'aeg-for-wordpress' ),
+__( 'AEG Entities', 'aeg-ai-entity-graph' ),
+__( 'AEG', 'aeg-ai-entity-graph' ),
 self::CAPABILITY,
 self::MENU_SLUG,
 [ self::class, 'renderEntitiesPage' ],
@@ -84,8 +84,8 @@ self::MENU_SLUG,
 */
 add_submenu_page(
 self::MENU_SLUG,
-__( 'Entities', 'aeg-for-wordpress' ),
-__( 'Entities', 'aeg-for-wordpress' ),
+__( 'Entities', 'aeg-ai-entity-graph' ),
+__( 'Entities', 'aeg-ai-entity-graph' ),
 self::CAPABILITY,
 self::MENU_SLUG,
 [ self::class, 'renderEntitiesPage' ]
@@ -95,8 +95,8 @@ self::MENU_SLUG,
 */
 add_submenu_page(
 null,
-__( 'Entity Editor', 'aeg-for-wordpress' ),
-__( 'Entity Editor', 'aeg-for-wordpress' ),
+__( 'Entity Editor', 'aeg-ai-entity-graph' ),
+__( 'Entity Editor', 'aeg-ai-entity-graph' ),
 self::CAPABILITY,
 EntityEditPage::PAGE_SLUG,
 [ EntityEditPage::class, 'render' ]
@@ -106,8 +106,8 @@ EntityEditPage::PAGE_SLUG,
 */
 add_submenu_page(
 null,
-__( 'Entity Merger', 'aeg-for-wordpress' ),
-__( 'Entity Merger', 'aeg-for-wordpress' ),
+__( 'Entity Merger', 'aeg-ai-entity-graph' ),
+__( 'Entity Merger', 'aeg-ai-entity-graph' ),
 self::CAPABILITY,
 EntityMergePage::PAGE_SLUG,
 [ EntityMergePage::class, 'render' ]
@@ -117,8 +117,8 @@ EntityMergePage::PAGE_SLUG,
 */
 add_submenu_page(
 self::MENU_SLUG,
-__( 'Validator', 'aeg-for-wordpress' ),
-__( 'Validator', 'aeg-for-wordpress' ),
+__( 'Validator', 'aeg-ai-entity-graph' ),
+__( 'Validator', 'aeg-ai-entity-graph' ),
 self::CAPABILITY,
 ValidatorReportPage::PAGE_SLUG,
 [ ValidatorReportPage::class, 'render' ]
@@ -131,8 +131,8 @@ ValidatorReportPage::PAGE_SLUG,
 if ( class_exists( '\AEG\Admin\BatchRepairPage' ) ) {
 add_submenu_page(
 self::MENU_SLUG,
-__( 'Batch Repair', 'aeg-for-wordpress' ),
-__( 'Batch Repair', 'aeg-for-wordpress' ),
+__( 'Batch Repair', 'aeg-ai-entity-graph' ),
+__( 'Batch Repair', 'aeg-ai-entity-graph' ),
 self::CAPABILITY,
 BatchRepairPage::PAGE_SLUG,
 [ BatchRepairPage::class, 'render' ]
@@ -145,8 +145,8 @@ BatchRepairPage::PAGE_SLUG,
 if ( class_exists( '\AEG\Admin\DictionaryPage' ) ) {
 add_submenu_page(
 self::MENU_SLUG,
-__( 'Dictionary', 'aeg-for-wordpress' ),
-__( 'Dictionary', 'aeg-for-wordpress' ),
+__( 'Dictionary', 'aeg-ai-entity-graph' ),
+__( 'Dictionary', 'aeg-ai-entity-graph' ),
 self::CAPABILITY,
 DictionaryPage::PAGE_SLUG,
 [ DictionaryPage::class, 'render' ]
@@ -158,8 +158,8 @@ DictionaryPage::PAGE_SLUG,
 if ( class_exists( '\AEG\Admin\KnowledgeGraphPage' ) && class_exists( '\AEG\Audit\KnowledgeGraphAudit' ) ) {
 add_submenu_page(
 self::MENU_SLUG,
-__( 'Knowledge graph', 'aeg-for-wordpress' ),
-__( 'Knowledge graph', 'aeg-for-wordpress' ),
+__( 'Knowledge graph', 'aeg-ai-entity-graph' ),
+__( 'Knowledge graph', 'aeg-ai-entity-graph' ),
 self::CAPABILITY,
 KnowledgeGraphPage::PAGE_SLUG,
 [ KnowledgeGraphPage::class, 'render' ]
@@ -171,8 +171,8 @@ KnowledgeGraphPage::PAGE_SLUG,
 if ( class_exists( '\AEG\Admin\SiteAuditPage' ) && class_exists( '\AEG\Audit\SiteAudit' ) ) {
 add_submenu_page(
 self::MENU_SLUG,
-__( 'Site audit', 'aeg-for-wordpress' ),
-__( 'Site audit', 'aeg-for-wordpress' ),
+__( 'Site audit', 'aeg-ai-entity-graph' ),
+__( 'Site audit', 'aeg-ai-entity-graph' ),
 self::CAPABILITY,
 SiteAuditPage::PAGE_SLUG,
 [ SiteAuditPage::class, 'render' ]
@@ -184,8 +184,8 @@ SiteAuditPage::PAGE_SLUG,
 if ( class_exists( '\AEG\Admin\FactsPage' ) && class_exists( '\AEG\Facts\FactRegistry' ) ) {
 add_submenu_page(
 self::MENU_SLUG,
-__( 'Facts', 'aeg-for-wordpress' ),
-__( 'Facts', 'aeg-for-wordpress' ),
+__( 'Facts', 'aeg-ai-entity-graph' ),
+__( 'Facts', 'aeg-ai-entity-graph' ),
 self::CAPABILITY,
 FactsPage::PAGE_SLUG,
 [ FactsPage::class, 'render' ]
@@ -198,8 +198,8 @@ FactsPage::PAGE_SLUG,
 if ( class_exists( '\AEG\Admin\SiteIdentityPage' ) ) {
 add_submenu_page(
 self::MENU_SLUG,
-__( 'Site Organization', 'aeg-for-wordpress' ),
-__( 'Organization', 'aeg-for-wordpress' ),
+__( 'Site Organization', 'aeg-ai-entity-graph' ),
+__( 'Organization', 'aeg-ai-entity-graph' ),
 'manage_options',
 SiteIdentityPage::PAGE_SLUG,
 [ SiteIdentityPage::class, 'render' ]
@@ -220,7 +220,7 @@ if ( ! current_user_can( self::CAPABILITY ) ) {
 wp_die(
 esc_html__(
 'You do not have permission to access this page.',
-'aeg-for-wordpress'
+'aeg-ai-entity-graph'
 )
 );
 }
@@ -237,14 +237,14 @@ $table   = new EntityListTable( $service );
 $table->prepare_items();
 echo '<div class="wrap">';
 echo '<h1 class="wp-heading-inline">'
-. esc_html__( 'AEG Entities', 'aeg-for-wordpress' )
+. esc_html__( 'AEG Entities', 'aeg-ai-entity-graph' )
 . '</h1>';
 echo '<hr class="wp-header-end">';
 echo '<form method="get">';
 echo '<input type="hidden" name="page" value="'
 . esc_attr( self::MENU_SLUG ) . '" />';
 $table->search_box(
-__( 'Search entities', 'aeg-for-wordpress' ),
+__( 'Search entities', 'aeg-ai-entity-graph' ),
 'aeg-entity'
 );
 $table->display();

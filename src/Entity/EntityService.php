@@ -163,11 +163,11 @@ final class EntityService
 	public static function statusLabel(string $status): string
 	{
 		return match ($status) {
-			'detected'   => __('Detected', 'aeg-for-wordpress'),
-			'proposed'   => __('Proposed', 'aeg-for-wordpress'),
-			'verified'   => __('Verified', 'aeg-for-wordpress'),
-			'deprecated' => __('Deprecated', 'aeg-for-wordpress'),
-			'merged'     => __('Merged', 'aeg-for-wordpress'),
+			'detected'   => __('Detected', 'aeg-ai-entity-graph'),
+			'proposed'   => __('Proposed', 'aeg-ai-entity-graph'),
+			'verified'   => __('Verified', 'aeg-ai-entity-graph'),
+			'deprecated' => __('Deprecated', 'aeg-ai-entity-graph'),
+			'merged'     => __('Merged', 'aeg-ai-entity-graph'),
 			default      => $status,
 		};
 	}

@@ -1,16 +1,19 @@
-=== AEG for WordPress ===
+=== AEG — AI Entity Graph ===
 Contributors: achernenko
 Tags: schema, json-ld, structured data, entities, knowledge graph
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.0.0-rc1
+Stable tag: 1.0.0-rc2
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Builds an entity graph for every post and outputs Schema.org JSON-LD from it. Checks posts and the whole site for markup problems.
 
 == Description ==
+
+AEG for WordPress is the first applied implementation of the AI Entity Graph
+platform.
 
 AEG (AI Entity Graph) finds the people, organizations, places and other
 entities in your posts, keeps them in one site-wide registry and builds
@@ -23,8 +26,9 @@ AEG prepares content to be understood better. It does not promise rankings,
 rich results or inclusion in AI answers.
 
 **This is a release candidate.** It has been tested on eight live sites of
-the author for several weeks. Coding-standard checks and automated tests are
-still to come before the stable version. Please read "Known limitations"
+the author for several weeks. WordPress coding-standard checks (PHPCS, Plugin
+Check), PHP 8.2–8.5 compatibility checks and unit tests run automatically on
+every change. Please read "Known limitations"
 below and make a backup before you install it.
 
 = What AEG does =
@@ -79,7 +83,7 @@ other spellings ("Nato") as variants in the Site Dictionary.
 = Languages =
 
 The interface is in English and Russian (ru_RU). A translation template
-(languages/aeg-for-wordpress.pot) is included.
+(languages/aeg-ai-entity-graph.pot) is included.
 
 = Feedback =
 
@@ -104,6 +108,21 @@ page concerned.
 
 To update, upload the new ZIP the same way and choose "Replace current with
 uploaded". Your data is kept.
+
+= Moving from "AEG for WordPress" (1.0.0-rc1 and earlier) =
+
+Since 1.0.0-rc2 the plugin is called "AEG — AI Entity Graph" and lives in the
+folder aeg-ai-entity-graph (WordPress.org does not allow the word "wordpress"
+in a plugin slug). WordPress shows it as a new plugin next to the old
+"AEG for WordPress". All data is shared and kept.
+
+1. Make a backup of the site database.
+2. Upload the new ZIP and click Activate. The new copy turns the old one off
+   by itself; the two never run together.
+3. Delete the old "AEG for WordPress" from the Plugins screen, or delete the
+   folder wp-content/plugins/aeg-for-wordpress. While the new copy is active,
+   deleting the old one does not remove any data. A notice reminds you until
+   the old folder is gone.
 
 = Requirements =
 
@@ -151,6 +170,18 @@ are random. Only errors are written by default.
 * Single sites only; multisite has not been tested.
 
 == Changelog ==
+
+= 1.0.0-rc2 - 2026-12-04 =
+* Change: the plugin is now called "AEG — AI Entity Graph" and lives in the
+  folder aeg-ai-entity-graph; the text domain is aeg-ai-entity-graph. All data
+  is kept. See "Moving from AEG for WordPress" under Installation.
+* Change: the code is checked automatically with PHPCS (WordPress security,
+  database and translation rules), PHP 8.2+ compatibility rules, Plugin Check
+  and unit tests on PHP 8.2–8.5. Findings were fixed or marked as justified
+  exceptions with the reason.
+* Fix: stricter reading of numbers and texts sent to the admin screens,
+  translator comments for strings with placeholders, wp_strip_all_tags() and
+  wp_parse_url() instead of the PHP functions.
 
 = 1.0.0-rc1 - 2026-12-04 =
 * Fix: the markup is rebuilt when any plugin is activated or deactivated.

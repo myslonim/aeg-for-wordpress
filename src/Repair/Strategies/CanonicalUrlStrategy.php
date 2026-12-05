@@ -28,15 +28,15 @@ final class CanonicalUrlStrategy extends AssistedStrategy
     {
         $postId = (int) ($context['post_id'] ?? 0);
         if ($postId <= 0) {
-            return '<em>' . esc_html__('Preview unavailable: post context missing.', 'aeg-for-wordpress') . '</em>';
+            return '<em>' . esc_html__('Preview unavailable: post context missing.', 'aeg-ai-entity-graph') . '</em>';
         }
 
         $permalink = \AEG\Support\PostPermalink::get($postId);
         if (false === $permalink) {
-            return '<em>' . esc_html__('Preview unavailable: permalink not available.', 'aeg-for-wordpress') . '</em>';
+            return '<em>' . esc_html__('Preview unavailable: permalink not available.', 'aeg-ai-entity-graph') . '</em>';
         }
 
-        return '<p>' . esc_html__('Proposed canonical URL:', 'aeg-for-wordpress') . ' <code>' . esc_html($permalink) . '</code></p>';
+        return '<p>' . esc_html__('Proposed canonical URL:', 'aeg-ai-entity-graph') . ' <code>' . esc_html($permalink) . '</code></p>';
     }
 
     protected function doApply(RepairInstruction $instruction): array
@@ -44,7 +44,7 @@ final class CanonicalUrlStrategy extends AssistedStrategy
         $postId = (int) $instruction->postId;
         $permalink = \AEG\Support\PostPermalink::get($postId);
         if (false === $permalink) {
-            throw new \RuntimeException('Permalink not available for post: ' . $postId);
+            throw new \RuntimeException('Permalink not available for post: ' . $postId); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- internal message, never echoed raw: shown only through esc_html() in the admin screens and the log.
         }
 
         $before = (string) get_post_meta($postId, '_aeg_canonical_url', true);

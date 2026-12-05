@@ -24,6 +24,16 @@
 
 declare(strict_types=1);
 
+/*
+ * Justified exceptions (SECURITY-AUDIT.md §8), checked by hand:
+ * - direct queries: the plugin's own aeg_* tables and set-based reads of core tables that the
+ *   WordPress API cannot express; results are used once per request or batch, not cached;
+ * - interpolated SQL: only table names ($wpdb->prefix . 'aeg_*', $wpdb->posts, ...) and
+ *   placeholder lists built as implode(',', array_fill(..., '%s')); every value goes through
+ *   $wpdb->prepare(), so the placeholder-count sniffs misread the spread arguments.
+ */
+// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, PluginCheck.Security.DirectDB.UnescapedDBParameter
+
 namespace AEG\Audit;
 
 final class KnowledgeGraphAudit

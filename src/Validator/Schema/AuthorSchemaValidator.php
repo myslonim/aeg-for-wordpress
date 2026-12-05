@@ -32,7 +32,7 @@ final class AuthorSchemaValidator implements ValidatorInterface
 				return [
 					'result'   => 'PASS',
 					'target'   => 'json-ld',
-					'evidence' => __('author or publisher property present', 'aeg-for-wordpress'),
+					'evidence' => __('author or publisher property present', 'aeg-ai-entity-graph'),
 				];
 			}
 			$types = JsonLdExtractor::typesOf($node);
@@ -40,7 +40,7 @@ final class AuthorSchemaValidator implements ValidatorInterface
 				return [
 					'result'   => 'PASS',
 					'target'   => 'json-ld',
-					'evidence' => __('Person or Organization node present (likely author/publisher)', 'aeg-for-wordpress'),
+					'evidence' => __('Person or Organization node present (likely author/publisher)', 'aeg-ai-entity-graph'),
 				];
 			}
 		}
@@ -48,7 +48,7 @@ final class AuthorSchemaValidator implements ValidatorInterface
 		return [
 			'result'   => 'FAIL',
 			'target'   => 'json-ld',
-			'evidence' => __('no author, publisher, Person, or Organization schema found', 'aeg-for-wordpress'),
+			'evidence' => __('no author, publisher, Person, or Organization schema found', 'aeg-ai-entity-graph'),
 		];
 	}
 } 

@@ -224,11 +224,11 @@ final class ArticleType
 	{
 		switch ($type) {
 			case 'NewsArticle':
-				return __('News (NewsArticle)', 'aeg-for-wordpress');
+				return __('News (NewsArticle)', 'aeg-ai-entity-graph');
 			case 'BlogPosting':
-				return __('Blog post (BlogPosting)', 'aeg-for-wordpress');
+				return __('Blog post (BlogPosting)', 'aeg-ai-entity-graph');
 			default:
-				return __('Article (Article)', 'aeg-for-wordpress');
+				return __('Article (Article)', 'aeg-ai-entity-graph');
 		}
 	}
 }

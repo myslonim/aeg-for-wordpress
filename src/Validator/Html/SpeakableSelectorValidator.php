@@ -49,13 +49,13 @@ final class SpeakableSelectorValidator implements ValidatorInterface
 		$html = (string) ($asset['html'] ?? '');
 
 		if ($html === '' || ! class_exists(JsonLdExtractor::class)) {
-			return self::result('NOT_APPLICABLE', __('rendered HTML not available', 'aeg-for-wordpress'));
+			return self::result('NOT_APPLICABLE', __('rendered HTML not available', 'aeg-ai-entity-graph'));
 		}
 
 		$selectors = self::selectors(JsonLdExtractor::flattenNodes(JsonLdExtractor::decodeBlocks($html)));
 
 		if ($selectors === []) {
-			return self::result('NOT_APPLICABLE', __('no speakable cssSelector in JSON-LD', 'aeg-for-wordpress'));
+			return self::result('NOT_APPLICABLE', __('no speakable cssSelector in JSON-LD', 'aeg-ai-entity-graph'));
 		}
 
 		$tags      = self::startTags($html);
@@ -78,22 +78,22 @@ final class SpeakableSelectorValidator implements ValidatorInterface
 			}
 		}
 
-		$note = $unchecked !== [] ? sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('; not checked (complex selectors): %s', 'aeg-for-wordpress'), implode(', ', $unchecked)) : '';
+		$note = $unchecked !== [] ? sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('; not checked (complex selectors): %s', 'aeg-ai-entity-graph'), implode(', ', $unchecked)) : '';
 
 		if ($missing !== []) {
 			return self::result(
 				'FAIL',
-				sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('speakable selectors without a match on the page: %s%s', 'aeg-for-wordpress'), implode(', ', $missing), $note)
+				sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('speakable selectors without a match on the page: %1$s%2$s', 'aeg-ai-entity-graph'), implode(', ', $missing), $note)
 			);
 		}
 
 		if ($resolved === []) {
-			return self::result('NOT_APPLICABLE', sprintf(/* translators: %s: list of selectors. */ __('speakable selectors not evaluated: %s', 'aeg-for-wordpress'), implode(', ', $unchecked)));
+			return self::result('NOT_APPLICABLE', sprintf(/* translators: %s: list of selectors. */ __('speakable selectors not evaluated: %s', 'aeg-ai-entity-graph'), implode(', ', $unchecked)));
 		}
 
 		return self::result(
 			'PASS',
-			sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('Every speakable selector finds an element on the page: %s%s', 'aeg-for-wordpress'), implode(', ', $resolved), $note)
+			sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('Every speakable selector finds an element on the page: %1$s%2$s', 'aeg-ai-entity-graph'), implode(', ', $resolved), $note)
 		);
 	}
 

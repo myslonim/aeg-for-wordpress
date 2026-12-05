@@ -1,12 +1,12 @@
 <?php
 /**
- * Plugin Name: AEG for WordPress
- * Description: AI Entity Graph platform for WordPress that manages entities, builds knowledge graphs, and generates AI-ready Schema.org structured data.
- * Version: 1.0.0-rc1
+ * Plugin Name: AEG — AI Entity Graph
+ * Description: AEG for WordPress — the first applied implementation of the AI Entity Graph platform: manages entities, builds knowledge graphs and generates AI-ready Schema.org structured data.
+ * Version: 1.0.0-rc2
  * Author: Andrey Chernenko
  * Requires at least: 6.8
  * Requires PHP: 8.2
- * Text Domain: aeg-for-wordpress
+ * Text Domain: aeg-ai-entity-graph
  * Domain Path: /languages
  */
 /**
@@ -23,15 +23,33 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * 1.0.0-rc2: the plugin was renamed — folder and main file aeg-for-wordpress → aeg-ai-entity-graph
+ * (WordPress.org does not allow the word "wordpress" in a plugin slug). WordPress sees the new
+ * folder as another plugin, and both copies at once would declare the same classes. While the
+ * old copy is still active, this copy stays dormant for the request and takes the old one off
+ * the list of active plugins: the old copy finishes this request alone, from the next request
+ * only this copy runs. Data (aeg_* tables, options, post meta) is shared and kept. This copy
+ * loads first: plugins load in the sorted order of their paths.
+ */
+if ( 'aeg-for-wordpress/aeg-for-wordpress.php' !== plugin_basename( __FILE__ ) ) {
+	$aeg_active_plugins = (array) get_option( 'active_plugins', [] );
+	if ( in_array( 'aeg-for-wordpress/aeg-for-wordpress.php', $aeg_active_plugins, true ) ) {
+		update_option( 'active_plugins', array_values( array_diff( $aeg_active_plugins, [ 'aeg-for-wordpress/aeg-for-wordpress.php' ] ) ) );
+		return;
+	}
+	unset( $aeg_active_plugins );
+}
+
+/**
  * AEG Constants
  */
-define( 'AEG_VERSION', '1.0.0-rc1' );
+define( 'AEG_VERSION', '1.0.0-rc2' );
 define( 'AEG_MINIMUM_PHP', '8.2' );
 define( 'AEG_MINIMUM_WP', '6.8' );
 define( 'AEG_PLUGIN_FILE', __FILE__ );
 define( 'AEG_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );
 define( 'AEG_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
-define( 'AEG_TEXT_DOMAIN', 'aeg-for-wordpress' );
+define( 'AEG_TEXT_DOMAIN', 'aeg-ai-entity-graph' );
 
 /**
  * Runtime PHP guard.
@@ -60,7 +78,7 @@ if ( version_compare( PHP_VERSION, AEG_MINIMUM_PHP, '<' ) ) {
 				esc_html(
 					sprintf(
 						/* translators: 1: required PHP version, 2: current PHP version. */
-						__( 'AEG for WordPress is paused: it needs PHP %1$s or higher, this site runs PHP %2$s. Switch the site to a newer PHP version in the hosting panel; the plugin resumes by itself.', 'aeg-for-wordpress' ),
+						__( 'AEG — AI Entity Graph is paused: it needs PHP %1$s or higher, this site runs PHP %2$s. Switch the site to a newer PHP version in the hosting panel; the plugin resumes by itself.', 'aeg-ai-entity-graph' ),
 						AEG_MINIMUM_PHP,
 						PHP_VERSION
 					)
@@ -72,7 +90,7 @@ if ( version_compare( PHP_VERSION, AEG_MINIMUM_PHP, '<' ) ) {
 	if ( defined( 'WP_CLI' ) && WP_CLI && class_exists( 'WP_CLI' ) ) {
 		WP_CLI::warning(
 			sprintf(
-				'AEG for WordPress is not loaded: it needs PHP %1$s or higher, WP-CLI runs PHP %2$s.',
+				'AEG — AI Entity Graph is not loaded: it needs PHP %1$s or higher, WP-CLI runs PHP %2$s.',
 				AEG_MINIMUM_PHP,
 				PHP_VERSION
 			)
@@ -156,6 +174,33 @@ add_action(
 			AEG_TEXT_DOMAIN,
 			AEG_PLUGIN_PATH . 'languages/' . AEG_TEXT_DOMAIN . '-' . $locale . '.mo',
 			$locale
+		);
+	}
+);
+
+/**
+ * 1.0.0-rc2 rename, the old copy left on the server:
+ * - deleting it with the Plugins screen button runs its uninstall.php, which would remove the
+ *   shared data; while this copy is active that uninstall runs as a dry run (inventory only);
+ * - an admin notice asks to delete the old folder until it is gone.
+ */
+add_action(
+	'pre_uninstall_plugin',
+	static function ( $plugin ): void {
+		if ( 'aeg-for-wordpress/aeg-for-wordpress.php' === $plugin && ! defined( 'AEG_UNINSTALL_DRY_RUN' ) ) {
+			define( 'AEG_UNINSTALL_DRY_RUN', true );
+		}
+	}
+);
+add_action(
+	'admin_notices',
+	static function (): void {
+		if ( ! current_user_can( 'activate_plugins' ) || ! file_exists( WP_PLUGIN_DIR . '/aeg-for-wordpress/aeg-for-wordpress.php' ) ) {
+			return;
+		}
+		printf(
+			'<div class="notice notice-warning"><p>%s</p></div>',
+			esc_html__( 'AEG — AI Entity Graph has replaced the old copy of the plugin (folder aeg-for-wordpress), which is now turned off. Delete the old copy: the data stays, it is shared by both copies.', 'aeg-ai-entity-graph' )
 		);
 	}
 );

@@ -45,16 +45,16 @@ final class ArticleTypeValidator implements ValidatorInterface
 		$post   = $postId > 0 ? get_post($postId) : null;
 
 		if (! $post instanceof \WP_Post || ! class_exists('\AEG\Support\ArticleType')) {
-			return self::result('NOT_APPLICABLE', __('post or article types not available', 'aeg-for-wordpress'));
+			return self::result('NOT_APPLICABLE', __('post or article types not available', 'aeg-ai-entity-graph'));
 		}
 		if (class_exists('\AEG\Schema\ArticleMapper') && \AEG\Schema\ArticleMapper::usesPageTypes($post->post_type)) {
-			return self::result('NOT_APPLICABLE', __('a page: its type is chosen in the AEG box (Page type)', 'aeg-for-wordpress'));
+			return self::result('NOT_APPLICABLE', __('a page: its type is chosen in the AEG box (Page type)', 'aeg-ai-entity-graph'));
 		}
 
 		$resolved = \AEG\Support\ArticleType::resolve($post);
 
 		if ('ambiguous' !== $resolved['source']) {
-			return self::result('PASS', sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('Article type: %s (%s)', 'aeg-for-wordpress'), $resolved['type'], self::sourceText($resolved['source'])));
+			return self::result('PASS', sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('Article type: %1$s (%2$s)', 'aeg-ai-entity-graph'), $resolved['type'], self::sourceText($resolved['source'])));
 		}
 
 		$parts = [];
@@ -66,7 +66,7 @@ final class ArticleTypeValidator implements ValidatorInterface
 		return self::result(
 			'FAIL',
 			sprintf(
-				/* translators: %s / %d: values filled in by the check, in this order. */ __('The post categories give different article types (%s) and no primary category is set — the markup uses Article. Choose the type in the AEG box of the post or set the primary category in the SEO plugin', 'aeg-for-wordpress'),
+				/* translators: %s / %d: values filled in by the check, in this order. */ __('The post categories give different article types (%s) and no primary category is set — the markup uses Article. Choose the type in the AEG box of the post or set the primary category in the SEO plugin', 'aeg-ai-entity-graph'),
 				implode(', ', $parts)
 			)
 		);
@@ -81,16 +81,16 @@ final class ArticleTypeValidator implements ValidatorInterface
 	{
 		switch ($source) {
 			case 'post':
-				return __('chosen in the post', 'aeg-for-wordpress');
+				return __('chosen in the post', 'aeg-ai-entity-graph');
 			case 'seo_post':
-				return __('chosen for the post in the SEO plugin', 'aeg-for-wordpress');
+				return __('chosen for the post in the SEO plugin', 'aeg-ai-entity-graph');
 			case 'primary':
-				return __('by the primary category', 'aeg-for-wordpress');
+				return __('by the primary category', 'aeg-ai-entity-graph');
 			case 'single':
 			case 'common':
-				return __('by the category', 'aeg-for-wordpress');
+				return __('by the category', 'aeg-ai-entity-graph');
 			default:
-				return __('by default', 'aeg-for-wordpress');
+				return __('by default', 'aeg-ai-entity-graph');
 		}
 	}
 

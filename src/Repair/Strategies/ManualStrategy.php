@@ -87,8 +87,8 @@ final class ManualStrategy implements RepairStrategyInterface
 		$ruleClass  = null !== $definition ? $definition->repairClass : 'manual';
 
 		$message = ('manual' === $ruleClass)
-			? __('Manual repair required:', 'aeg-for-wordpress') . ' ' . $instruction->description
-			: sprintf(/* translators: %s: repair class of the rule. */ __('Automated repair is not available yet (Repair Class: %s); follow the instruction:', 'aeg-for-wordpress'), $ruleClass) . ' ' . $instruction->description;
+			? __('Manual repair required:', 'aeg-ai-entity-graph') . ' ' . $instruction->description
+			: sprintf(/* translators: %s: repair class of the rule. */ __('Automated repair is not available yet (Repair Class: %s); follow the instruction:', 'aeg-ai-entity-graph'), $ruleClass) . ' ' . $instruction->description;
 
 		return new RepairResult(
 			$instruction->ruleId,

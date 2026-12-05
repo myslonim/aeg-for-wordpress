@@ -38,7 +38,7 @@ final class GraphEdge
         }
         if (!EdgeType::isValid($type)) {
             throw new \InvalidArgumentException(
-                sprintf('GraphEdge::type "%s" is not in the controlled dictionary.', $type)
+                sprintf('GraphEdge::type "%s" is not in the controlled dictionary.', $type) // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- internal message, never echoed raw: shown only through esc_html() in the admin screens and the log.
             );
         }
         if ($confidence < 0.0 || $confidence > 1.0) {

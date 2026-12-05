@@ -50,14 +50,14 @@ final class AuthorProfileValidator implements ValidatorInterface
 		$post   = $postId > 0 && function_exists('get_post') ? get_post($postId) : null;
 
 		if (! $post instanceof \WP_Post) {
-			return self::result('NOT_APPLICABLE', __('post not available', 'aeg-for-wordpress'));
+			return self::result('NOT_APPLICABLE', __('post not available', 'aeg-ai-entity-graph'));
 		}
 
 		$authorId = (int) $post->post_author;
 		$user     = $authorId > 0 && function_exists('get_userdata') ? get_userdata($authorId) : false;
 
 		if (! $user instanceof \WP_User) {
-			return self::result('NOT_APPLICABLE', __('the post has no author', 'aeg-for-wordpress'));
+			return self::result('NOT_APPLICABLE', __('the post has no author', 'aeg-ai-entity-graph'));
 		}
 
 		$name     = trim((string) $user->display_name);
@@ -69,11 +69,11 @@ final class AuthorProfileValidator implements ValidatorInterface
 			|| ('' !== $login && mb_strtolower($name, 'UTF-8') === mb_strtolower($login, 'UTF-8'));
 
 		if ($nameIsLogin) {
-			$problems[] = __('the display name is the login — set “First Last” (Users → Profile → “Display name publicly as”)', 'aeg-for-wordpress');
+			$problems[] = __('the display name is the login — set “First Last” (Users → Profile → “Display name publicly as”)', 'aeg-ai-entity-graph');
 		}
 
 		if ('' === $bio) {
-			$problems[] = __('the biography is empty (Users → Profile → “Biographical Info”): without it the author has no description in the markup', 'aeg-for-wordpress');
+			$problems[] = __('the biography is empty (Users → Profile → “Biographical Info”): without it the author has no description in the markup', 'aeg-ai-entity-graph');
 		}
 
 		// The login is never shown: an author whose name is the login is named by number.
@@ -82,13 +82,13 @@ final class AuthorProfileValidator implements ValidatorInterface
 		if ($problems !== []) {
 			return self::result(
 				'FAIL',
-				sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('Author profile %s: %s', 'aeg-for-wordpress'), $label, implode('; ', $problems))
+				sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('Author profile %1$s: %2$s', 'aeg-ai-entity-graph'), $label, implode('; ', $problems))
 			);
 		}
 
 		return self::result(
 			'PASS',
-			sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('Author profile %s: name and biography (%d chars) are filled in', 'aeg-for-wordpress'), $label, mb_strlen($bio, 'UTF-8'))
+			sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('Author profile %1$s: name and biography (%2$d chars) are filled in', 'aeg-ai-entity-graph'), $label, mb_strlen($bio, 'UTF-8'))
 		);
 	}
 

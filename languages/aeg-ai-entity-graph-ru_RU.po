@@ -1,17 +1,17 @@
-# AEG for WordPress — Russian translation (ru_RU).
+# AEG — AI Entity Graph — Russian translation (ru_RU).
 # Scope during development: Site Dictionary and the post editor box.
-# WordPress loads aeg-for-wordpress-ru_RU.l10n.php; keep both files in sync
+# WordPress loads aeg-ai-entity-graph-ru_RU.l10n.php; keep both files in sync
 # (Loco Translate can edit this .po and regenerate the compiled files).
 msgid ""
 msgstr ""
-"Project-Id-Version: AEG for WordPress 1.0.0-alpha29\n"
+"Project-Id-Version: AEG — AI Entity Graph 1.0.0-alpha29\n"
 "PO-Revision-Date: 2026-11-15 12:00+0300\n"
 "Language: ru_RU\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Domain: aeg-for-wordpress\n"
+"X-Domain: aeg-ai-entity-graph\n"
 
 msgid "A JSON object, for example {\"key\": \"value\"}. The fields above take precedence over the same keys here. Invalid JSON is not saved."
 msgstr "Объект JSON, например {\"key\": \"value\"}. Если такой же ключ задан в полях выше, действует значение из поля. JSON с ошибкой не сохраняется."
@@ -1527,8 +1527,11 @@ msgstr "унаследован от блока"
 msgid "«Inherited from the block»: the fact has no mark of its own, the status or the data-source is taken from the list or block around it (the nearest mark wins; the status and the source are inherited independently)."
 msgstr "«Унаследован от блока»: у факта нет своей отметки, статус или data-source взяты у списка или блока вокруг него (побеждает ближайшая отметка; статус и источник наследуются независимо)."
 
-msgid "AEG for WordPress is paused: it needs PHP %1$s or higher, this site runs PHP %2$s. Switch the site to a newer PHP version in the hosting panel; the plugin resumes by itself."
-msgstr "AEG for WordPress приостановлен: нужна версия PHP %1$s или новее, а сайт работает на PHP %2$s. Переключите сайт на более новую версию PHP в панели хостинга — плагин заработает сам."
+msgid "AEG — AI Entity Graph is paused: it needs PHP %1$s or higher, this site runs PHP %2$s. Switch the site to a newer PHP version in the hosting panel; the plugin resumes by itself."
+msgstr "AEG — AI Entity Graph приостановлен: нужна версия PHP %1$s или новее, а сайт работает на PHP %2$s. Переключите сайт на более новую версию PHP в панели хостинга — плагин заработает сам."
+
+msgid "AEG — AI Entity Graph has replaced the old copy of the plugin (folder aeg-for-wordpress), which is now turned off. Delete the old copy: the data stays, it is shared by both copies."
+msgstr "AEG — AI Entity Graph заменил старую копию плагина (папка aeg-for-wordpress), она отключена. Удалите старую копию: данные останутся, они общие для обеих копий."
 
 msgid "AEG Entities"
 msgstr "Сущности AEG"
@@ -1617,8 +1620,8 @@ msgstr "Не удалось ни сохранить данные, ни смен�
 msgid "This entity was merged into a canonical entity. Editing is disabled."
 msgstr "Эта сущность объединена с основной. Редактирование отключено."
 
-msgid "Open canonical entity #%d (%s)"
-msgstr "Открыть основную сущность #%d (%s)"
+msgid "Open canonical entity #%1$d (%2$s)"
+msgstr "Открыть основную сущность #%1$d (%2$s)"
 
 msgid "Identity (read-only)"
 msgstr "Идентификация (только просмотр)"
@@ -1776,8 +1779,8 @@ msgstr "Связей между сущностями для переноса н�
 msgid "Other entity"
 msgstr "Другая сущность"
 
-msgid "Links: %d will be moved, %d dropped. Relations: %d will be moved, %d dropped."
-msgstr "Связи с записями: будет перенесено %d, отброшено %d. Связи между сущностями: будет перенесено %d, отброшено %d."
+msgid "Links: %1$d will be moved, %2$d dropped. Relations: %3$d will be moved, %4$d dropped."
+msgstr "Связи с записями: будет перенесено %1$d, отброшено %2$d. Связи между сущностями: будет перенесено %3$d, отброшено %4$d."
 
 msgid "This operation cannot be undone in M6.3 (unmerge is deferred to M6.4+)."
 msgstr "Это действие нельзя отменить: разъединение сущностей пока не поддерживается."
@@ -1884,8 +1887,8 @@ msgstr "Контроль качества базы знаний"
 msgid "AI-ready is an internal AEG criterion (Overall >= 80 and 0 errors). It does not guarantee inclusion in AI search."
 msgstr "AI-ready — внутренний критерий AEG (общая оценка не ниже 80 и 0 ошибок). Он не гарантирует попадания в ИИ-поиск."
 
-msgid "AI-ready: %d / %d"
-msgstr "AI-ready: %d / %d"
+msgid "AI-ready: %1$d / %2$d"
+msgstr "AI-ready: %1$d / %2$d"
 
 msgid "Quality: %d/100"
 msgstr "Качество: %d/100"
@@ -1941,8 +1944,8 @@ msgstr "да"
 msgid "no"
 msgstr "нет"
 
-msgid "Errors: %d | Warnings: %d | Notices: %d | Passed: %d"
-msgstr "Ошибок: %d | Предупреждений: %d | Замечаний: %d | Пройдено: %d"
+msgid "Errors: %1$d | Warnings: %2$d | Notices: %3$d | Passed: %4$d"
+msgstr "Ошибок: %1$d | Предупреждений: %2$d | Замечаний: %3$d | Пройдено: %4$d"
 
 msgid "Detected Entities"
 msgstr "Найденные сущности"
@@ -2067,8 +2070,8 @@ msgstr "Ошибка"
 msgid "Skipped"
 msgstr "Пропущено"
 
-msgid "AI Entity Graph platform for WordPress that manages entities, builds knowledge graphs, and generates AI-ready Schema.org structured data."
-msgstr "Платформа графа сущностей для WordPress: ведёт сущности, строит граф знаний и создаёт структурированную разметку Schema.org, готовую для ИИ-поиска."
+msgid "AEG for WordPress — the first applied implementation of the AI Entity Graph platform: manages entities, builds knowledge graphs and generates AI-ready Schema.org structured data."
+msgstr "AEG for WordPress — первая прикладная реализация платформы AI Entity Graph: ведёт сущности, строит граф знаний и создаёт структурированную разметку Schema.org, готовую для ИИ-поиска."
 
 msgid "no data-ai-block sections in the post content"
 msgstr "в тексте записи нет секций data-ai-block"
@@ -2091,8 +2094,8 @@ msgstr "в тексте записи нет заголовков (порядок
 msgid "first heading in content is h%d (expected h2)"
 msgstr "первый заголовок в тексте — h%d (ожидается h2)"
 
-msgid "heading level skipped in content: h%d followed by h%d"
-msgstr "в тексте пропущен уровень заголовка: после h%d идёт h%d"
+msgid "heading level skipped in content: h%1$d followed by h%2$d"
+msgstr "в тексте пропущен уровень заголовка: после h%1$d идёт h%2$d"
 
 msgid "heading hierarchy valid across %d content headings"
 msgstr "порядок заголовков верный, заголовков в тексте: %d"
@@ -2106,8 +2109,8 @@ msgstr "значимых изображений нет (ни изображен�
 msgid "all %d significant image(s) have non-empty alt attribute"
 msgstr "у всех значимых изображений заполнен атрибут alt (изображений: %d)"
 
-msgid "%d significant image(s) have empty or missing alt attribute: %s"
-msgstr "значимых изображений без атрибута alt или с пустым alt: %d — %s"
+msgid "%1$d significant image(s) have empty or missing alt attribute: %2$s"
+msgstr "значимых изображений без атрибута alt или с пустым alt: %1$d — %2$s"
 
 msgid "no lead section in the post content"
 msgstr "в тексте записи нет вводного блока (lead)"
@@ -2148,8 +2151,8 @@ msgstr "селекторы speakable не проверены: %s"
 msgid "no Article/NewsArticle nodes found in JSON-LD"
 msgstr "в JSON-LD нет узлов Article/NewsArticle"
 
-msgid "Article #%d missing mandatory fields: %s"
-msgstr "в узле Article #%d нет обязательных полей: %s"
+msgid "Article #%1$d missing mandatory fields: %2$s"
+msgstr "в узле Article #%1$d нет обязательных полей: %2$s"
 
 msgid "all Article nodes contain mandatory fields (%d node(s))"
 msgstr "во всех узлах Article есть обязательные поля (узлов: %d)"
@@ -2160,8 +2163,8 @@ msgstr "тип страницы — %s, это не статья"
 msgid "no JSON-LD node of type Article/NewsArticle/BlogPosting"
 msgstr "в JSON-LD нет узла типа Article/NewsArticle/BlogPosting"
 
-msgid "article schema present: %s (%d node(s))"
-msgstr "разметка статьи есть: %s (узлов: %d)"
+msgid "article schema present: %1$s (%2$d node(s))"
+msgstr "разметка статьи есть: %1$s (узлов: %2$d)"
 
 msgid "post or article types not available"
 msgstr "запись или типы статей недоступны"
@@ -2235,8 +2238,8 @@ msgstr "в тексте записи нет видимого блока вопр
 msgid "visible FAQ content in post_content but no FAQPage JSON-LD"
 msgstr "в тексте записи есть вопросы и ответы, но нет разметки FAQPage в JSON-LD"
 
-msgid "FAQPage #%d invalid: %s"
-msgstr "FAQPage #%d с ошибкой: %s"
+msgid "FAQPage #%1$d invalid: %2$s"
+msgstr "FAQPage #%1$d с ошибкой: %2$s"
 
 msgid "valid FAQPage schema (%d node(s))"
 msgstr "разметка FAQPage верна (узлов: %d)"
@@ -2259,8 +2262,8 @@ msgstr "узел Article один (конфликта нет)"
 msgid "no Product nodes found in JSON-LD"
 msgstr "в JSON-LD нет узлов Product"
 
-msgid "Product #%d invalid: %s"
-msgstr "Product #%d с ошибкой: %s"
+msgid "Product #%1$d invalid: %2$s"
+msgstr "Product #%1$d с ошибкой: %2$s"
 
 msgid "all Product nodes valid (%d node(s))"
 msgstr "все узлы Product верны (узлов: %d)"
@@ -2283,29 +2286,29 @@ msgstr "offers[%d].priceCurrency отсутствует или пуст"
 msgid "no product identifier found (sku, gtin13, gtin14, isbn, or mpn required)"
 msgstr "нет идентификатора товара (нужен sku, gtin13, gtin14, isbn или mpn)"
 
-msgid "Duplicate node_id \"%s\" (%d occurrences)."
-msgstr "Повторяется node_id «%s» (раз: %d)."
+msgid "Duplicate node_id \"%1$s\" (%2$d occurrences)."
+msgstr "Повторяется node_id «%1$s» (раз: %2$d)."
 
 msgid "Missing Article system node \"%s\"."
 msgstr "Нет системного узла Article «%s»."
 
-msgid "Edge #%d source \"%s\" not present in nodes."
-msgstr "Источник связи #%d «%s» отсутствует среди узлов."
+msgid "Edge #%1$d source \"%2$s\" not present in nodes."
+msgstr "Источник связи #%1$d «%2$s» отсутствует среди узлов."
 
-msgid "Edge #%d target \"%s\" not present in nodes."
-msgstr "Цель связи #%d «%s» отсутствует среди узлов."
+msgid "Edge #%1$d target \"%2$s\" not present in nodes."
+msgstr "Цель связи #%1$d «%2$s» отсутствует среди узлов."
 
-msgid "Duplicate edge \"%s\" (%d occurrences)."
-msgstr "Повторяется связь «%s» (раз: %d)."
+msgid "Duplicate edge \"%1$s\" (%2$d occurrences)."
+msgstr "Повторяется связь «%1$s» (раз: %2$d)."
 
 msgid "Node \"%s\" has no edges."
 msgstr "У узла «%s» нет связей."
 
-msgid "Entity node \"%s\" carries excluded status \"%s\"."
-msgstr "Узел сущности «%s» имеет исключённый статус «%s»."
+msgid "Entity node \"%1$s\" carries excluded status \"%2$s\"."
+msgstr "Узел сущности «%1$s» имеет исключённый статус «%2$s»."
 
-msgid "Node \"%s\" type \"%s\" not consistent with category \"%s\"."
-msgstr "Узел «%s»: тип «%s» не соответствует категории «%s»."
+msgid "Node \"%1$s\" type \"%2$s\" not consistent with category \"%3$s\"."
+msgstr "Узел «%1$s»: тип «%2$s» не соответствует категории «%3$s»."
 
 msgid "Node \"%s\" provenance source is empty."
 msgstr "У узла «%s» не указан источник происхождения (provenance)."
@@ -2313,8 +2316,8 @@ msgstr "У узла «%s» не указан источник происхожд
 msgid "Node \"%s\" provenance source is generic \"detected\"."
 msgstr "У узла «%s» общий источник происхождения «detected»."
 
-msgid "Edge #%d type \"%s\" not in controlled dictionary."
-msgstr "Тип связи #%d «%s» не из словаря типов связей."
+msgid "Edge #%1$d type \"%2$s\" not in controlled dictionary."
+msgstr "Тип связи #%1$d «%2$s» не из словаря типов связей."
 
 msgid "Edge #%d provenance source is empty."
 msgstr "У связи #%d не указан источник происхождения (provenance)."
@@ -2331,14 +2334,14 @@ msgstr "Нет ни одного узла разметки с @type"
 msgid "Duplicate @id: %s"
 msgstr "Повторяется @id: %s"
 
-msgid "Dangling reference: %s → %s"
-msgstr "Ссылка в никуда: %s → %s"
+msgid "Dangling reference: %1$s → %2$s"
+msgstr "Ссылка в никуда: %1$s → %2$s"
 
 msgid "mainEntity target missing in nodes: %s"
 msgstr "Цель mainEntity отсутствует среди узлов: %s"
 
-msgid "Duplicate @id in %s: %s"
-msgstr "Повторяется @id в %s: %s"
+msgid "Duplicate @id in %1$s: %2$s"
+msgstr "Повторяется @id в %1$s: %2$s"
 
 msgid "Dangling reference: breadcrumb.itemListElement.item → %s"
 msgstr "Ссылка в никуда: breadcrumb.itemListElement.item → %s"
@@ -2419,8 +2422,8 @@ msgid "The former name \"%s\" is added to the spelling variants, so posts that u
 msgstr "Прежнее название «%s» добавлено в варианты написания: записи, где оно встречается, сохранят связь с сущностью. Удалите этот вариант, если прежнее название было опечаткой."
 
 #, php-format
-msgid "data-ai-block values outside the vocabulary: %s (allowed: %s) — AEG ignores such sections"
-msgstr "Значения data-ai-block вне словаря: %s (допустимы: %s) — такие секции AEG не учитывает"
+msgid "data-ai-block values outside the vocabulary: %1$s (allowed: %2$s) — AEG ignores such sections"
+msgstr "Значения data-ai-block вне словаря: %1$s (допустимы: %2$s) — такие секции AEG не учитывает"
 
 #, php-format
 msgid "data-ai-block sections from the vocabulary: %s"
@@ -2430,30 +2433,30 @@ msgid "No data-entity attributes in the post text"
 msgstr "Атрибутов data-entity в тексте записи нет"
 
 #, php-format
-msgid "data-entity attributes in the post text: %d (%s%s) — entities are passed only through the JSON-LD markup; the standard forbids such attributes"
-msgstr "В тексте записи атрибуты data-entity: %d (%s%s) — сущности передаются только через разметку JSON-LD, такие атрибуты запрещены стандартом"
+msgid "data-entity attributes in the post text: %1$d (%2$s%3$s) — entities are passed only through the JSON-LD markup; the standard forbids such attributes"
+msgstr "В тексте записи атрибуты data-entity: %1$d (%2$s%3$s) — сущности передаются только через разметку JSON-LD, такие атрибуты запрещены стандартом"
 
 #, php-format
-msgid "data-fact values outside the vocabulary: %s (allowed: %s)"
-msgstr "Значения data-fact вне словаря: %s (допустимы: %s)"
+msgid "data-fact values outside the vocabulary: %1$s (allowed: %2$s)"
+msgstr "Значения data-fact вне словаря: %1$s (допустимы: %2$s)"
 
 msgid "(empty)"
 msgstr "(пусто)"
 
 #, php-format
-msgid "data-fact from the vocabulary: %d (%s)"
-msgstr "data-fact из словаря: %d (%s)"
+msgid "data-fact from the vocabulary: %1$d (%2$s)"
+msgstr "data-fact из словаря: %1$d (%2$s)"
 
 #, php-format
-msgid "Headings deeper than H4: H5 — %d, H6 — %d (the article hierarchy is H2–H4)"
-msgstr "Заголовки глубже H4: H5 — %d, H6 — %d (иерархия статьи — H2–H4)"
+msgid "Headings deeper than H4: H5 — %1$d, H6 — %2$d (the article hierarchy is H2–H4)"
+msgstr "Заголовки глубже H4: H5 — %1$d, H6 — %2$d (иерархия статьи — H2–H4)"
 
 msgid "No headings deeper than H4"
 msgstr "Заголовков глубже H4 нет"
 
 #, php-format
-msgid "Several lead sections (%d) — one is needed (section order: %s)"
-msgstr "Секций lead несколько (%d) — нужна одна (порядок секций: %s)"
+msgid "Several lead sections (%1$d) — one is needed (section order: %2$s)"
+msgstr "Секций lead несколько (%1$d) — нужна одна (порядок секций: %2$s)"
 
 #, php-format
 msgid "The lead section is not the first one (section order: %s) — move it to the beginning"
@@ -2478,16 +2481,16 @@ msgid "; not checked (complex selectors): %s"
 msgstr "; не проверены (сложные селекторы): %s"
 
 #, php-format
-msgid "speakable selectors without a match on the page: %s%s"
-msgstr "Селекторы speakable без совпадения на странице: %s%s"
+msgid "speakable selectors without a match on the page: %1$s%2$s"
+msgstr "Селекторы speakable без совпадения на странице: %1$s%2$s"
 
 #, php-format
-msgid "Every speakable selector finds an element on the page: %s%s"
-msgstr "Все селекторы speakable находят элемент на странице: %s%s"
+msgid "Every speakable selector finds an element on the page: %1$s%2$s"
+msgstr "Все селекторы speakable находят элемент на странице: %1$s%2$s"
 
 #, php-format
-msgid "Article type: %s (%s)"
-msgstr "Тип статьи: %s (%s)"
+msgid "Article type: %1$s (%2$s)"
+msgstr "Тип статьи: %1$s (%2$s)"
 
 #, php-format
 msgid "The post categories give different article types (%s) and no primary category is set — the markup uses Article. Choose the type in the AEG box of the post or set the primary category in the SEO plugin"
@@ -2512,12 +2515,12 @@ msgid "the biography is empty (Users → Profile → “Biographical Info”): w
 msgstr "биография не заполнена (Пользователи → Профиль → «Биография»): без неё у автора нет описания в разметке"
 
 #, php-format
-msgid "Author profile %s: %s"
-msgstr "Профиль автора %s: %s"
+msgid "Author profile %1$s: %2$s"
+msgstr "Профиль автора %1$s: %2$s"
 
 #, php-format
-msgid "Author profile %s: name and biography (%d chars) are filled in"
-msgstr "Профиль автора %s: имя и биография (%d симв.) заполнены"
+msgid "Author profile %1$s: name and biography (%2$d chars) are filled in"
+msgstr "Профиль автора %1$s: имя и биография (%2$d симв.) заполнены"
 
 msgid "in the AEG markup the modification date is earlier than the publication date"
 msgstr "в разметке AEG дата изменения раньше даты публикации"
@@ -2526,8 +2529,8 @@ msgid "apart from the AEG markup, the page has no dates"
 msgstr "кроме разметки AEG, дат на странице нет"
 
 #, php-format
-msgid "Dates differ from the AEG markup (publication %s%s, site time): %s"
-msgstr "Даты расходятся с разметкой AEG (публикация %s%s, время сайта): %s"
+msgid "Dates differ from the AEG markup (publication %1$s%2$s, site time): %3$s"
+msgstr "Даты расходятся с разметкой AEG (публикация %1$s%2$s, время сайта): %3$s"
 
 msgid ", modification "
 msgstr ", изменение "
@@ -2553,8 +2556,8 @@ msgid "%d d."
 msgstr "%d дн."
 
 #, php-format
-msgid "%d h %d min"
-msgstr "%d ч %d мин"
+msgid "%1$d h %2$d min"
+msgstr "%1$d ч %2$d мин"
 
 #, php-format
 msgid "%d min"
@@ -2583,8 +2586,8 @@ msgid "another markup block (manual, theme or plugin)"
 msgstr "другой блок разметки (ручной, темы или плагина)"
 
 #, php-format
-msgid "The meta description and the article description in the markup differ: meta «%s» (%d chars) ≠ JSON-LD «%s» (%d chars)"
-msgstr "Мета-описание и описание статьи в разметке различаются: meta «%s» (%d симв.) ≠ JSON-LD «%s» (%d симв.)"
+msgid "The meta description and the article description in the markup differ: meta «%1$s» (%2$d chars) ≠ JSON-LD «%3$s» (%4$d chars)"
+msgstr "Мета-описание и описание статьи в разметке различаются: meta «%1$s» (%2$d симв.) ≠ JSON-LD «%3$s» (%4$d симв.)"
 
 #, php-format
 msgid "The meta description matches the article description in the markup (%d chars)"
@@ -2605,12 +2608,12 @@ msgid "image in the AEG markup"
 msgstr "картинка в разметке AEG"
 
 #, php-format
-msgid "the AEG markup and og:image have different images (%s and %s) — previews in social networks and in search will not show the image of the markup"
-msgstr "в разметке AEG и в og:image разные картинки (%s и %s) — превью в соцсетях и в поиске покажет не то, что в разметке"
+msgid "the AEG markup and og:image have different images (%1$s and %2$s) — previews in social networks and in search will not show the image of the markup"
+msgstr "в разметке AEG и в og:image разные картинки (%1$s и %2$s) — превью в соцсетях и в поиске покажет не то, что в разметке"
 
 #, php-format
-msgid "the main image on the page (%s) is not the one in the AEG markup (%s)"
-msgstr "главная картинка на странице (%s) не та, что в разметке AEG (%s)"
+msgid "the main image on the page (%1$s) is not the one in the AEG markup (%2$s)"
+msgstr "главная картинка на странице (%1$s) не та, что в разметке AEG (%2$s)"
 
 msgid "Article image: "
 msgstr "Картинка статьи: "
@@ -2622,20 +2625,20 @@ msgid "image on the page"
 msgstr "картинка на странице"
 
 #, php-format
-msgid "Article image is consistent: %s%s — %s"
-msgstr "Картинка статьи согласована: %s%s — %s"
+msgid "Article image is consistent: %1$s%2$s — %3$s"
+msgstr "Картинка статьи согласована: %1$s%2$s — %3$s"
 
 #, php-format
-msgid "%s — file %s does not open"
-msgstr "%s — файл %s не открывается"
+msgid "%1$s — file %2$s does not open"
+msgstr "%1$s — файл %2$s не открывается"
 
 #, php-format
-msgid "%s — %d×%d given, the file %s is %d×%d"
-msgstr "%s — указано %d×%d, у файла %s %d×%d"
+msgid "%1$s — %2$d×%3$d given, the file %4$s is %5$d×%6$d"
+msgstr "%1$s — указано %2$d×%3$d, у файла %4$s %5$d×%6$d"
 
 #, php-format
-msgid "%s — a reduced copy %s, a larger original exists: %s %d×%d"
-msgstr "%s — уменьшенная копия %s, есть оригинал больше: %s %d×%d"
+msgid "%1$s — a reduced copy %2$s, a larger original exists: %3$s %4$d×%5$d"
+msgstr "%1$s — уменьшенная копия %2$s, есть оригинал больше: %3$s %4$d×%5$d"
 
 msgid "the article has no image"
 msgstr "у статьи нет картинки"
@@ -2645,23 +2648,23 @@ msgid "width of image %s is unknown"
 msgstr "ширина картинки %s неизвестна"
 
 #, php-format
-msgid "Article image %s — %d×%d, narrower than %d px: for a large preview (Google Discover) upload an original at least %d px wide. A recommendation, not a requirement for every post"
-msgstr "Картинка статьи %s — %d×%d, уже %d px: для крупного превью (Google Discover) загрузите оригинал шириной от %d px. Рекомендация, не требование к каждой записи"
+msgid "Article image %1$s — %2$d×%3$d, narrower than %4$d px: for a large preview (Google Discover) upload an original at least %5$d px wide. A recommendation, not a requirement for every post"
+msgstr "Картинка статьи %1$s — %2$d×%3$d, уже %4$d px: для крупного превью (Google Discover) загрузите оригинал шириной от %5$d px. Рекомендация, не требование к каждой записи"
 
 #, php-format
-msgid "Article image %s — %d×%d (from %d px)"
-msgstr "Картинка статьи %s — %d×%d (от %d px)"
+msgid "Article image %1$s — %2$d×%3$d (from %4$d px)"
+msgstr "Картинка статьи %1$s — %2$d×%3$d (от %4$d px)"
 
 msgid "(no @id)"
 msgstr "(без @id)"
 
 #, php-format
-msgid "The same article node is described several times (%s): %s — descriptions with one @id must not differ; keep one"
-msgstr "Один и тот же узел статьи описан несколько раз (%s): %s — описания с одним @id не должны расходиться; оставьте одно"
+msgid "The same article node is described several times (%1$s): %2$s — descriptions with one @id must not differ; keep one"
+msgstr "Один и тот же узел статьи описан несколько раз (%1$s): %2$s — описания с одним @id не должны расходиться; оставьте одно"
 
 #, php-format
-msgid "The page has %d separate article nodes with different @id (%s) — a duplicate article: keep one source of the article markup"
-msgstr "На странице %d отдельных узла статьи с разными @id (%s) — дубль статьи: оставьте один источник разметки статьи"
+msgid "The page has %1$d separate article nodes with different @id (%2$s) — a duplicate article: keep one source of the article markup"
+msgstr "На странице %1$d отдельных узла статьи с разными @id (%2$s) — дубль статьи: оставьте один источник разметки статьи"
 
 #, php-format
 msgid "%s (article — AEG gives it)"
@@ -2680,12 +2683,12 @@ msgid "FAQPage, questions: %d"
 msgstr "FAQPage, вопросов: %d"
 
 #, php-format
-msgid "%s «%s» (AEG has it)"
-msgstr "%s «%s» (есть у AEG)"
+msgid "%1$s «%2$s» (AEG has it)"
+msgstr "%1$s «%2$s» (есть у AEG)"
 
 #, php-format
-msgid "%s «%s» (AEG has it; only in the manual node: %s)"
-msgstr "%s «%s» (есть у AEG; только в ручном узле: %s)"
+msgid "%1$s «%2$s» (AEG has it; only in the manual node: %3$s)"
+msgstr "%1$s «%2$s» (есть у AEG; только в ручном узле: %3$s)"
 
 msgid "No manual markup on the page"
 msgstr "Ручной разметки на странице нет"

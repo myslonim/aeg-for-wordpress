@@ -67,7 +67,7 @@ final class FaqSchemaValidator implements ValidatorInterface
 			return [
 				'result'   => 'NOT_APPLICABLE',
 				'target'   => 'json-ld',
-				'evidence' => __('no visible FAQ content in post_content', 'aeg-for-wordpress'),
+				'evidence' => __('no visible FAQ content in post_content', 'aeg-ai-entity-graph'),
 			];
 		}
 
@@ -79,7 +79,7 @@ final class FaqSchemaValidator implements ValidatorInterface
 			return [
 				'result'   => 'FAIL',
 				'target'   => 'json-ld',
-				'evidence' => __('visible FAQ content in post_content but no FAQPage JSON-LD', 'aeg-for-wordpress'),
+				'evidence' => __('visible FAQ content in post_content but no FAQPage JSON-LD', 'aeg-ai-entity-graph'),
 			];
 		}
 
@@ -89,7 +89,7 @@ final class FaqSchemaValidator implements ValidatorInterface
 				return [
 					'result'   => 'FAIL',
 					'target'   => 'json-ld',
-					'evidence' => sprintf(/* translators: %d: node number, %s: reason. */ __('FAQPage #%d invalid: %s', 'aeg-for-wordpress'), $index, $defect),
+					'evidence' => sprintf(/* translators: %d: node number, %s: reason. */ __('FAQPage #%1$d invalid: %2$s', 'aeg-ai-entity-graph'), $index, $defect),
 				];
 			}
 		}
@@ -97,7 +97,7 @@ final class FaqSchemaValidator implements ValidatorInterface
 		return [
 			'result'   => 'PASS',
 			'target'   => 'json-ld',
-			'evidence' => sprintf(/* translators: %d: number of FAQPage nodes. */ __('valid FAQPage schema (%d node(s))', 'aeg-for-wordpress'), count($faqs)),
+			'evidence' => sprintf(/* translators: %d: number of FAQPage nodes. */ __('valid FAQPage schema (%d node(s))', 'aeg-ai-entity-graph'), count($faqs)),
 		];
 	}
 
@@ -112,17 +112,17 @@ final class FaqSchemaValidator implements ValidatorInterface
 	{
 		$main = $faq['mainEntity'] ?? null;
 		if (! is_array($main) || $main === []) {
-			return __('mainEntity missing or empty', 'aeg-for-wordpress');
+			return __('mainEntity missing or empty', 'aeg-ai-entity-graph');
 		}
 		$questions = array_is_list($main) ? $main : [ $main ];
 		foreach ($questions as $i => $question) {
 			if (! is_array($question)
 				|| ! in_array('Question', JsonLdExtractor::typesOf($question), true)
 			) {
-				return sprintf(/* translators: %d: item index. */ __('mainEntity[%d] is not a Question', 'aeg-for-wordpress'), $i);
+				return sprintf(/* translators: %d: item index. */ __('mainEntity[%d] is not a Question', 'aeg-ai-entity-graph'), $i);
 			}
 			if (! is_string($question['name'] ?? null) || '' === trim((string) $question['name'])) {
-				return sprintf(/* translators: %d: item index. */ __('mainEntity[%d] name empty', 'aeg-for-wordpress'), $i);
+				return sprintf(/* translators: %d: item index. */ __('mainEntity[%d] name empty', 'aeg-ai-entity-graph'), $i);
 			}
 			$answer  = $question['acceptedAnswer'] ?? null;
 			$answers = is_array($answer) ? (array_is_list($answer) ? $answer : [ $answer ]) : [];
@@ -138,7 +138,7 @@ final class FaqSchemaValidator implements ValidatorInterface
 				}
 			}
 			if (! $textOk) {
-				return sprintf(/* translators: %d: item index. */ __('mainEntity[%d] acceptedAnswer.text missing or empty', 'aeg-for-wordpress'), $i);
+				return sprintf(/* translators: %d: item index. */ __('mainEntity[%d] acceptedAnswer.text missing or empty', 'aeg-ai-entity-graph'), $i);
 			}
 		}
 		return null;

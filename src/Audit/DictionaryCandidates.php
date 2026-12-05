@@ -31,6 +31,16 @@
 
 declare(strict_types=1);
 
+/*
+ * Justified exceptions (SECURITY-AUDIT.md §8), checked by hand:
+ * - direct queries: the plugin's own aeg_* tables and set-based reads of core tables that the
+ *   WordPress API cannot express; results are used once per request or batch, not cached;
+ * - interpolated SQL: only table names ($wpdb->prefix . 'aeg_*', $wpdb->posts, ...) and
+ *   placeholder lists built as implode(',', array_fill(..., '%s')); every value goes through
+ *   $wpdb->prepare(), so the placeholder-count sniffs misread the spread arguments.
+ */
+// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, PluginCheck.Security.DirectDB.UnescapedDBParameter
+
 namespace AEG\Audit;
 
 use AEG\Entity\Detectors\WordForms;
@@ -99,7 +109,7 @@ final class DictionaryCandidates
 		foreach (self::titles() as $postId => $title) {
 			$titles[$postId] = $title;
 			$stats['titles']++;
-			if (preg_match_all('/(?<![\p{L}\p{N}])\p{Ll}[\p{L}\-]*/u', html_entity_decode(strip_tags($title), ENT_QUOTES | ENT_HTML5, 'UTF-8'), $words)) {
+			if (preg_match_all('/(?<![\p{L}\p{N}])\p{Ll}[\p{L}\-]*/u', html_entity_decode(wp_strip_all_tags($title), ENT_QUOTES | ENT_HTML5, 'UTF-8'), $words)) {
 				foreach ($words[0] as $word) {
 					$lower[str_replace('ё', 'е', $word)] = true;
 				}
@@ -223,7 +233,7 @@ final class DictionaryCandidates
 	 */
 	public static function key(string $name): string
 	{
-		$name  = html_entity_decode(strip_tags($name), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+		$name  = html_entity_decode(wp_strip_all_tags($name), ENT_QUOTES | ENT_HTML5, 'UTF-8');
 		$words = KnowledgeGraphAudit::tokens(KnowledgeGraphAudit::normalize($name));
 		sort($words);
 		return implode(' ', $words);
@@ -622,8 +632,8 @@ final class DictionaryCandidates
 		if (! array_is_list($value)) {
 			$types = array_values(array_intersect(JsonLdExtractor::typesOf($value), self::ENTITY_TYPES));
 			$name  = $value['name'] ?? null;
-			if ($types !== [] && is_string($name) && '' !== trim(strip_tags($name))) {
-				$out[] = [ 'name' => trim(strip_tags(html_entity_decode($name, ENT_QUOTES | ENT_HTML5, 'UTF-8'))), 'type' => self::baseType($types[0]) ];
+			if ($types !== [] && is_string($name) && '' !== trim(wp_strip_all_tags($name))) {
+				$out[] = [ 'name' => trim(wp_strip_all_tags(html_entity_decode($name, ENT_QUOTES | ENT_HTML5, 'UTF-8'))), 'type' => self::baseType($types[0]) ];
 			}
 		}
 		foreach ($value as $item) {
@@ -670,7 +680,7 @@ final class DictionaryCandidates
 	 */
 	public static function titleNames(string $title, array $known, array $lower = []): array
 	{
-		$title = html_entity_decode(strip_tags($title), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+		$title = html_entity_decode(wp_strip_all_tags($title), ENT_QUOTES | ENT_HTML5, 'UTF-8');
 		$title = trim((string) preg_replace('/\s+/u', ' ', $title));
 		if ('' === $title) {
 			return [];
@@ -848,7 +858,7 @@ final class DictionaryCandidates
 				break;
 			}
 			$postId = (int) $postId;
-			$title  = html_entity_decode(strip_tags((string) ($titles[$postId] ?? '')), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+			$title  = html_entity_decode(wp_strip_all_tags((string) ($titles[$postId] ?? '')), ENT_QUOTES | ENT_HTML5, 'UTF-8');
 
 			if (null !== self::position($title, $spellings)) {
 				$out[] = [ 'post_id' => $postId, 'title' => $title, 'text' => $title, 'where' => 'title' ];

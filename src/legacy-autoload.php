@@ -204,7 +204,7 @@ foreach ( $aegClassFiles as $aegRelativePath ) {
 		 * neutralized downstream by class_exists() guards; the site
 		 * keeps serving traffic.
 		 */
-		error_log( '[AEG] Missing class file skipped (safe degradation): ' . $aegRelativePath );
+		error_log( '[AEG] Missing class file skipped (safe degradation): ' . $aegRelativePath ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- SEC-09: a missing class file is reported to the server log (safe degradation, no admin screen at this point).
 	}
 }
 

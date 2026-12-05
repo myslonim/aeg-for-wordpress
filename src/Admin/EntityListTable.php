@@ -21,6 +21,14 @@
 
 declare(strict_types=1);
 
+/*
+ * Justified exception (SECURITY-AUDIT.md §8): the GET parameters read here only choose what the
+ * admin screen shows (tab, filter, page, the notice after a redirect, the start of a run whose
+ * AJAX steps check their own nonce). Every change of data is a POST checked with a nonce and
+ * current_user_can().
+ */
+// phpcs:disable WordPress.Security.NonceVerification.Recommended
+
 namespace AEG\Admin;
 
 use AEG\Entity\EntityService;
@@ -79,11 +87,11 @@ final class EntityListTable extends \WP_List_Table
 	public function get_columns(): array
 	{
 		return [
-			'name'        => __( 'Name', 'aeg-for-wordpress' ),
-			'entity_type' => __( 'Type', 'aeg-for-wordpress' ),
-			'status'      => __( 'Status', 'aeg-for-wordpress' ),
-			'created_at'  => __( 'Created', 'aeg-for-wordpress' ),
-			'updated_at'  => __( 'Updated', 'aeg-for-wordpress' ),
+			'name'        => __( 'Name', 'aeg-ai-entity-graph' ),
+			'entity_type' => __( 'Type', 'aeg-ai-entity-graph' ),
+			'status'      => __( 'Status', 'aeg-ai-entity-graph' ),
+			'created_at'  => __( 'Created', 'aeg-ai-entity-graph' ),
+			'updated_at'  => __( 'Updated', 'aeg-ai-entity-graph' ),
 		];
 	}
 
@@ -150,7 +158,7 @@ final class EntityListTable extends \WP_List_Table
 	 *
 	 * The slugs are taken from EntityEditPage::PAGE_SLUG and
 	 * EntityMergePage::PAGE_SLUG, therefore both page classes must
-	 * be loaded before the table renders (see aeg-for-wordpress.php,
+	 * be loaded before the table renders (see aeg-ai-entity-graph.php,
 	 * Admin UI block).
 	 *
 	 * @param array<string, mixed> $item Row data.
@@ -172,7 +180,7 @@ final class EntityListTable extends \WP_List_Table
 
 			$actions = [
 				'edit' => '<a href="' . esc_url( $editUrl ) . '">'
-					. esc_html__( 'Edit', 'aeg-for-wordpress' )
+					. esc_html__( 'Edit', 'aeg-ai-entity-graph' )
 					. '</a>',
 			];
 
@@ -182,7 +190,7 @@ final class EntityListTable extends \WP_List_Table
 				);
 
 				$actions['merge'] = '<a href="' . esc_url( $mergeUrl ) . '">'
-					. esc_html__( 'Merge', 'aeg-for-wordpress' )
+					. esc_html__( 'Merge', 'aeg-ai-entity-graph' )
 					. '</a>';
 			}
 
@@ -236,7 +244,7 @@ final class EntityListTable extends \WP_List_Table
 		echo '<div class="alignleft actions">';
 
 		echo '<select name="entity_type">';
-		echo '<option value="">' . esc_html__( 'All types', 'aeg-for-wordpress' ) . '</option>';
+		echo '<option value="">' . esc_html__( 'All types', 'aeg-ai-entity-graph' ) . '</option>';
 
 		foreach ( $this->service->findTypes() as $type ) {
 			printf(
@@ -250,7 +258,7 @@ final class EntityListTable extends \WP_List_Table
 		echo '</select>';
 
 		echo '<select name="entity_status">';
-		echo '<option value="">' . esc_html__( 'All statuses', 'aeg-for-wordpress' ) . '</option>';
+		echo '<option value="">' . esc_html__( 'All statuses', 'aeg-ai-entity-graph' ) . '</option>';
 
 		foreach ( $this->service->getAllowedStatuses() as $status ) {
 			printf(
@@ -263,7 +271,7 @@ final class EntityListTable extends \WP_List_Table
 
 		echo '</select>';
 
-		submit_button( __( 'Filter', 'aeg-for-wordpress' ), '', 'filter_action', false );
+		submit_button( __( 'Filter', 'aeg-ai-entity-graph' ), '', 'filter_action', false );
 
 		echo '</div>';
 	}
@@ -275,7 +283,7 @@ final class EntityListTable extends \WP_List_Table
 	 */
 	public function no_items(): void
 	{
-		esc_html_e( 'No entities found.', 'aeg-for-wordpress' );
+		esc_html_e( 'No entities found.', 'aeg-ai-entity-graph' );
 	}
 
 	/**

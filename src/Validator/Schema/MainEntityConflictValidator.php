@@ -49,7 +49,7 @@ final class MainEntityConflictValidator implements ValidatorInterface
             return [
                 'result'   => 'NOT_APPLICABLE',
                 'target'   => 'json-ld',
-                'evidence' => __('rendered HTML not available', 'aeg-for-wordpress'),
+                'evidence' => __('rendered HTML not available', 'aeg-ai-entity-graph'),
             ];
         }
 
@@ -62,7 +62,7 @@ final class MainEntityConflictValidator implements ValidatorInterface
             return [
                 'result'   => 'NOT_APPLICABLE',
                 'target'   => 'json-ld',
-                'evidence' => __('no Article/NewsArticle nodes found in JSON-LD', 'aeg-for-wordpress'),
+                'evidence' => __('no Article/NewsArticle nodes found in JSON-LD', 'aeg-ai-entity-graph'),
             ];
         }
 
@@ -79,7 +79,7 @@ final class MainEntityConflictValidator implements ValidatorInterface
             foreach ($articles as $node) {
                 $id    = isset($node['@id']) && is_string($node['@id']) ? $node['@id'] : '';
                 $types = implode('/', JsonLdExtractor::typesOf($node));
-                $names[] = $types . ' ' . ($id !== '' ? $id : __('(no @id)', 'aeg-for-wordpress'));
+                $names[] = $types . ' ' . ($id !== '' ? $id : __('(no @id)', 'aeg-ai-entity-graph'));
                 if ($id !== '') {
                     $byId[$id][] = $types;
                 }
@@ -91,12 +91,12 @@ final class MainEntityConflictValidator implements ValidatorInterface
                 'target'   => 'json-ld',
                 'evidence' => $shared !== []
                     ? sprintf(
-                        /* translators: %s / %d: values filled in by the check, in this order. */ __('The same article node is described several times (%s): %s — descriptions with one @id must not differ; keep one', 'aeg-for-wordpress'),
+                        /* translators: %s / %d: values filled in by the check, in this order. */ __('The same article node is described several times (%1$s): %2$s — descriptions with one @id must not differ; keep one', 'aeg-ai-entity-graph'),
                         implode(', ', $shared),
                         implode('; ', $names)
                     )
                     : sprintf(
-                        /* translators: %s / %d: values filled in by the check, in this order. */ __('The page has %d separate article nodes with different @id (%s) — a duplicate article: keep one source of the article markup', 'aeg-for-wordpress'),
+                        /* translators: %s / %d: values filled in by the check, in this order. */ __('The page has %1$d separate article nodes with different @id (%2$s) — a duplicate article: keep one source of the article markup', 'aeg-ai-entity-graph'),
                         $count,
                         implode('; ', $names)
                     ),
@@ -106,7 +106,7 @@ final class MainEntityConflictValidator implements ValidatorInterface
         return [
             'result'   => 'PASS',
             'target'   => 'json-ld',
-            'evidence' => __('Single Article node present (no conflict)', 'aeg-for-wordpress'),
+            'evidence' => __('Single Article node present (no conflict)', 'aeg-ai-entity-graph'),
         ];
     }
 }

@@ -23,6 +23,14 @@
 
 declare(strict_types=1);
 
+/*
+ * Justified exception (SECURITY-AUDIT.md §8): the GET parameters read here only choose what the
+ * admin screen shows (tab, filter, page, the notice after a redirect, the start of a run whose
+ * AJAX steps check their own nonce). Every change of data is a POST checked with a nonce and
+ * current_user_can().
+ */
+// phpcs:disable WordPress.Security.NonceVerification.Recommended
+
 namespace AEG\Admin;
 
 use AEG\Entity\PersonNameParser;
@@ -56,8 +64,8 @@ final class DictionaryImport
 		$categoryId = isset($_GET[ self::CATEGORY_PARAM ]) ? absint(wp_unslash($_GET[ self::CATEGORY_PARAM ])) : 0;
 
 		echo '<div class="card" style="max-width: none; margin: 12px 0 16px;">';
-		echo '<h2 class="title">' . esc_html__('People from post titles', 'aeg-for-wordpress') . '</h2>';
-		echo '<p>' . esc_html__('If the site has a post about each person and its title is the full name — surname, first name and patronymic, also after a rank or a word like "Died" — AEG can add these people to the Dictionary. Choose the category of such posts, tick the people and add them.', 'aeg-for-wordpress') . '</p>';
+		echo '<h2 class="title">' . esc_html__('People from post titles', 'aeg-ai-entity-graph') . '</h2>';
+		echo '<p>' . esc_html__('If the site has a post about each person and its title is the full name — surname, first name and patronymic, also after a rank or a word like "Died" — AEG can add these people to the Dictionary. Choose the category of such posts, tick the people and add them.', 'aeg-ai-entity-graph') . '</p>';
 
 		echo '<form method="get" action="' . esc_url(admin_url('admin.php')) . '" style="margin: 0 0 12px;">';
 		echo '<input type="hidden" name="page" value="' . esc_attr(DictionaryPage::PAGE_SLUG) . '" />';
@@ -71,11 +79,11 @@ final class DictionaryImport
 				'hierarchical'      => true,
 				'hide_empty'        => true,
 				'orderby'           => 'name',
-				'show_option_none'  => __('— Choose a category —', 'aeg-for-wordpress'),
+				'show_option_none'  => __('— Choose a category —', 'aeg-ai-entity-graph'),
 				'option_none_value' => '0',
 			]
 		);
-		echo ' <button type="submit" class="button">' . esc_html__('Show people', 'aeg-for-wordpress') . '</button>';
+		echo ' <button type="submit" class="button">' . esc_html__('Show people', 'aeg-ai-entity-graph') . '</button>';
 		echo '</form>';
 
 		if ($categoryId > 0) {
@@ -98,11 +106,11 @@ final class DictionaryImport
 			return [];
 		}
 
-		$ids = isset($_POST[ self::POSTS_FIELD ]) ? (array) wp_unslash($_POST[ self::POSTS_FIELD ]) : [];
+		$ids = isset($_POST[ self::POSTS_FIELD ]) ? array_map('absint', (array) wp_unslash($_POST[ self::POSTS_FIELD ])) : []; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- handle() runs only from DictionaryPage::handleActions() after wp_verify_nonce().
 		$ids = array_slice(array_values(array_unique(array_filter(array_map('absint', $ids)))), 0, self::MAX_POSTS);
 
 		if ($ids === []) {
-			return [ [ 'warning', __('Nobody is ticked: nothing was added.', 'aeg-for-wordpress') ] ];
+			return [ [ 'warning', __('Nobody is ticked: nothing was added.', 'aeg-ai-entity-graph') ] ];
 		}
 
 		$known   = self::knownKeys($repository);
@@ -155,7 +163,7 @@ final class DictionaryImport
 				'success',
 				sprintf(
 					/* translators: 1: people added, 2: people already in the Dictionary. */
-					__('Added to the Dictionary: %1$d. Already there: %2$d.', 'aeg-for-wordpress'),
+					__('Added to the Dictionary: %1$d. Already there: %2$d.', 'aeg-ai-entity-graph'),
 					$added,
 					$already
 				),
@@ -167,14 +175,14 @@ final class DictionaryImport
 				'error',
 				sprintf(
 					/* translators: %d: entries not saved. */
-					__('Not saved: %d (see the AEG log).', 'aeg-for-wordpress'),
+					__('Not saved: %d (see the AEG log).', 'aeg-ai-entity-graph'),
 					$failed
 				),
 			];
 		}
 
 		if ($added > 0) {
-			$messages[] = [ 'info', __('Now press "Find entities in all posts" above: the new people will be found in the existing posts.', 'aeg-for-wordpress') ];
+			$messages[] = [ 'info', __('Now press "Find entities in all posts" above: the new people will be found in the existing posts.', 'aeg-ai-entity-graph') ];
 		}
 
 		return $messages;
@@ -210,7 +218,7 @@ final class DictionaryImport
 		}
 
 		if ($people === []) {
-			echo '<p>' . esc_html__('No full names (surname, first name and patronymic) were recognized in the titles of this category.', 'aeg-for-wordpress') . '</p>';
+			echo '<p>' . esc_html__('No full names (surname, first name and patronymic) were recognized in the titles of this category.', 'aeg-ai-entity-graph') . '</p>';
 			self::renderSkipped($skipped);
 			return;
 		}
@@ -219,7 +227,7 @@ final class DictionaryImport
 
 		echo '<p><strong>' . esc_html(sprintf(
 			/* translators: 1: people recognized, 2: new people, 3: people already in the Dictionary. */
-			__('Recognized people: %1$d, new: %2$d, already in the Dictionary: %3$d.', 'aeg-for-wordpress'),
+			__('Recognized people: %1$d, new: %2$d, already in the Dictionary: %3$d.', 'aeg-ai-entity-graph'),
 			count($people),
 			$new,
 			count($people) - $new
@@ -233,9 +241,9 @@ final class DictionaryImport
 		echo '<table class="wp-list-table widefat fixed striped" style="margin: 0 0 12px;">';
 		echo '<thead><tr>';
 		echo '<td class="manage-column check-column"><input type="checkbox" id="aeg-import-all" checked /></td>';
-		echo '<th>' . esc_html__('Name in the Dictionary', 'aeg-for-wordpress') . '</th>';
-		echo '<th>' . esc_html__('Variants', 'aeg-for-wordpress') . '</th>';
-		echo '<th>' . esc_html__('Post', 'aeg-for-wordpress') . '</th>';
+		echo '<th>' . esc_html__('Name in the Dictionary', 'aeg-ai-entity-graph') . '</th>';
+		echo '<th>' . esc_html__('Variants', 'aeg-ai-entity-graph') . '</th>';
+		echo '<th>' . esc_html__('Post', 'aeg-ai-entity-graph') . '</th>';
 		echo '</tr></thead><tbody>';
 
 		foreach ($people as $row) {
@@ -250,7 +258,7 @@ final class DictionaryImport
 
 			echo '<td>' . esc_html($row['name']['canonical']);
 			if ($row['known']) {
-				echo '<br><span class="description">' . esc_html__('already in the Dictionary', 'aeg-for-wordpress') . '</span>';
+				echo '<br><span class="description">' . esc_html__('already in the Dictionary', 'aeg-ai-entity-graph') . '</span>';
 			}
 			echo '</td>';
 			echo '<td>' . esc_html(implode(', ', $row['name']['variants'])) . '</td>';
@@ -261,7 +269,7 @@ final class DictionaryImport
 		echo '</tbody></table>';
 
 		if ($new > 0) {
-			echo '<button type="submit" class="button button-primary">' . esc_html__('Add the ticked people to the Dictionary', 'aeg-for-wordpress') . '</button>';
+			echo '<button type="submit" class="button button-primary">' . esc_html__('Add the ticked people to the Dictionary', 'aeg-ai-entity-graph') . '</button>';
 		}
 
 		echo '</form>';
@@ -296,7 +304,7 @@ final class DictionaryImport
 		echo '<details style="margin: 12px 0 0;">';
 		echo '<summary style="cursor: pointer;">' . esc_html(sprintf(
 			/* translators: %d: titles without a recognized name. */
-			__('Titles without a recognized name: %d (such people are added by hand)', 'aeg-for-wordpress'),
+			__('Titles without a recognized name: %d (such people are added by hand)', 'aeg-ai-entity-graph'),
 			count($posts)
 		)) . '</summary><ul style="margin: 8px 0 0 18px; list-style: disc;">';
 

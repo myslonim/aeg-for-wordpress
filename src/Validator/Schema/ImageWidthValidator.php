@@ -47,13 +47,13 @@ final class ImageWidthValidator implements ValidatorInterface
 	{
 		$html = (string) ($asset['html'] ?? '');
 		if ($html === '' || ! class_exists(ArticleImageFacts::class)) {
-			return self::result('NOT_APPLICABLE', __('rendered HTML not available', 'aeg-for-wordpress'));
+			return self::result('NOT_APPLICABLE', __('rendered HTML not available', 'aeg-ai-entity-graph'));
 		}
 
 		$image = ArticleImageFacts::aegImage($html, (int) ($asset['post_id'] ?? 0), (string) ($asset['url'] ?? ''))
 			?? ArticleImageFacts::ogImage($html);
 		if (null === $image) {
-			return self::result('NOT_APPLICABLE', __('the article has no image', 'aeg-for-wordpress'));
+			return self::result('NOT_APPLICABLE', __('the article has no image', 'aeg-ai-entity-graph'));
 		}
 
 		$file   = ArticleImageFacts::file($image['url']);
@@ -62,14 +62,14 @@ final class ImageWidthValidator implements ValidatorInterface
 		$name   = ArticleImageFacts::name($image['url']);
 
 		if ($width <= 0) {
-			return self::result('NOT_APPLICABLE', sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('width of image %s is unknown', 'aeg-for-wordpress'), $name));
+			return self::result('NOT_APPLICABLE', sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('width of image %s is unknown', 'aeg-ai-entity-graph'), $name));
 		}
 
 		if ($width < self::MIN_WIDTH) {
 			return self::result(
 				'FAIL',
 				sprintf(
-					/* translators: %s / %d: values filled in by the check, in this order. */ __('Article image %s — %d×%d, narrower than %d px: for a large preview (Google Discover) upload an original at least %d px wide. A recommendation, not a requirement for every post', 'aeg-for-wordpress'),
+					/* translators: %s / %d: values filled in by the check, in this order. */ __('Article image %1$s — %2$d×%3$d, narrower than %4$d px: for a large preview (Google Discover) upload an original at least %5$d px wide. A recommendation, not a requirement for every post', 'aeg-ai-entity-graph'),
 					$name,
 					$width,
 					$height,
@@ -79,7 +79,7 @@ final class ImageWidthValidator implements ValidatorInterface
 			);
 		}
 
-		return self::result('PASS', sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('Article image %s — %d×%d (from %d px)', 'aeg-for-wordpress'), $name, $width, $height, self::MIN_WIDTH));
+		return self::result('PASS', sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('Article image %1$s — %2$d×%3$d (from %4$d px)', 'aeg-ai-entity-graph'), $name, $width, $height, self::MIN_WIDTH));
 	}
 
 	/**

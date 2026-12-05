@@ -20,6 +20,14 @@
  */
 declare(strict_types=1);
 
+/*
+ * Justified exception (SECURITY-AUDIT.md §8): the GET parameters read here only choose what the
+ * admin screen shows (tab, filter, page, the notice after a redirect, the start of a run whose
+ * AJAX steps check their own nonce). Every change of data is a POST checked with a nonce and
+ * current_user_can().
+ */
+// phpcs:disable WordPress.Security.NonceVerification.Recommended
+
 namespace AEG\Admin;
 
 use AEG\Repository\DictionaryRepository;
@@ -74,7 +82,7 @@ final class DictionaryPage
     public static function render(): void
     {
         if (!current_user_can('manage_options')) {
-            wp_die(esc_html__('You do not have permission to access this page.', 'aeg-for-wordpress'));
+            wp_die(esc_html__('You do not have permission to access this page.', 'aeg-ai-entity-graph'));
         }
 
         $page = new self();
@@ -148,26 +156,26 @@ final class DictionaryPage
         $report    = \AEG\Entity\BulkEntityScan::lastReport();
 
         echo '<div class="card" style="max-width: none; margin: 12px 0 16px;">';
-        echo '<h2 class="title">' . esc_html__('Entities in all posts', 'aeg-for-wordpress') . '</h2>';
+        echo '<h2 class="title">' . esc_html__('Entities in all posts', 'aeg-ai-entity-graph') . '</h2>';
 
         if ('done' === $scanState && null === $progress && null !== $report) {
             echo '<div class="notice notice-success inline"><p>' . esc_html(sprintf(
                 /* translators: 1: posts processed, 2: posts with entities, 3: entity links. */
-                __('Search finished: posts: %1$d, with entities: %2$d, links: %3$d. Clear the page cache (WP Fastest Cache and the like) so that visitors see the new markup.', 'aeg-for-wordpress'),
+                __('Search finished: posts: %1$d, with entities: %2$d, links: %3$d. Clear the page cache (WP Fastest Cache and the like) so that visitors see the new markup.', 'aeg-ai-entity-graph'),
                 (int) $report['posts_scanned'],
                 (int) $report['posts_with_entities'],
                 (int) $report['links']
             )) . '</p></div>';
         } elseif ('cancelled' === $scanState && null === $progress) {
-            echo '<div class="notice notice-info inline"><p>' . esc_html__('The search was cancelled. Entities found so far are kept.', 'aeg-for-wordpress') . '</p></div>';
+            echo '<div class="notice notice-info inline"><p>' . esc_html__('The search was cancelled. Entities found so far are kept.', 'aeg-ai-entity-graph') . '</p></div>';
         }
 
         if (null === $progress) {
-            echo '<p>' . esc_html__('AEG finds entities when a post is saved. To apply the dictionary to all published posts and pages without opening each one, run the search: the markup of every post is rebuilt. The main topic / mention choices are kept.', 'aeg-for-wordpress') . '</p>';
+            echo '<p>' . esc_html__('AEG finds entities when a post is saved. To apply the dictionary to all published posts and pages without opening each one, run the search: the markup of every post is rebuilt. The main topic / mention choices are kept.', 'aeg-ai-entity-graph') . '</p>';
             if (null !== $report) {
                 echo '<p class="description">' . esc_html(sprintf(
                     /* translators: 1: date and time, 2: posts processed, 3: posts with entities, 4: entity links. */
-                    __('Last search: %1$s — posts: %2$d, with entities: %3$d, links: %4$d.', 'aeg-for-wordpress'),
+                    __('Last search: %1$s — posts: %2$d, with entities: %3$d, links: %4$d.', 'aeg-ai-entity-graph'),
                     wp_date(get_option('date_format') . ' ' . get_option('time_format'), (int) $report['finished_at']),
                     (int) $report['posts_scanned'],
                     (int) $report['posts_with_entities'],
@@ -176,7 +184,7 @@ final class DictionaryPage
             }
             echo '<form method="post" style="margin: 0 0 8px;">';
             wp_nonce_field(self::NONCE_SCAN);
-            echo '<button type="submit" class="button button-secondary" name="aeg_scan_start" value="1">' . esc_html__('Find entities in all posts', 'aeg-for-wordpress') . '</button>';
+            echo '<button type="submit" class="button button-secondary" name="aeg_scan_start" value="1">' . esc_html__('Find entities in all posts', 'aeg-ai-entity-graph') . '</button>';
             echo '</form>';
             echo '</div>';
             return;
@@ -184,13 +192,13 @@ final class DictionaryPage
 
         $autostart = 'running' === $scanState;
         $texts     = [
-            'count'   => __('Processed: %1$d of %2$d posts', 'aeg-for-wordpress'),
-            'running' => __('The search runs in portions while this page is open. If you close the page, it stops and continues from the same post next time.', 'aeg-for-wordpress'),
-            'paused'  => __('Paused. Press Continue to go on from the same post.', 'aeg-for-wordpress'),
-            'busy'    => __('Another tab is running this search; waiting…', 'aeg-for-wordpress'),
-            'retry'   => __('Connection problem; trying again in a few seconds…', 'aeg-for-wordpress'),
-            'failed'  => __('The search stopped after several failed attempts. Press Continue to try again.', 'aeg-for-wordpress'),
-            'done'    => __('Done. Loading the result…', 'aeg-for-wordpress'),
+            'count'   => /* translators: 1: posts processed, 2: posts in total */ __('Processed: %1$d of %2$d posts', 'aeg-ai-entity-graph'),
+            'running' => __('The search runs in portions while this page is open. If you close the page, it stops and continues from the same post next time.', 'aeg-ai-entity-graph'),
+            'paused'  => __('Paused. Press Continue to go on from the same post.', 'aeg-ai-entity-graph'),
+            'busy'    => __('Another tab is running this search; waiting…', 'aeg-ai-entity-graph'),
+            'retry'   => __('Connection problem; trying again in a few seconds…', 'aeg-ai-entity-graph'),
+            'failed'  => __('The search stopped after several failed attempts. Press Continue to try again.', 'aeg-ai-entity-graph'),
+            'done'    => __('Done. Loading the result…', 'aeg-ai-entity-graph'),
         ];
 
         echo '<div id="aeg-scan-progress"'
@@ -200,15 +208,15 @@ final class DictionaryPage
             . ' data-autostart="' . ($autostart ? '1' : '0') . '"'
             . ' data-texts="' . esc_attr((string) wp_json_encode($texts)) . '">';
         echo '<p><strong id="aeg-scan-count">' . esc_html(sprintf($texts['count'], (int) $progress['scanned'], (int) $progress['total'])) . '</strong></p>';
-        echo '<progress id="aeg-scan-bar" max="' . max(1, (int) $progress['total']) . '" value="' . (int) $progress['scanned'] . '" style="width: 100%; height: 18px;"></progress>';
+        echo '<progress id="aeg-scan-bar" max="' . esc_attr((string) max(1, (int) $progress['total'])) . '" value="' . (int) $progress['scanned'] . '" style="width: 100%; height: 18px;"></progress>';
         echo '<p id="aeg-scan-status">' . esc_html($autostart ? $texts['running'] : $texts['paused']) . '</p>';
         echo '<p>'
-            . '<button type="button" class="button" id="aeg-scan-pause"' . ($autostart ? '' : ' style="display: none;"') . '>' . esc_html__('Pause', 'aeg-for-wordpress') . '</button> '
-            . '<button type="button" class="button button-primary" id="aeg-scan-resume"' . ($autostart ? ' style="display: none;"' : '') . '>' . esc_html__('Continue', 'aeg-for-wordpress') . '</button>'
+            . '<button type="button" class="button" id="aeg-scan-pause"' . ($autostart ? '' : ' style="display: none;"') . '>' . esc_html__('Pause', 'aeg-ai-entity-graph') . '</button> '
+            . '<button type="button" class="button button-primary" id="aeg-scan-resume"' . ($autostart ? ' style="display: none;"' : '') . '>' . esc_html__('Continue', 'aeg-ai-entity-graph') . '</button>'
             . '</p>';
         echo '<form method="post" style="margin: 0 0 8px;">';
         wp_nonce_field(self::NONCE_SCAN);
-        echo '<button type="submit" class="button-link button-link-delete" name="aeg_scan_cancel" value="1">' . esc_html__('Cancel the search', 'aeg-for-wordpress') . '</button>';
+        echo '<button type="submit" class="button-link button-link-delete" name="aeg_scan_cancel" value="1">' . esc_html__('Cancel the search', 'aeg-ai-entity-graph') . '</button>';
         echo '</form>';
         echo '</div>';
         ?>
@@ -297,7 +305,7 @@ final class DictionaryPage
         if ($action === 'save') {
             $this->saveEntry();
         } elseif ($action === 'delete' && isset($_POST['id']) && is_scalar($_POST['id'])) {
-            $this->deleteEntry((int) wp_unslash($_POST['id']));
+            $this->deleteEntry(absint(wp_unslash($_POST['id'])));
         } elseif ($action === 'import_persons' && class_exists('\AEG\Admin\DictionaryImport')) {
             // alpha24: People from post titles (guarded for partial deploys).
             foreach (DictionaryImport::handle($this->repository) as $index => $message) {
@@ -318,7 +326,7 @@ final class DictionaryPage
          * wp_unslash() JSON never decodes ({\"key\": …}) and quotes in
          * text fields are stored as \".
          */
-        $post = wp_unslash($_POST);
+        $post = wp_unslash($_POST); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- saveEntry() runs only from handleActions() after wp_verify_nonce(); each field is sanitized below.
 
         $entityType = sanitize_text_field($post['entity_type'] ?? '');
         if (!in_array($entityType, self::TYPES, true)) {
@@ -335,7 +343,7 @@ final class DictionaryPage
             add_settings_error(
                 'aeg_dictionary',
                 'not_saved',
-                __('The entry was not saved. Fix the fields above and save again — what you entered is kept in the form.', 'aeg-for-wordpress'),
+                __('The entry was not saved. Fix the fields above and save again — what you entered is kept in the form.', 'aeg-ai-entity-graph'),
                 'error'
             );
             $this->formState = self::stateFromPost($post);
@@ -390,7 +398,7 @@ final class DictionaryPage
         $id = $this->repository->save($entry);
 
         if ($id > 0) {
-            add_settings_error('aeg_dictionary', 'saved', __('Dictionary entry saved.', 'aeg-for-wordpress'), 'success');
+            add_settings_error('aeg_dictionary', 'saved', __('Dictionary entry saved.', 'aeg-ai-entity-graph'), 'success');
 
             if (
                 is_array($before)
@@ -414,7 +422,7 @@ final class DictionaryPage
                     'former_name_kept',
                     sprintf(
                         /* translators: %s: former main name of the entry. */
-                        __('The former name "%s" is added to the spelling variants, so posts that use it keep the entity. Delete this variant if the former name was a typo.', 'aeg-for-wordpress'),
+                        __('The former name "%s" is added to the spelling variants, so posts that use it keep the entity. Delete this variant if the former name was a typo.', 'aeg-ai-entity-graph'),
                         $keptName
                     ),
                     'info'
@@ -446,8 +454,8 @@ final class DictionaryPage
                         'aeg_dictionary',
                         'page_url_synced',
                         '' !== $pageUrl
-                            ? __('The page about this entity is in the markup of every post with this entity.', 'aeg-for-wordpress')
-                            : __('The page about this entity is removed from the markup of every post with this entity.', 'aeg-for-wordpress'),
+                            ? __('The page about this entity is in the markup of every post with this entity.', 'aeg-ai-entity-graph')
+                            : __('The page about this entity is removed from the markup of every post with this entity.', 'aeg-ai-entity-graph'),
                         'success'
                     );
                 }
@@ -456,8 +464,8 @@ final class DictionaryPage
                         'aeg_dictionary',
                         'schema_extra_synced',
                         [] !== $extra
-                            ? __('The additional markup is updated in every post where this entity is the main topic.', 'aeg-for-wordpress')
-                            : __('The additional markup is removed from every post with this entity.', 'aeg-for-wordpress'),
+                            ? __('The additional markup is updated in every post where this entity is the main topic.', 'aeg-ai-entity-graph')
+                            : __('The additional markup is removed from every post with this entity.', 'aeg-ai-entity-graph'),
                         'success'
                     );
                 }
@@ -471,14 +479,14 @@ final class DictionaryPage
                         'aeg_dictionary',
                         'page_url_synced',
                         '' !== $pageUrl
-                            ? __('The page about this entity is in the markup of every post with this entity.', 'aeg-for-wordpress')
-                            : __('The page about this entity is removed from the markup of every post with this entity.', 'aeg-for-wordpress'),
+                            ? __('The page about this entity is in the markup of every post with this entity.', 'aeg-ai-entity-graph')
+                            : __('The page about this entity is removed from the markup of every post with this entity.', 'aeg-ai-entity-graph'),
                         'success'
                     );
                 }
             }
         } else {
-            add_settings_error('aeg_dictionary', 'save_failed', __('Failed to save dictionary entry.', 'aeg-for-wordpress'), 'error');
+            add_settings_error('aeg_dictionary', 'save_failed', __('Failed to save dictionary entry.', 'aeg-ai-entity-graph'), 'error');
             $this->formState = self::stateFromPost($post);
         }
     }
@@ -496,7 +504,7 @@ final class DictionaryPage
         $before = method_exists($this->repository, 'findById') ? $this->repository->findById($id) : null;
 
         if ($this->repository->delete($id)) {
-            add_settings_error('aeg_dictionary', 'deleted', __('Dictionary entry deleted.', 'aeg-for-wordpress'), 'success');
+            add_settings_error('aeg_dictionary', 'deleted', __('Dictionary entry deleted.', 'aeg-ai-entity-graph'), 'success');
 
             if (is_array($before) && method_exists('\AEG\Repository\EntityRepository', 'syncDictionaryFields')) {
                 // alpha28: and its additional markup.
@@ -520,7 +528,7 @@ final class DictionaryPage
                 );
             }
         } else {
-            add_settings_error('aeg_dictionary', 'delete_failed', __('Failed to delete dictionary entry.', 'aeg-for-wordpress'), 'error');
+            add_settings_error('aeg_dictionary', 'delete_failed', __('Failed to delete dictionary entry.', 'aeg-ai-entity-graph'), 'error');
         }
     }
 
@@ -545,10 +553,10 @@ final class DictionaryPage
             if (!is_array($decoded) || ($decoded !== [] && array_is_list($decoded))) {
                 $reason = json_last_error() !== JSON_ERROR_NONE
                     ? json_last_error_msg()
-                    : __('an object in curly braces {…} is expected', 'aeg-for-wordpress');
+                    : __('an object in curly braces {…} is expected', 'aeg-ai-entity-graph');
                 $errors[] = sprintf(
                     /* translators: %s: technical reason from the JSON parser. */
-                    __('Additional properties: the JSON is not valid (%s). Check the quotes and braces.', 'aeg-for-wordpress'),
+                    __('Additional properties: the JSON is not valid (%s). Check the quotes and braces.', 'aeg-ai-entity-graph'),
                     $reason
                 );
             } else {
@@ -565,7 +573,7 @@ final class DictionaryPage
         if ($rawPageUrl !== '') {
             $pageUrl = self::validUrl($rawPageUrl);
             if (null === $pageUrl || ! self::isOwnSiteUrl($pageUrl)) {
-                $errors[] = __('Page about this entity: enter the address of a page of this site (https://…).', 'aeg-for-wordpress');
+                $errors[] = __('Page about this entity: enter the address of a page of this site (https://…).', 'aeg-ai-entity-graph');
             } else {
                 $properties['page_url'] = $pageUrl;
             }
@@ -596,7 +604,7 @@ final class DictionaryPage
                 if ($orgKind === self::ORG_KIND_OTHER) {
                     $ownLink = self::validUrl($post['org_kind_other'] ?? '');
                     if (null === $ownLink) {
-                        $errors[] = __('Organization type: enter a valid link (https://…) or choose a type from the list.', 'aeg-for-wordpress');
+                        $errors[] = __('Organization type: enter a valid link (https://…) or choose a type from the list.', 'aeg-ai-entity-graph');
                     } else {
                         $properties['org_kind'] = $ownLink;
                     }
@@ -608,7 +616,7 @@ final class DictionaryPage
                 if ($rawLogo !== '') {
                     $logo = self::validUrl($rawLogo);
                     if (null === $logo) {
-                        $errors[] = __('Logo: enter a valid image link (https://…).', 'aeg-for-wordpress');
+                        $errors[] = __('Logo: enter a valid image link (https://…).', 'aeg-ai-entity-graph');
                     } else {
                         $properties['logo_url'] = $logo;
                     }
@@ -626,7 +634,7 @@ final class DictionaryPage
                     if (preg_match('/^[A-Z]{2}$/', $iso)) {
                         $properties['iso_alpha2'] = $iso;
                     } else {
-                        $errors[] = __('Country: enter a two-letter code, for example BY.', 'aeg-for-wordpress');
+                        $errors[] = __('Country: enter a two-letter code, for example BY.', 'aeg-ai-entity-graph');
                     }
                 }
 
@@ -638,8 +646,8 @@ final class DictionaryPage
                     }
                     if (!is_numeric($rawNumber) || abs((float) $rawNumber) > $limit) {
                         $errors[] = 'latitude' === $key
-                            ? __('Latitude: a number from -90 to 90, for example 53.9045.', 'aeg-for-wordpress')
-                            : __('Longitude: a number from -180 to 180, for example 27.5615.', 'aeg-for-wordpress');
+                            ? __('Latitude: a number from -90 to 90, for example 53.9045.', 'aeg-ai-entity-graph')
+                            : __('Longitude: a number from -180 to 180, for example 27.5615.', 'aeg-ai-entity-graph');
                     } else {
                         $properties[$key] = (float) $rawNumber;
                     }
@@ -658,7 +666,7 @@ final class DictionaryPage
                 if ($thingKind === self::ORG_KIND_OTHER) {
                     $ownLink = self::validUrl($post['thing_kind_other'] ?? '');
                     if (null === $ownLink) {
-                        $errors[] = __('Kind of object: enter a valid link (https://…) or choose a kind from the list.', 'aeg-for-wordpress');
+                        $errors[] = __('Kind of object: enter a valid link (https://…) or choose a kind from the list.', 'aeg-ai-entity-graph');
                     } else {
                         $properties['thing_kind'] = $ownLink;
                     }
@@ -711,9 +719,9 @@ final class DictionaryPage
      */
     private static function renderPageUrlField(string $entityType, array $values, bool $isEditing): void
     {
-        echo '<tr><th><label for="page_url">' . esc_html__('Page about this entity', 'aeg-for-wordpress') . '</label></th>';
+        echo '<tr><th><label for="page_url">' . esc_html__('Page about this entity', 'aeg-ai-entity-graph') . '</label></th>';
         echo '<td><input type="url" id="page_url" name="page_url" class="large-text" value="' . esc_attr($values['page_url'] ?? '') . '" />';
-        echo '<p class="description">' . esc_html__('A page of this site entirely about this entity, for example a person\'s profile or an organization\'s page. It goes into the markup as url. Leave the field empty when there is no such page.', 'aeg-for-wordpress') . '</p>';
+        echo '<p class="description">' . esc_html__('A page of this site entirely about this entity, for example a person\'s profile or an organization\'s page. It goes into the markup as url. Leave the field empty when there is no such page.', 'aeg-ai-entity-graph') . '</p>';
 
         $suggestions = [];
         if (
@@ -729,9 +737,9 @@ final class DictionaryPage
 
         if ($isEditing) {
             if ($suggestions === []) {
-                echo '<p class="description">' . esc_html__('No published post has this entity as its only main topic (about), so there is nothing to suggest.', 'aeg-for-wordpress') . '</p>';
+                echo '<p class="description">' . esc_html__('No published post has this entity as its only main topic (about), so there is nothing to suggest.', 'aeg-ai-entity-graph') . '</p>';
             } else {
-                echo '<p class="description">' . esc_html__('Posts where this entity is the only main topic (about) — check that the page is really about it before you choose it:', 'aeg-for-wordpress') . '</p>';
+                echo '<p class="description">' . esc_html__('Posts where this entity is the only main topic (about) — check that the page is really about it before you choose it:', 'aeg-ai-entity-graph') . '</p>';
                 echo '<ul style="margin: 4px 0 0;">';
                 foreach ($suggestions as $suggestion) {
                     $link = (string) get_permalink($suggestion['post_id']);
@@ -741,10 +749,10 @@ final class DictionaryPage
                     $title = $suggestion['post_title'] !== '' ? $suggestion['post_title'] : $link;
                     echo '<li><a href="' . esc_url($link) . '" target="_blank" rel="noopener">' . esc_html($title) . '</a> '
                         . '<button type="button" class="button button-small" data-url="' . esc_url($link) . '" onclick="document.getElementById(\'page_url\').value = this.getAttribute(\'data-url\');">'
-                        . esc_html__('Use this page', 'aeg-for-wordpress') . '</button></li>';
+                        . esc_html__('Use this page', 'aeg-ai-entity-graph') . '</button></li>';
                 }
                 echo '</ul>';
-                echo '<p class="description">' . esc_html__('The button only fills the field; the page is saved with the entry.', 'aeg-for-wordpress') . '</p>';
+                echo '<p class="description">' . esc_html__('The button only fills the field; the page is saved with the entry.', 'aeg-ai-entity-graph') . '</p>';
             }
         }
 
@@ -772,18 +780,18 @@ final class DictionaryPage
             'thing_type' => (string) ($values['thing_type'] ?? ''),
         ]);
 
-        echo '<tr><th><label for="schema_extra">' . esc_html__('Additional markup', 'aeg-for-wordpress') . '</label></th>';
+        echo '<tr><th><label for="schema_extra">' . esc_html__('Additional markup', 'aeg-ai-entity-graph') . '</label></th>';
         echo '<td><textarea id="schema_extra" name="schema_extra" rows="6" class="large-text code" placeholder="' . esc_attr(\AEG\Support\SchemaExtra::example($schemaType)) . '">'
             . esc_textarea((string) ($values['schema_extra'] ?? '')) . '</textarea>';
-        echo '<p class="description">' . esc_html__('Fine-tuning, rarely needed: Schema.org properties that have no field above, as a JSON object (see the example in the empty field). Shown in the markup only where this entity is the main topic of the post (about). Not allowed: name, description, links and other fields of this form, @id, price, rating and reviews.', 'aeg-for-wordpress') . '</p>';
+        echo '<p class="description">' . esc_html__('Fine-tuning, rarely needed: Schema.org properties that have no field above, as a JSON object (see the example in the empty field). Shown in the markup only where this entity is the main topic of the post (about). Not allowed: name, description, links and other fields of this form, @id, price, rating and reviews.', 'aeg-ai-entity-graph') . '</p>';
         echo '<p class="description">' . esc_html(sprintf(
             /* translators: 1: Schema.org type, 2: allowed properties. */
-            __('Allowed for %1$s: %2$s.', 'aeg-for-wordpress'),
+            __('Allowed for %1$s: %2$s.', 'aeg-ai-entity-graph'),
             $schemaType,
             implode(', ', \AEG\Support\SchemaExtra::allowedKeys($schemaType))
         )) . '</p>';
         if ('Thing' === $entityType) {
-            echo '<p class="description">' . esc_html__('The list depends on "Type in the markup": characteristics (additionalProperty) and the manufacturer are allowed for a vehicle; the creator, date and material — for a work of art, a book or another work. Change the type and save the entry to see its list.', 'aeg-for-wordpress') . '</p>';
+            echo '<p class="description">' . esc_html__('The list depends on "Type in the markup": characteristics (additionalProperty) and the manufacturer are allowed for a vehicle; the creator, date and material — for a work of art, a book or another work. Change the type and save the entry to see its list.', 'aeg-ai-entity-graph') . '</p>';
         }
         echo '</td></tr>';
     }
@@ -814,7 +822,7 @@ final class DictionaryPage
             return;
         }
 
-        echo '<p class="description" style="color: #b32d2e;">' . esc_html__('No Wikidata link. For AI systems it is the main sign of what this object is: find the object on wikidata.org and add a link like https://www.wikidata.org/wiki/Q2280.', 'aeg-for-wordpress') . '</p>';
+        echo '<p class="description" style="color: #b32d2e;">' . esc_html__('No Wikidata link. For AI systems it is the main sign of what this object is: find the object on wikidata.org and add a link like https://www.wikidata.org/wiki/Q2280.', 'aeg-ai-entity-graph') . '</p>';
 
         if ($own !== [] && self::hasWikidataLink($builtInL)) {
             $builtInWikidata = '';
@@ -826,7 +834,7 @@ final class DictionaryPage
             }
             echo '<p class="description" style="color: #b32d2e;">' . esc_html(sprintf(
                 /* translators: %s: Wikidata link of the built-in entry. */
-                __('The links filled in here replace the built-in ones, so the built-in Wikidata link %s is not used now. Add it to this field.', 'aeg-for-wordpress'),
+                __('The links filled in here replace the built-in ones, so the built-in Wikidata link %s is not used now. Add it to this field.', 'aeg-ai-entity-graph'),
                 $builtInWikidata
             )) . '</p>';
         }
@@ -880,16 +888,16 @@ final class DictionaryPage
     private static function orgKindOptions(): array
     {
         return [
-            ''                                           => __('Not specified', 'aeg-for-wordpress'),
-            'https://schema.org/GovernmentOrganization'  => __('Government body, ministry, agency', 'aeg-for-wordpress'),
-            'https://www.wikidata.org/wiki/Q8473'        => __('Armed forces', 'aeg-for-wordpress'),
-            'https://www.wikidata.org/wiki/Q176799'      => __('Military unit, formation', 'aeg-for-wordpress'),
-            'https://schema.org/EducationalOrganization' => __('Educational institution', 'aeg-for-wordpress'),
-            'https://schema.org/NGO'                     => __('Public organization, association, movement', 'aeg-for-wordpress'),
-            'https://schema.org/PoliticalParty'          => __('Political party', 'aeg-for-wordpress'),
-            'https://schema.org/NewsMediaOrganization'   => __('Media, newsroom', 'aeg-for-wordpress'),
-            'https://schema.org/Corporation'             => __('Company', 'aeg-for-wordpress'),
-            'https://schema.org/SportsOrganization'      => __('Sports organization', 'aeg-for-wordpress'),
+            ''                                           => __('Not specified', 'aeg-ai-entity-graph'),
+            'https://schema.org/GovernmentOrganization'  => __('Government body, ministry, agency', 'aeg-ai-entity-graph'),
+            'https://www.wikidata.org/wiki/Q8473'        => __('Armed forces', 'aeg-ai-entity-graph'),
+            'https://www.wikidata.org/wiki/Q176799'      => __('Military unit, formation', 'aeg-ai-entity-graph'),
+            'https://schema.org/EducationalOrganization' => __('Educational institution', 'aeg-ai-entity-graph'),
+            'https://schema.org/NGO'                     => __('Public organization, association, movement', 'aeg-ai-entity-graph'),
+            'https://schema.org/PoliticalParty'          => __('Political party', 'aeg-ai-entity-graph'),
+            'https://schema.org/NewsMediaOrganization'   => __('Media, newsroom', 'aeg-ai-entity-graph'),
+            'https://schema.org/Corporation'             => __('Company', 'aeg-ai-entity-graph'),
+            'https://schema.org/SportsOrganization'      => __('Sports organization', 'aeg-ai-entity-graph'),
         ];
     }
 
@@ -901,10 +909,10 @@ final class DictionaryPage
     private static function placeKindOptions(): array
     {
         return [
-            ''        => __('Not specified', 'aeg-for-wordpress'),
-            'country' => __('Country', 'aeg-for-wordpress'),
-            'region'  => __('Region', 'aeg-for-wordpress'),
-            'city'    => __('City', 'aeg-for-wordpress'),
+            ''        => __('Not specified', 'aeg-ai-entity-graph'),
+            'country' => __('Country', 'aeg-ai-entity-graph'),
+            'region'  => __('Region', 'aeg-ai-entity-graph'),
+            'city'    => __('City', 'aeg-ai-entity-graph'),
         ];
     }
 
@@ -916,13 +924,13 @@ final class DictionaryPage
     private static function countryOptions(): array
     {
         return [
-            'BY' => __('Belarus', 'aeg-for-wordpress'),
-            'RU' => __('Russia', 'aeg-for-wordpress'),
-            'UA' => __('Ukraine', 'aeg-for-wordpress'),
-            'KZ' => __('Kazakhstan', 'aeg-for-wordpress'),
-            'PL' => __('Poland', 'aeg-for-wordpress'),
-            'LT' => __('Lithuania', 'aeg-for-wordpress'),
-            'LV' => __('Latvia', 'aeg-for-wordpress'),
+            'BY' => __('Belarus', 'aeg-ai-entity-graph'),
+            'RU' => __('Russia', 'aeg-ai-entity-graph'),
+            'UA' => __('Ukraine', 'aeg-ai-entity-graph'),
+            'KZ' => __('Kazakhstan', 'aeg-ai-entity-graph'),
+            'PL' => __('Poland', 'aeg-ai-entity-graph'),
+            'LT' => __('Lithuania', 'aeg-ai-entity-graph'),
+            'LV' => __('Latvia', 'aeg-ai-entity-graph'),
         ];
     }
 
@@ -937,15 +945,15 @@ final class DictionaryPage
     {
         switch ($type) {
             case 'Organization':
-                return __('Organizations', 'aeg-for-wordpress');
+                return __('Organizations', 'aeg-ai-entity-graph');
             case 'Person':
-                return __('People', 'aeg-for-wordpress');
+                return __('People', 'aeg-ai-entity-graph');
             case 'Thing':
-                return __('Things', 'aeg-for-wordpress');
+                return __('Things', 'aeg-ai-entity-graph');
             case 'DefinedTerm':
-                return __('Terms', 'aeg-for-wordpress');
+                return __('Terms', 'aeg-ai-entity-graph');
             default:
-                return __('Places', 'aeg-for-wordpress');
+                return __('Places', 'aeg-ai-entity-graph');
         }
     }
 
@@ -959,11 +967,11 @@ final class DictionaryPage
     private static function thingTypeOptions(): array
     {
         return [
-            'Thing'         => __('Object, equipment, device, product model', 'aeg-for-wordpress'),
-            'Vehicle'       => __('Vehicle (car, aircraft, ship…)', 'aeg-for-wordpress'),
-            'VisualArtwork' => __('Work of art (painting, sculpture…)', 'aeg-for-wordpress'),
-            'Book'          => __('Book', 'aeg-for-wordpress'),
-            'CreativeWork'  => __('Other work (film, song, document…)', 'aeg-for-wordpress'),
+            'Thing'         => __('Object, equipment, device, product model', 'aeg-ai-entity-graph'),
+            'Vehicle'       => __('Vehicle (car, aircraft, ship…)', 'aeg-ai-entity-graph'),
+            'VisualArtwork' => __('Work of art (painting, sculpture…)', 'aeg-ai-entity-graph'),
+            'Book'          => __('Book', 'aeg-ai-entity-graph'),
+            'CreativeWork'  => __('Other work (film, song, document…)', 'aeg-ai-entity-graph'),
         ];
     }
 
@@ -976,34 +984,34 @@ final class DictionaryPage
     private static function thingKindOptions(): array
     {
         return [
-            ''                                      => __('Not specified', 'aeg-for-wordpress'),
-            'https://www.wikidata.org/wiki/Q11019'  => __('Machine', 'aeg-for-wordpress'),
-            'https://www.wikidata.org/wiki/Q1183543' => __('Device', 'aeg-for-wordpress'),
-            'https://www.wikidata.org/wiki/Q39546'  => __('Tool', 'aeg-for-wordpress'),
-            'https://www.wikidata.org/wiki/Q68'     => __('Computer', 'aeg-for-wordpress'),
-            'https://www.wikidata.org/wiki/Q22645'  => __('Smartphone', 'aeg-for-wordpress'),
-            'https://www.wikidata.org/wiki/Q7397'   => __('Software', 'aeg-for-wordpress'),
-            'https://www.wikidata.org/wiki/Q7889'   => __('Video game', 'aeg-for-wordpress'),
-            'https://www.wikidata.org/wiki/Q42889'  => __('Vehicle', 'aeg-for-wordpress'),
-            'https://www.wikidata.org/wiki/Q1420'   => __('Car', 'aeg-for-wordpress'),
-            'https://www.wikidata.org/wiki/Q34493'  => __('Motorcycle', 'aeg-for-wordpress'),
-            'https://www.wikidata.org/wiki/Q11442'  => __('Bicycle', 'aeg-for-wordpress'),
-            'https://www.wikidata.org/wiki/Q5638'   => __('Bus', 'aeg-for-wordpress'),
-            'https://www.wikidata.org/wiki/Q870'    => __('Train', 'aeg-for-wordpress'),
-            'https://www.wikidata.org/wiki/Q11446'  => __('Ship', 'aeg-for-wordpress'),
-            'https://www.wikidata.org/wiki/Q11436'  => __('Aircraft', 'aeg-for-wordpress'),
-            'https://www.wikidata.org/wiki/Q197'    => __('Airplane', 'aeg-for-wordpress'),
-            'https://www.wikidata.org/wiki/Q34486'  => __('Helicopter', 'aeg-for-wordpress'),
-            'https://www.wikidata.org/wiki/Q728'    => __('Weapon', 'aeg-for-wordpress'),
-            'https://www.wikidata.org/wiki/Q12876'  => __('Tank', 'aeg-for-wordpress'),
-            'https://www.wikidata.org/wiki/Q838948' => __('Work of art', 'aeg-for-wordpress'),
-            'https://www.wikidata.org/wiki/Q3305213' => __('Painting', 'aeg-for-wordpress'),
-            'https://www.wikidata.org/wiki/Q860861' => __('Sculpture', 'aeg-for-wordpress'),
-            'https://www.wikidata.org/wiki/Q571'    => __('Book', 'aeg-for-wordpress'),
-            'https://www.wikidata.org/wiki/Q11424'  => __('Film', 'aeg-for-wordpress'),
-            'https://www.wikidata.org/wiki/Q482994' => __('Music album', 'aeg-for-wordpress'),
-            'https://www.wikidata.org/wiki/Q2095'   => __('Food', 'aeg-for-wordpress'),
-            'https://www.wikidata.org/wiki/Q2424752' => __('Product', 'aeg-for-wordpress'),
+            ''                                      => __('Not specified', 'aeg-ai-entity-graph'),
+            'https://www.wikidata.org/wiki/Q11019'  => __('Machine', 'aeg-ai-entity-graph'),
+            'https://www.wikidata.org/wiki/Q1183543' => __('Device', 'aeg-ai-entity-graph'),
+            'https://www.wikidata.org/wiki/Q39546'  => __('Tool', 'aeg-ai-entity-graph'),
+            'https://www.wikidata.org/wiki/Q68'     => __('Computer', 'aeg-ai-entity-graph'),
+            'https://www.wikidata.org/wiki/Q22645'  => __('Smartphone', 'aeg-ai-entity-graph'),
+            'https://www.wikidata.org/wiki/Q7397'   => __('Software', 'aeg-ai-entity-graph'),
+            'https://www.wikidata.org/wiki/Q7889'   => __('Video game', 'aeg-ai-entity-graph'),
+            'https://www.wikidata.org/wiki/Q42889'  => __('Vehicle', 'aeg-ai-entity-graph'),
+            'https://www.wikidata.org/wiki/Q1420'   => __('Car', 'aeg-ai-entity-graph'),
+            'https://www.wikidata.org/wiki/Q34493'  => __('Motorcycle', 'aeg-ai-entity-graph'),
+            'https://www.wikidata.org/wiki/Q11442'  => __('Bicycle', 'aeg-ai-entity-graph'),
+            'https://www.wikidata.org/wiki/Q5638'   => __('Bus', 'aeg-ai-entity-graph'),
+            'https://www.wikidata.org/wiki/Q870'    => __('Train', 'aeg-ai-entity-graph'),
+            'https://www.wikidata.org/wiki/Q11446'  => __('Ship', 'aeg-ai-entity-graph'),
+            'https://www.wikidata.org/wiki/Q11436'  => __('Aircraft', 'aeg-ai-entity-graph'),
+            'https://www.wikidata.org/wiki/Q197'    => __('Airplane', 'aeg-ai-entity-graph'),
+            'https://www.wikidata.org/wiki/Q34486'  => __('Helicopter', 'aeg-ai-entity-graph'),
+            'https://www.wikidata.org/wiki/Q728'    => __('Weapon', 'aeg-ai-entity-graph'),
+            'https://www.wikidata.org/wiki/Q12876'  => __('Tank', 'aeg-ai-entity-graph'),
+            'https://www.wikidata.org/wiki/Q838948' => __('Work of art', 'aeg-ai-entity-graph'),
+            'https://www.wikidata.org/wiki/Q3305213' => __('Painting', 'aeg-ai-entity-graph'),
+            'https://www.wikidata.org/wiki/Q860861' => __('Sculpture', 'aeg-ai-entity-graph'),
+            'https://www.wikidata.org/wiki/Q571'    => __('Book', 'aeg-ai-entity-graph'),
+            'https://www.wikidata.org/wiki/Q11424'  => __('Film', 'aeg-ai-entity-graph'),
+            'https://www.wikidata.org/wiki/Q482994' => __('Music album', 'aeg-ai-entity-graph'),
+            'https://www.wikidata.org/wiki/Q2095'   => __('Food', 'aeg-ai-entity-graph'),
+            'https://www.wikidata.org/wiki/Q2424752' => __('Product', 'aeg-ai-entity-graph'),
         ];
     }
 
@@ -1017,8 +1025,8 @@ final class DictionaryPage
     private static function statusLabel(string $status): string
     {
         return 'deprecated' === $status
-            ? __('Deprecated', 'aeg-for-wordpress')
-            : __('Active', 'aeg-for-wordpress');
+            ? __('Deprecated', 'aeg-ai-entity-graph')
+            : __('Active', 'aeg-ai-entity-graph');
     }
 
     /**
@@ -1189,7 +1197,7 @@ final class DictionaryPage
         $entries = $this->repository->findAllByType($entityType, true);
 
         // Check if we're editing an entry
-        $editId    = isset($_GET['edit']) && is_scalar($_GET['edit']) ? (int) wp_unslash($_GET['edit']) : 0;
+        $editId    = isset($_GET['edit']) && is_scalar($_GET['edit']) ? absint(wp_unslash($_GET['edit'])) : 0;
         $editEntry = null;
         if ($editId > 0) {
             foreach ($entries as $entry) {
@@ -1204,7 +1212,7 @@ final class DictionaryPage
         $isEditing = $values['id'] !== '' && (int) $values['id'] > 0;
 
         echo '<div class="wrap">';
-        echo '<h1 class="wp-heading-inline">' . esc_html__('AEG Site Dictionary', 'aeg-for-wordpress') . '</h1>';
+        echo '<h1 class="wp-heading-inline">' . esc_html__('AEG Site Dictionary', 'aeg-ai-entity-graph') . '</h1>';
         echo '<hr class="wp-header-end">';
 
         settings_errors('aeg_dictionary');
@@ -1224,8 +1232,8 @@ final class DictionaryPage
             DictionaryImport::render($this->repository);
         }
 
-        echo '<h3>' . ($isEditing ? esc_html__('Edit entry', 'aeg-for-wordpress') : esc_html__('Add new entry', 'aeg-for-wordpress')) . '</h3>';
-        echo '<p class="description">' . esc_html__('Changes reach the markup of an article after the article is updated (the Update button).', 'aeg-for-wordpress') . '</p>';
+        echo '<h3>' . ($isEditing ? esc_html__('Edit entry', 'aeg-ai-entity-graph') : esc_html__('Add new entry', 'aeg-ai-entity-graph')) . '</h3>';
+        echo '<p class="description">' . esc_html__('Changes reach the markup of an article after the article is updated (the Update button).', 'aeg-ai-entity-graph') . '</p>';
 
         $builtIn = self::builtInEntryFor($entityType, (string) $values['canonical']);
         if (null !== $builtIn) {
@@ -1241,19 +1249,19 @@ final class DictionaryPage
         }
 
         echo '<table class="form-table">';
-        echo '<tr><th><label for="canonical">' . esc_html__('Canonical name', 'aeg-for-wordpress') . '</label></th>';
+        echo '<tr><th><label for="canonical">' . esc_html__('Canonical name', 'aeg-ai-entity-graph') . '</label></th>';
         echo '<td><input type="text" id="canonical" name="canonical" class="regular-text" required value="' . esc_attr($values['canonical']) . '" /></td></tr>';
 
-        echo '<tr><th><label for="variants">' . esc_html__('Variants (comma, semicolon, or newline separated)', 'aeg-for-wordpress') . '</label></th>';
+        echo '<tr><th><label for="variants">' . esc_html__('Variants (comma, semicolon, or newline separated)', 'aeg-ai-entity-graph') . '</label></th>';
         echo '<td><textarea id="variants" name="variants" rows="4" class="large-text">' . esc_textarea($values['variants']) . '</textarea>';
-        echo '<p class="description">' . esc_html__('Russian case forms are found automatically (Minsk also finds "in Minsk" and "of Minsk"). Add other spellings here: abbreviations, short and English names.', 'aeg-for-wordpress') . '</p></td></tr>';
+        echo '<p class="description">' . esc_html__('Russian case forms are found automatically (Minsk also finds "in Minsk" and "of Minsk"). Add other spellings here: abbreviations, short and English names.', 'aeg-ai-entity-graph') . '</p></td></tr>';
 
-        echo '<tr><th><label for="description">' . esc_html__('Description', 'aeg-for-wordpress') . '</label></th>';
+        echo '<tr><th><label for="description">' . esc_html__('Description', 'aeg-ai-entity-graph') . '</label></th>';
         echo '<td><textarea id="description" name="description" rows="3" class="large-text">' . esc_textarea($values['description']) . '</textarea></td></tr>';
 
-        echo '<tr><th><label for="same_as">' . esc_html__('Same As URLs (comma, semicolon, or newline separated)', 'aeg-for-wordpress') . '</label></th>';
+        echo '<tr><th><label for="same_as">' . esc_html__('Same As URLs (comma, semicolon, or newline separated)', 'aeg-ai-entity-graph') . '</label></th>';
         echo '<td><textarea id="same_as" name="same_as" rows="3" class="large-text">' . esc_textarea($values['same_as']) . '</textarea>';
-        echo '<p class="description">' . esc_html__('Pages about this very object: its Wikipedia article, Wikidata item, official website.', 'aeg-for-wordpress') . '</p>';
+        echo '<p class="description">' . esc_html__('Pages about this very object: its Wikipedia article, Wikidata item, official website.', 'aeg-ai-entity-graph') . '</p>';
         self::renderWikidataHint((string) $values['canonical'], (string) $values['same_as'], $builtIn);
         echo '</td></tr>';
 
@@ -1263,7 +1271,7 @@ final class DictionaryPage
 
         self::renderSchemaExtraField($entityType, $values);
 
-        echo '<tr><th><label for="status">' . esc_html__('Status', 'aeg-for-wordpress') . '</label></th>';
+        echo '<tr><th><label for="status">' . esc_html__('Status', 'aeg-ai-entity-graph') . '</label></th>';
         echo '<td><select id="status" name="status">';
         foreach (['active', 'deprecated'] as $status) {
             echo '<option value="' . esc_attr($status) . '"' . selected($values['status'], $status, false) . '>' . esc_html(self::statusLabel($status)) . '</option>';
@@ -1273,27 +1281,27 @@ final class DictionaryPage
 
         // Developer JSON: collapsed unless it holds something.
         $extraOpen = trim($values['properties_extra']) !== '' ? ' open' : '';
-        echo '<details' . $extraOpen . ' style="margin: 0 0 16px;">';
-        echo '<summary style="cursor: pointer;"><strong>' . esc_html__('Additional properties (for developers)', 'aeg-for-wordpress') . '</strong></summary>';
-        echo '<p class="description">' . esc_html__('A JSON object, for example {"key": "value"}. The fields above take precedence over the same keys here. Invalid JSON is not saved.', 'aeg-for-wordpress') . '</p>';
+        echo '<details' . esc_attr($extraOpen) . ' style="margin: 0 0 16px;">';
+        echo '<summary style="cursor: pointer;"><strong>' . esc_html__('Additional properties (for developers)', 'aeg-ai-entity-graph') . '</strong></summary>';
+        echo '<p class="description">' . esc_html__('A JSON object, for example {"key": "value"}. The fields above take precedence over the same keys here. Invalid JSON is not saved.', 'aeg-ai-entity-graph') . '</p>';
         echo '<textarea id="properties_extra" name="properties_extra" rows="5" class="large-text code">' . esc_textarea($values['properties_extra']) . '</textarea>';
         echo '</details>';
 
-        submit_button($isEditing ? __('Update entry', 'aeg-for-wordpress') : __('Save entry', 'aeg-for-wordpress'));
+        submit_button($isEditing ? __('Update entry', 'aeg-ai-entity-graph') : __('Save entry', 'aeg-ai-entity-graph'));
 
         if ($isEditing) {
-            echo '<a href="' . esc_url(admin_url('admin.php?page=' . self::PAGE_SLUG . '&type=' . $entityType)) . '" class="button">' . esc_html__('Cancel', 'aeg-for-wordpress') . '</a>';
+            echo '<a href="' . esc_url(admin_url('admin.php?page=' . self::PAGE_SLUG . '&type=' . $entityType)) . '" class="button">' . esc_html__('Cancel', 'aeg-ai-entity-graph') . '</a>';
         }
 
         echo '</form>';
 
-        echo '<h3>' . esc_html__('Existing entries', 'aeg-for-wordpress') . '</h3>';
+        echo '<h3>' . esc_html__('Existing entries', 'aeg-ai-entity-graph') . '</h3>';
 
         if (empty($entries)) {
-            echo '<p>' . esc_html__('No entries found.', 'aeg-for-wordpress') . '</p>';
+            echo '<p>' . esc_html__('No entries found.', 'aeg-ai-entity-graph') . '</p>';
         } else {
             echo '<table class="wp-list-table widefat fixed striped">';
-            echo '<thead><tr><th>' . esc_html__('Canonical', 'aeg-for-wordpress') . '</th><th>' . esc_html__('Variants', 'aeg-for-wordpress') . '</th><th>' . esc_html__('Description', 'aeg-for-wordpress') . '</th><th>' . esc_html__('Status', 'aeg-for-wordpress') . '</th><th>' . esc_html__('Actions', 'aeg-for-wordpress') . '</th></tr></thead>';
+            echo '<thead><tr><th>' . esc_html__('Canonical', 'aeg-ai-entity-graph') . '</th><th>' . esc_html__('Variants', 'aeg-ai-entity-graph') . '</th><th>' . esc_html__('Description', 'aeg-ai-entity-graph') . '</th><th>' . esc_html__('Status', 'aeg-ai-entity-graph') . '</th><th>' . esc_html__('Actions', 'aeg-ai-entity-graph') . '</th></tr></thead>';
             echo '<tbody>';
 
             foreach ($entries as $entry) {
@@ -1303,11 +1311,11 @@ final class DictionaryPage
                 if ('deprecated' === (string) ($entry['status'] ?? '')) {
                     // alpha26: entity detection skips deprecated entries (DictionaryService).
                     $note = $hasBuiltIn
-                        ? __('not used: the built-in entry applies', 'aeg-for-wordpress')
-                        : __('not used when entities are found', 'aeg-for-wordpress');
+                        ? __('not used: the built-in entry applies', 'aeg-ai-entity-graph')
+                        : __('not used when entities are found', 'aeg-ai-entity-graph');
                     echo '<br><span class="description">' . esc_html($note) . '</span>';
                 } elseif ($hasBuiltIn) {
-                    echo '<br><span class="description">' . esc_html__('supplements the built-in entry', 'aeg-for-wordpress') . '</span>';
+                    echo '<br><span class="description">' . esc_html__('supplements the built-in entry', 'aeg-ai-entity-graph') . '</span>';
                 }
                 // alpha27 (variant Г): the links in use — the entry's own, otherwise the built-in ones.
                 $links = (array) ($entry['same_as'] ?? []);
@@ -1315,7 +1323,7 @@ final class DictionaryPage
                     $links = (array) ((self::builtInEntryFor($entityType, (string) $entry['canonical']) ?? [])['same_as'] ?? []);
                 }
                 if (! self::hasWikidataLink($links)) {
-                    echo '<br><span class="description" style="color: #b32d2e;">' . esc_html__('no Wikidata link', 'aeg-for-wordpress') . '</span>';
+                    echo '<br><span class="description" style="color: #b32d2e;">' . esc_html__('no Wikidata link', 'aeg-ai-entity-graph') . '</span>';
                 }
                 echo '</td>';
                 echo '<td>' . esc_html(implode(', ', $entry['variants'] ?? [])) . '</td>';
@@ -1325,14 +1333,14 @@ final class DictionaryPage
 
                 // Edit button
                 $editUrl = add_query_arg(['edit' => $entry['id'], 'type' => $entityType], admin_url('admin.php?page=' . self::PAGE_SLUG));
-                echo '<a href="' . esc_url($editUrl) . '" class="button button-small">' . esc_html__('Edit', 'aeg-for-wordpress') . '</a> ';
+                echo '<a href="' . esc_url($editUrl) . '" class="button button-small">' . esc_html__('Edit', 'aeg-ai-entity-graph') . '</a> ';
 
                 // Delete button
                 echo '<form method="post" style="display:inline;">';
                 wp_nonce_field('aeg_dictionary_action', 'aeg_dictionary_nonce');
                 echo '<input type="hidden" name="action" value="delete" />';
                 echo '<input type="hidden" name="id" value="' . esc_attr((string) $entry['id']) . '" />';
-                echo '<button type="submit" class="button button-small" onclick="return confirm(\'' . esc_js(__('Delete this entry?', 'aeg-for-wordpress')) . '\');">' . esc_html__('Delete', 'aeg-for-wordpress') . '</button>';
+                echo '<button type="submit" class="button button-small" onclick="return confirm(\'' . esc_js(__('Delete this entry?', 'aeg-ai-entity-graph')) . '\');">' . esc_html__('Delete', 'aeg-ai-entity-graph') . '</button>';
                 echo '</form>';
 
                 echo '</td>';
@@ -1382,38 +1390,38 @@ final class DictionaryPage
         };
 
         $rows = [
-            __('Variants', 'aeg-for-wordpress')    => $list($entry['variants'] ?? []),
-            __('Description', 'aeg-for-wordpress') => $text($entry['description'] ?? ''),
-            __('Links', 'aeg-for-wordpress')       => $list($entry['same_as'] ?? []),
+            __('Variants', 'aeg-ai-entity-graph')    => $list($entry['variants'] ?? []),
+            __('Description', 'aeg-ai-entity-graph') => $text($entry['description'] ?? ''),
+            __('Links', 'aeg-ai-entity-graph')       => $list($entry['same_as'] ?? []),
         ];
 
         switch ($entityType) {
             case 'Person':
-                $rows[__('Position', 'aeg-for-wordpress')] = $text($entry['job_title'] ?? '');
+                $rows[__('Position', 'aeg-ai-entity-graph')] = $text($entry['job_title'] ?? '');
                 break;
 
             case 'Organization':
                 $orgKind = $text($entry['org_kind'] ?? '');
-                $rows[__('Organization type', 'aeg-for-wordpress')] = self::orgKindOptions()[$orgKind] ?? $orgKind;
-                $rows[__('Logo', 'aeg-for-wordpress')]              = $text($entry['logo_url'] ?? '');
+                $rows[__('Organization type', 'aeg-ai-entity-graph')] = self::orgKindOptions()[$orgKind] ?? $orgKind;
+                $rows[__('Logo', 'aeg-ai-entity-graph')]              = $text($entry['logo_url'] ?? '');
                 break;
 
             case 'Place':
                 $placeKind = $text($entry['place_kind'] ?? '');
-                $rows[__('Place type', 'aeg-for-wordpress')]   = self::placeKindOptions()[$placeKind] ?? $placeKind;
-                $rows[__('Country code', 'aeg-for-wordpress')] = $text($entry['iso_alpha2'] ?? '');
-                $rows[__('Latitude', 'aeg-for-wordpress')]     = $text($entry['latitude'] ?? '');
-                $rows[__('Longitude', 'aeg-for-wordpress')]    = $text($entry['longitude'] ?? '');
+                $rows[__('Place type', 'aeg-ai-entity-graph')]   = self::placeKindOptions()[$placeKind] ?? $placeKind;
+                $rows[__('Country code', 'aeg-ai-entity-graph')] = $text($entry['iso_alpha2'] ?? '');
+                $rows[__('Latitude', 'aeg-ai-entity-graph')]     = $text($entry['latitude'] ?? '');
+                $rows[__('Longitude', 'aeg-ai-entity-graph')]    = $text($entry['longitude'] ?? '');
                 break;
         }
 
         echo '<div class="notice notice-info inline" style="margin: 12px 0;">';
         echo '<p><strong>' . esc_html(sprintf(
             /* translators: %s: canonical name. */
-            __('"%s" is also in the built-in AEG dictionary.', 'aeg-for-wordpress'),
+            __('"%s" is also in the built-in AEG dictionary.', 'aeg-ai-entity-graph'),
             $text($entry['canonical'] ?? '')
         )) . '</strong> ';
-        echo esc_html__('A field you fill takes precedence; an empty field takes the built-in value below. Variants of both entries are recognized.', 'aeg-for-wordpress') . '</p>';
+        echo esc_html__('A field you fill takes precedence; an empty field takes the built-in value below. Variants of both entries are recognized.', 'aeg-ai-entity-graph') . '</p>';
         echo '<ul style="list-style: disc; margin-left: 20px;">';
         foreach ($rows as $label => $value) {
             if ($value === '') {
@@ -1436,85 +1444,85 @@ final class DictionaryPage
     {
         switch ($entityType) {
             case 'Person':
-                echo '<tr><th><label for="job_title">' . esc_html__('Position', 'aeg-for-wordpress') . '</label></th>';
+                echo '<tr><th><label for="job_title">' . esc_html__('Position', 'aeg-ai-entity-graph') . '</label></th>';
                 echo '<td><input type="text" id="job_title" name="job_title" class="regular-text" value="' . esc_attr($values['job_title']) . '" />';
-                echo '<p class="description">' . esc_html__('For example: Minister of Defence of the Republic of Belarus.', 'aeg-for-wordpress') . '</p></td></tr>';
+                echo '<p class="description">' . esc_html__('For example: Minister of Defence of the Republic of Belarus.', 'aeg-ai-entity-graph') . '</p></td></tr>';
                 break;
 
             case 'Organization':
-                echo '<tr><th><label for="org_kind">' . esc_html__('Organization type', 'aeg-for-wordpress') . '</label></th>';
+                echo '<tr><th><label for="org_kind">' . esc_html__('Organization type', 'aeg-ai-entity-graph') . '</label></th>';
                 echo '<td><select id="org_kind" name="org_kind">';
                 foreach (self::orgKindOptions() as $value => $label) {
                     echo '<option value="' . esc_attr($value) . '"' . selected($values['org_kind'], $value, false) . '>' . esc_html($label) . '</option>';
                 }
-                echo '<option value="' . esc_attr(self::ORG_KIND_OTHER) . '"' . selected($values['org_kind'], self::ORG_KIND_OTHER, false) . '>' . esc_html__('Other (own link)', 'aeg-for-wordpress') . '</option>';
+                echo '<option value="' . esc_attr(self::ORG_KIND_OTHER) . '"' . selected($values['org_kind'], self::ORG_KIND_OTHER, false) . '>' . esc_html__('Other (own link)', 'aeg-ai-entity-graph') . '</option>';
                 echo '</select></td></tr>';
 
-                echo '<tr><th><label for="org_kind_other">' . esc_html__('Own type link', 'aeg-for-wordpress') . '</label></th>';
+                echo '<tr><th><label for="org_kind_other">' . esc_html__('Own type link', 'aeg-ai-entity-graph') . '</label></th>';
                 echo '<td><input type="url" id="org_kind_other" name="org_kind_other" class="regular-text" value="' . esc_attr($values['org_kind_other']) . '" />';
-                echo '<p class="description">' . esc_html__('Only for "Other (own link)": a link to the type, for example a Wikidata page.', 'aeg-for-wordpress') . '</p></td></tr>';
+                echo '<p class="description">' . esc_html__('Only for "Other (own link)": a link to the type, for example a Wikidata page.', 'aeg-ai-entity-graph') . '</p></td></tr>';
 
-                echo '<tr><th><label for="logo_url">' . esc_html__('Logo', 'aeg-for-wordpress') . '</label></th>';
+                echo '<tr><th><label for="logo_url">' . esc_html__('Logo', 'aeg-ai-entity-graph') . '</label></th>';
                 echo '<td><input type="url" id="logo_url" name="logo_url" class="regular-text" value="' . esc_attr($values['logo_url']) . '" />';
-                echo '<p class="description">' . esc_html__('Link to the image: Media → open the image → Copy URL.', 'aeg-for-wordpress') . '</p></td></tr>';
+                echo '<p class="description">' . esc_html__('Link to the image: Media → open the image → Copy URL.', 'aeg-ai-entity-graph') . '</p></td></tr>';
                 break;
 
             case 'Thing':
                 // alpha28: Schema.org type (closed list) and kind (Wikidata class).
-                echo '<tr><th><label for="thing_type">' . esc_html__('Type in the markup', 'aeg-for-wordpress') . '</label></th>';
+                echo '<tr><th><label for="thing_type">' . esc_html__('Type in the markup', 'aeg-ai-entity-graph') . '</label></th>';
                 echo '<td><select id="thing_type" name="thing_type">';
                 foreach (self::thingTypeOptions() as $value => $label) {
                     echo '<option value="' . esc_attr($value) . '"' . selected($values['thing_type'] ?? 'Thing', $value, false) . '>' . esc_html($label) . '</option>';
                 }
                 echo '</select>';
-                echo '<p class="description">' . esc_html__('A product that is sold is marked up by the shop plugin (WooCommerce, the SEO plugin) on its product page; here — the object the articles tell about.', 'aeg-for-wordpress') . '</p></td></tr>';
+                echo '<p class="description">' . esc_html__('A product that is sold is marked up by the shop plugin (WooCommerce, the SEO plugin) on its product page; here — the object the articles tell about.', 'aeg-ai-entity-graph') . '</p></td></tr>';
 
-                echo '<tr><th><label for="thing_kind">' . esc_html__('Kind of object', 'aeg-for-wordpress') . '</label></th>';
+                echo '<tr><th><label for="thing_kind">' . esc_html__('Kind of object', 'aeg-ai-entity-graph') . '</label></th>';
                 echo '<td><select id="thing_kind" name="thing_kind">';
                 foreach (self::thingKindOptions() as $value => $label) {
                     echo '<option value="' . esc_attr($value) . '"' . selected($values['thing_kind'] ?? '', $value, false) . '>' . esc_html($label) . '</option>';
                 }
-                echo '<option value="' . esc_attr(self::ORG_KIND_OTHER) . '"' . selected($values['thing_kind'] ?? '', self::ORG_KIND_OTHER, false) . '>' . esc_html__('Other (own link)', 'aeg-for-wordpress') . '</option>';
+                echo '<option value="' . esc_attr(self::ORG_KIND_OTHER) . '"' . selected($values['thing_kind'] ?? '', self::ORG_KIND_OTHER, false) . '>' . esc_html__('Other (own link)', 'aeg-ai-entity-graph') . '</option>';
                 echo '</select>';
-                echo '<p class="description">' . esc_html__('What this object is, for search engines and AI (Wikidata class). The model itself (for example a tank model) goes to the links field above as its own Wikidata item.', 'aeg-for-wordpress') . '</p></td></tr>';
+                echo '<p class="description">' . esc_html__('What this object is, for search engines and AI (Wikidata class). The model itself (for example a tank model) goes to the links field above as its own Wikidata item.', 'aeg-ai-entity-graph') . '</p></td></tr>';
 
-                echo '<tr><th><label for="thing_kind_other">' . esc_html__('Own kind link', 'aeg-for-wordpress') . '</label></th>';
+                echo '<tr><th><label for="thing_kind_other">' . esc_html__('Own kind link', 'aeg-ai-entity-graph') . '</label></th>';
                 echo '<td><input type="url" id="thing_kind_other" name="thing_kind_other" class="regular-text" value="' . esc_attr($values['thing_kind_other'] ?? '') . '" />';
-                echo '<p class="description">' . esc_html__('Only for "Other (own link)": a link to the kind of object, for example a Wikidata class page (https://www.wikidata.org/wiki/Q…).', 'aeg-for-wordpress') . '</p></td></tr>';
+                echo '<p class="description">' . esc_html__('Only for "Other (own link)": a link to the kind of object, for example a Wikidata class page (https://www.wikidata.org/wiki/Q…).', 'aeg-ai-entity-graph') . '</p></td></tr>';
                 break;
 
             case 'DefinedTerm':
                 // alpha28 (AEO/GEO item 6): a term — a word or notion with a definition.
-                echo '<tr><th>' . esc_html__('Term or object?', 'aeg-for-wordpress') . '</th>';
-                echo '<td><p class="description">' . esc_html__('A term is a word, name, abbreviation or notion with a definition (knowledge graph, RAG, inflation). A concrete object, device or model goes to the tab "Things". The definition goes to the "Description" field: it is shown in the markup where the term is the main topic of the post and is never searched for in the text.', 'aeg-for-wordpress') . '</p></td></tr>';
+                echo '<tr><th>' . esc_html__('Term or object?', 'aeg-ai-entity-graph') . '</th>';
+                echo '<td><p class="description">' . esc_html__('A term is a word, name, abbreviation or notion with a definition (knowledge graph, RAG, inflation). A concrete object, device or model goes to the tab "Things". The definition goes to the "Description" field: it is shown in the markup where the term is the main topic of the post and is never searched for in the text.', 'aeg-ai-entity-graph') . '</p></td></tr>';
 
-                echo '<tr><th>' . esc_html__('Search in the text', 'aeg-for-wordpress') . '</th><td>';
-                echo '<label><input type="checkbox" id="term_exact" name="term_exact" value="1"' . checked('1', (string) ($values['term_exact'] ?? ''), false) . ' /> ' . esc_html__('Exact spelling only', 'aeg-for-wordpress') . '</label>';
-                echo '<p class="description">' . esc_html__('AEG finds a term in its case forms in any letter case ("knowledge graph" also in other grammatical cases); variants in capitals only (RAG, ООН) — in capitals only. Tick for an ambiguous short word ("Мир", "ОС"): then only the exact spelling with the same letter case is found.', 'aeg-for-wordpress') . '</p></td></tr>';
+                echo '<tr><th>' . esc_html__('Search in the text', 'aeg-ai-entity-graph') . '</th><td>';
+                echo '<label><input type="checkbox" id="term_exact" name="term_exact" value="1"' . checked('1', (string) ($values['term_exact'] ?? ''), false) . ' /> ' . esc_html__('Exact spelling only', 'aeg-ai-entity-graph') . '</label>';
+                echo '<p class="description">' . esc_html__('AEG finds a term in its case forms in any letter case ("knowledge graph" also in other grammatical cases); variants in capitals only (RAG, ООН) — in capitals only. Tick for an ambiguous short word ("Мир", "ОС"): then only the exact spelling with the same letter case is found.', 'aeg-ai-entity-graph') . '</p></td></tr>';
                 break;
 
             case 'Place':
-                echo '<tr><th><label for="place_kind">' . esc_html__('Place type', 'aeg-for-wordpress') . '</label></th>';
+                echo '<tr><th><label for="place_kind">' . esc_html__('Place type', 'aeg-ai-entity-graph') . '</label></th>';
                 echo '<td><select id="place_kind" name="place_kind">';
                 foreach (self::placeKindOptions() as $value => $label) {
                     echo '<option value="' . esc_attr($value) . '"' . selected($values['place_kind'], $value, false) . '>' . esc_html($label) . '</option>';
                 }
                 echo '</select></td></tr>';
 
-                echo '<tr><th><label for="iso_alpha2">' . esc_html__('Country code', 'aeg-for-wordpress') . '</label></th>';
+                echo '<tr><th><label for="iso_alpha2">' . esc_html__('Country code', 'aeg-ai-entity-graph') . '</label></th>';
                 echo '<td><input type="text" id="iso_alpha2" name="iso_alpha2" class="small-text" maxlength="2" list="aeg-country-codes" value="' . esc_attr($values['iso_alpha2']) . '" />';
                 echo '<datalist id="aeg-country-codes">';
                 foreach (self::countryOptions() as $code => $label) {
                     echo '<option value="' . esc_attr($code) . '">' . esc_html($label) . '</option>';
                 }
                 echo '</datalist>';
-                echo '<p class="description">' . esc_html__('Two letters: BY — Belarus, RU — Russia, UA — Ukraine. For a city or region: the country it belongs to.', 'aeg-for-wordpress') . '</p></td></tr>';
+                echo '<p class="description">' . esc_html__('Two letters: BY — Belarus, RU — Russia, UA — Ukraine. For a city or region: the country it belongs to.', 'aeg-ai-entity-graph') . '</p></td></tr>';
 
-                foreach (['latitude' => __('Latitude', 'aeg-for-wordpress'), 'longitude' => __('Longitude', 'aeg-for-wordpress')] as $key => $label) {
+                foreach (['latitude' => __('Latitude', 'aeg-ai-entity-graph'), 'longitude' => __('Longitude', 'aeg-ai-entity-graph')] as $key => $label) {
                     echo '<tr><th><label for="' . esc_attr($key) . '">' . esc_html($label) . '</label></th>';
                     echo '<td><input type="text" inputmode="decimal" id="' . esc_attr($key) . '" name="' . esc_attr($key) . '" class="regular-text" value="' . esc_attr($values[$key]) . '" />';
                     if ('latitude' === $key) {
-                        echo '<p class="description">' . esc_html__('For example 53.9045 and 27.5615 — copy them from Yandex Maps or Google Maps.', 'aeg-for-wordpress') . '</p>';
+                        echo '<p class="description">' . esc_html__('For example 53.9045 and 27.5615 — copy them from Yandex Maps or Google Maps.', 'aeg-ai-entity-graph') . '</p>';
                     }
                     echo '</td></tr>';
                 }

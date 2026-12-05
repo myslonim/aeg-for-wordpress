@@ -106,7 +106,7 @@ final class SchemaValidator
 			$result->add(
 				'AEG-SCHEMA-001',
 				RuleRegistry::severityOrFail('AEG-SCHEMA-001'),
-				__('SchemaDocument is empty or @context mismatch', 'aeg-for-wordpress')
+				__('SchemaDocument is empty or @context mismatch', 'aeg-ai-entity-graph')
 			);
 		}
 
@@ -122,7 +122,7 @@ final class SchemaValidator
 			$result->add(
 				'AEG-SCHEMA-002',
 				RuleRegistry::severityOrFail('AEG-SCHEMA-002'),
-				__('No SchemaNode with @type found', 'aeg-for-wordpress')
+				__('No SchemaNode with @type found', 'aeg-ai-entity-graph')
 			);
 		}
 
@@ -136,7 +136,7 @@ final class SchemaValidator
 				$result->add(
 					'AEG-SCHEMA-003',
 					RuleRegistry::severityOrFail('AEG-SCHEMA-003'),
-					sprintf(/* translators: %s: node @id. */ __('Duplicate @id: %s', 'aeg-for-wordpress'), $node->id),
+					sprintf(/* translators: %s: node @id. */ __('Duplicate @id: %s', 'aeg-ai-entity-graph'), $node->id),
 					[ 'id' => $node->id ]
 				);
 			} else {
@@ -158,14 +158,14 @@ final class SchemaValidator
 						$result->add(
 							'AEG-SCHEMA-004',
 							RuleRegistry::severityOrFail('AEG-SCHEMA-004'),
-							sprintf(/* translators: first %s: property name, second %s: referenced @id. */ __('Dangling reference: %s → %s', 'aeg-for-wordpress'), $property, $refId),
+							sprintf(/* translators: first %s: property name, second %s: referenced @id. */ __('Dangling reference: %1$s → %2$s', 'aeg-ai-entity-graph'), $property, $refId),
 							[ 'property' => $property, 'id' => $refId ]
 						);
 						if ('mainEntity' === $property) {
 							$result->add(
 								'AEG-SCHEMA-007',
 								RuleRegistry::severityOrFail('AEG-SCHEMA-007'),
-								sprintf(/* translators: %s: referenced @id. */ __('mainEntity target missing in nodes: %s', 'aeg-for-wordpress'), $refId),
+								sprintf(/* translators: %s: referenced @id. */ __('mainEntity target missing in nodes: %s', 'aeg-ai-entity-graph'), $refId),
 								[ 'id' => $refId ]
 							);
 						}
@@ -178,7 +178,7 @@ final class SchemaValidator
 							$result->add(
 								'AEG-SCHEMA-010',
 								RuleRegistry::severityOrFail('AEG-SCHEMA-010'),
-								sprintf(/* translators: first %s: property name, second %s: @id. */ __('Duplicate @id in %s: %s', 'aeg-for-wordpress'), $property, $refId),
+								sprintf(/* translators: first %s: property name, second %s: @id. */ __('Duplicate @id in %1$s: %2$s', 'aeg-ai-entity-graph'), $property, $refId),
 								[ 'property' => $property, 'id' => $refId ]
 							);
 						}
@@ -198,7 +198,7 @@ final class SchemaValidator
 						$result->add(
 							'AEG-SCHEMA-004',
 							RuleRegistry::severityOrFail('AEG-SCHEMA-004'),
-							sprintf(/* translators: %s: referenced @id. */ __('Dangling reference: breadcrumb.itemListElement.item → %s', 'aeg-for-wordpress'), $item->item->id),
+							sprintf(/* translators: %s: referenced @id. */ __('Dangling reference: breadcrumb.itemListElement.item → %s', 'aeg-ai-entity-graph'), $item->item->id),
 							[ 'id' => $item->item->id ]
 						);
 					}
@@ -213,7 +213,7 @@ final class SchemaValidator
 						$result->add(
 							'AEG-SCHEMA-005',
 							RuleRegistry::severityOrFail('AEG-SCHEMA-005'),
-							sprintf(/* translators: %s: URL or value type. */ __('Invalid sameAs URL: %s', 'aeg-for-wordpress'), is_string($url) ? $url : gettype($url)),
+							sprintf(/* translators: %s: URL or value type. */ __('Invalid sameAs URL: %s', 'aeg-ai-entity-graph'), is_string($url) ? $url : gettype($url)),
 							[ 'node_id' => (string) $node->id ]
 						);
 					}
@@ -238,7 +238,7 @@ final class SchemaValidator
 			$result->add(
 				'AEG-SCHEMA-008',
 				RuleRegistry::severityOrFail('AEG-SCHEMA-008'),
-				__('Article node missing in document', 'aeg-for-wordpress')
+				__('Article node missing in document', 'aeg-ai-entity-graph')
 			);
 		}
 		foreach ($articles as $article) {
@@ -255,7 +255,7 @@ final class SchemaValidator
 				$result->add(
 					'AEG-SCHEMA-008',
 					RuleRegistry::severityOrFail('AEG-SCHEMA-008'),
-					sprintf(/* translators: %s: list of missing fields. */ __('Article missing blocking fields: %s', 'aeg-for-wordpress'), implode(', ', $missing)),
+					sprintf(/* translators: %s: list of missing fields. */ __('Article missing blocking fields: %s', 'aeg-ai-entity-graph'), implode(', ', $missing)),
 					[ 'missing' => $missing ]
 				);
 			}
@@ -269,7 +269,7 @@ final class SchemaValidator
 				$result->add(
 					'AEG-SCHEMA-009',
 					RuleRegistry::severityOrFail('AEG-SCHEMA-009'),
-					sprintf(/* translators: %s: list of missing fields. */ __('Article missing recommended fields: %s', 'aeg-for-wordpress'), implode(', ', $recMissing)),
+					sprintf(/* translators: %s: list of missing fields. */ __('Article missing recommended fields: %s', 'aeg-ai-entity-graph'), implode(', ', $recMissing)),
 					[ 'missing' => $recMissing ]
 				);
 			}
@@ -293,7 +293,7 @@ final class SchemaValidator
 			$result->add(
 				'AEG-SCHEMA-011',
 				RuleRegistry::severityOrFail('AEG-SCHEMA-011'),
-				__('about is empty while entity nodes exist (default mentions)', 'aeg-for-wordpress')
+				__('about is empty while entity nodes exist (default mentions)', 'aeg-ai-entity-graph')
 			);
 		}
 
@@ -316,7 +316,7 @@ final class SchemaValidator
 						$result->add(
 							'AEG-SCHEMA-013',
 							RuleRegistry::severityOrFail('AEG-SCHEMA-013'),
-							sprintf(/* translators: %s: node @id. */ __('Unpublishable entity node in SchemaDocument: %s', 'aeg-for-wordpress'), $node->id),
+							sprintf(/* translators: %s: node @id. */ __('Unpublishable entity node in SchemaDocument: %s', 'aeg-ai-entity-graph'), $node->id),
 							[ 'id' => $node->id, 'status' => (string) $status ]
 						);
 					}

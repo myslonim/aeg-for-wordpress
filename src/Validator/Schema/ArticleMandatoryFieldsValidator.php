@@ -46,7 +46,7 @@ final class ArticleMandatoryFieldsValidator implements ValidatorInterface
             return [
                 'result'   => 'NOT_APPLICABLE',
                 'target'   => 'json-ld',
-                'evidence' => __('rendered HTML not available', 'aeg-for-wordpress'),
+                'evidence' => __('rendered HTML not available', 'aeg-ai-entity-graph'),
             ];
         }
 
@@ -59,7 +59,7 @@ final class ArticleMandatoryFieldsValidator implements ValidatorInterface
             return [
                 'result'   => 'NOT_APPLICABLE',
                 'target'   => 'json-ld',
-                'evidence' => __('no Article/NewsArticle nodes found in JSON-LD', 'aeg-for-wordpress'),
+                'evidence' => __('no Article/NewsArticle nodes found in JSON-LD', 'aeg-ai-entity-graph'),
             ];
         }
 
@@ -79,7 +79,7 @@ final class ArticleMandatoryFieldsValidator implements ValidatorInterface
                     'result'   => 'FAIL',
                     'target'   => 'json-ld',
                     'evidence' => sprintf(
-                        /* translators: %d: node number, %s: list of missing fields. */ __('Article #%d missing mandatory fields: %s', 'aeg-for-wordpress'),
+                        /* translators: %d: node number, %s: list of missing fields. */ __('Article #%1$d missing mandatory fields: %2$s', 'aeg-ai-entity-graph'),
                         $index,
                         implode(', ', $missing)
                     ),
@@ -90,7 +90,7 @@ final class ArticleMandatoryFieldsValidator implements ValidatorInterface
         return [
             'result'   => 'PASS',
             'target'   => 'json-ld',
-            'evidence' => sprintf(/* translators: %d: number of Article nodes. */ __('all Article nodes contain mandatory fields (%d node(s))', 'aeg-for-wordpress'), count($articles)),
+            'evidence' => sprintf(/* translators: %d: number of Article nodes. */ __('all Article nodes contain mandatory fields (%d node(s))', 'aeg-ai-entity-graph'), count($articles)),
         ];
     }
 }

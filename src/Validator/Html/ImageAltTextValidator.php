@@ -63,7 +63,7 @@ final class ImageAltTextValidator implements ValidatorInterface
             return [
                 'result'   => 'NOT_APPLICABLE',
                 'target'   => 'html',
-                'evidence' => __('rendered HTML not available', 'aeg-for-wordpress'),
+                'evidence' => __('rendered HTML not available', 'aeg-ai-entity-graph'),
             ];
         }
 
@@ -106,7 +106,7 @@ final class ImageAltTextValidator implements ValidatorInterface
             return [
                 'result'   => 'NOT_APPLICABLE',
                 'target'   => 'html',
-                'evidence' => __('no significant images (featured image or images in post content) found', 'aeg-for-wordpress'),
+                'evidence' => __('no significant images (featured image or images in post content) found', 'aeg-ai-entity-graph'),
             ];
         }
 
@@ -126,7 +126,7 @@ final class ImageAltTextValidator implements ValidatorInterface
                 'result'   => 'PASS',
                 'target'   => 'html',
                 'evidence' => sprintf(
-                    /* translators: %d: number of significant images. */ __('all %d significant image(s) have non-empty alt attribute', 'aeg-for-wordpress'),
+                    /* translators: %d: number of significant images. */ __('all %d significant image(s) have non-empty alt attribute', 'aeg-ai-entity-graph'),
                     count($significantImages)
                 ),
             ];
@@ -136,7 +136,7 @@ final class ImageAltTextValidator implements ValidatorInterface
             'result'   => 'FAIL',
             'target'   => 'html',
             'evidence' => sprintf(
-                /* translators: %d: number of images, %s: list of image files. */ __('%d significant image(s) have empty or missing alt attribute: %s', 'aeg-for-wordpress'),
+                /* translators: %d: number of images, %s: list of image files. */ __('%1$d significant image(s) have empty or missing alt attribute: %2$s', 'aeg-ai-entity-graph'),
                 count($imagesWithoutAlt),
                 implode(', ', $imagesWithoutAlt)
             ),

@@ -127,7 +127,7 @@ class Activator
         if (version_compare($wp_version, '6.8', '<')) {
             deactivate_plugins(plugin_basename(AEG_PLUGIN_FILE));
             wp_die(
-                'AEG requires WordPress 6.8 or higher. Current version: ' . $wp_version,
+                'AEG requires WordPress 6.8 or higher. Current version: ' . esc_html($wp_version),
                 'AEG Activation Error',
                 ['back_link' => true]
             );

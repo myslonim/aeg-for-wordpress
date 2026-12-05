@@ -59,11 +59,11 @@ final class SingleH1Strategy extends AssistedStrategy
         $postId = (int) ($context['post_id'] ?? 0);
         $post   = $postId > 0 ? get_post($postId) : null;
         if (null === $post) {
-            return '<em class="aeg-repair-noop">' . esc_html__('Preview unavailable: post not found.', 'aeg-for-wordpress') . '</em>';
+            return '<em class="aeg-repair-noop">' . esc_html__('Preview unavailable: post not found.', 'aeg-ai-entity-graph') . '</em>';
         }
 
         if (! self::revisionsEnabled($post)) {
-            return '<em class="aeg-repair-noop">' . esc_html__('Rollback safety missing: enable WP_POST_REVISIONS to allow this repair.', 'aeg-for-wordpress') . '</em>';
+            return '<em class="aeg-repair-noop">' . esc_html__('Rollback safety missing: enable WP_POST_REVISIONS to allow this repair.', 'aeg-ai-entity-graph') . '</em>';
         }
 
         $contentCount = self::countH1((string) $post->post_content);
@@ -73,17 +73,17 @@ final class SingleH1Strategy extends AssistedStrategy
 
         if ($changes <= 0) {
             if (null !== $pageCount && $pageCount > 1 && 0 === $contentCount) {
-                return '<em class="aeg-repair-noop">' . esc_html__('The post text has no H1: the extra H1 headings come from the theme or a block outside the text. Fix them in the theme.', 'aeg-for-wordpress') . '</em>';
+                return '<em class="aeg-repair-noop">' . esc_html__('The post text has no H1: the extra H1 headings come from the theme or a block outside the text. Fix them in the theme.', 'aeg-ai-entity-graph') . '</em>';
             }
 
-            return '<em class="aeg-repair-noop">' . esc_html__('No repair needed: 0 or 1 H1 found.', 'aeg-for-wordpress') . '</em>';
+            return '<em class="aeg-repair-noop">' . esc_html__('No repair needed: 0 or 1 H1 found.', 'aeg-ai-entity-graph') . '</em>';
         }
 
         $preview = '';
         if (0 === $keep) {
-            $preview .= '<p>' . esc_html__('The theme already shows the post title as H1, so every H1 in the post text becomes H2.', 'aeg-for-wordpress') . '</p>';
+            $preview .= '<p>' . esc_html__('The theme already shows the post title as H1, so every H1 in the post text becomes H2.', 'aeg-ai-entity-graph') . '</p>';
         }
-        $preview .= '<p>' . esc_html(sprintf(/* translators: %d: number of H1 headings in the post. */ __('Found %d H1 headings. Proposed changes:', 'aeg-for-wordpress'), $contentCount)) . '</p><ul>';
+        $preview .= '<p>' . esc_html(sprintf(/* translators: %d: number of H1 headings in the post. */ __('Found %d H1 headings. Proposed changes:', 'aeg-ai-entity-graph'), $contentCount)) . '</p><ul>';
         for ($i = $keep; $i < $contentCount; $i++) {
             $preview .= '<li>H1 #' . ($i + 1) . ' → H2</li>';
         }
@@ -97,7 +97,7 @@ final class SingleH1Strategy extends AssistedStrategy
         $postId = (int) $instruction->postId;
         $post = get_post($postId);
         if (null === $post) {
-            throw new \RuntimeException('Post not found: ' . $postId);
+            throw new \RuntimeException('Post not found: ' . $postId); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- internal message, never echoed raw: shown only through esc_html() in the admin screens and the log.
         }
         if (! self::revisionsEnabled($post)) {
             throw new \RuntimeException('Revisions are disabled: the repair could not be rolled back.');
@@ -151,7 +151,7 @@ final class SingleH1Strategy extends AssistedStrategy
         ], true);
 
         if (is_wp_error($result)) {
-            throw new \RuntimeException('wp_update_post failed: ' . $result->get_error_message());
+            throw new \RuntimeException('wp_update_post failed: ' . $result->get_error_message()); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- internal message, never echoed raw: shown only through esc_html() in the admin screens and the log.
         }
 
         Logger::info(

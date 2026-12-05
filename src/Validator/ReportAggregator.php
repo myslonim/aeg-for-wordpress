@@ -60,7 +60,7 @@ final class ReportAggregator
 
 		$graph = self::loadGraph($postId);
 		if (null === $graph) {
-			$report->add(self::meta(sprintf(/* translators: %d: post ID. */ __('Publication Graph unavailable for post %d', 'aeg-for-wordpress'), $postId)));
+			$report->add(self::meta(sprintf(/* translators: %d: post ID. */ __('Publication Graph unavailable for post %d', 'aeg-ai-entity-graph'), $postId)));
 			return $report;
 		}
 
@@ -198,7 +198,7 @@ final class ReportAggregator
 		$composer = '\AEG\Schema\SchemaDocumentComposer';
 
 		if (! class_exists($composer) || ! method_exists($composer, 'compose')) {
-			$report->add(self::meta(__('schema leg skipped: SchemaDocumentComposer contract not available', 'aeg-for-wordpress')));
+			$report->add(self::meta(__('schema leg skipped: SchemaDocumentComposer contract not available', 'aeg-ai-entity-graph')));
 			return;
 		}
 
@@ -212,12 +212,12 @@ final class ReportAggregator
 
 			$document = (new $composer())->compose($graph, $context);
 		} catch (\Throwable $e) {
-			$report->add(self::meta(sprintf(/* translators: %s: error message. */ __('schema leg failed: %s', 'aeg-for-wordpress'), $e->getMessage())));
+			$report->add(self::meta(sprintf(/* translators: %s: error message. */ __('schema leg failed: %s', 'aeg-ai-entity-graph'), $e->getMessage())));
 			return;
 		}
 
 		if (! $document instanceof SchemaDocument) {
-			$report->add(self::meta(__('schema leg skipped: composer returned non-SchemaDocument', 'aeg-for-wordpress')));
+			$report->add(self::meta(__('schema leg skipped: composer returned non-SchemaDocument', 'aeg-ai-entity-graph')));
 			return;
 		}
 

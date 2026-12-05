@@ -85,7 +85,7 @@ final class ManualMarkupValidator implements ValidatorInterface
 	{
 		$html = (string) ($asset['html'] ?? '');
 		if ($html === '') {
-			return self::result('NOT_APPLICABLE', __('rendered HTML not available', 'aeg-for-wordpress'));
+			return self::result('NOT_APPLICABLE', __('rendered HTML not available', 'aeg-ai-entity-graph'));
 		}
 
 		$blocks = self::blocks($html);
@@ -94,7 +94,7 @@ final class ManualMarkupValidator implements ValidatorInterface
 
 		$aegIndex = self::aegBlockIndex($blocks, $postId, $url);
 		if (null === $aegIndex) {
-			return self::result('NOT_APPLICABLE', __('AEG article / page node not found in JSON-LD', 'aeg-for-wordpress'));
+			return self::result('NOT_APPLICABLE', __('AEG article / page node not found in JSON-LD', 'aeg-ai-entity-graph'));
 		}
 
 		$aegNodes   = JsonLdExtractor::flattenNodes([ $blocks[ $aegIndex ]['data'] ]);
@@ -130,15 +130,15 @@ final class ManualMarkupValidator implements ValidatorInterface
 				$name  = self::label($node);
 
 				if (array_intersect($types, self::ARTICLE_TYPES) !== []) {
-					$remove[] = sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('%s (article — AEG gives it)', 'aeg-for-wordpress'), $label);
+					$remove[] = sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('%s (article — AEG gives it)', 'aeg-ai-entity-graph'), $label);
 				} elseif (array_intersect($types, self::PAGE_TYPES) !== []) {
-					$remove[] = sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('%s (page / site — AEG and the SEO plugin give them)', 'aeg-for-wordpress'), $label);
+					$remove[] = sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('%s (page / site — AEG and the SEO plugin give them)', 'aeg-ai-entity-graph'), $label);
 				} elseif (in_array('FAQPage', $types, true)) {
 					$count = self::questionCount($node);
 					if ($aegFaq) {
-						$remove[] = sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('FAQPage, questions: %d (AEG gives the FAQ)', 'aeg-for-wordpress'), $count);
+						$remove[] = sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('FAQPage, questions: %d (AEG gives the FAQ)', 'aeg-ai-entity-graph'), $count);
 					} else {
-						$faqEmpty[] = sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('FAQPage, questions: %d', 'aeg-for-wordpress'), $count);
+						$faqEmpty[] = sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('FAQPage, questions: %d', 'aeg-ai-entity-graph'), $count);
 					}
 				} elseif (array_intersect($types, self::ENTITY_TYPES) !== []) {
 					$match = self::matching(self::keys($node), $aegEntities);
@@ -148,8 +148,8 @@ final class ManualMarkupValidator implements ValidatorInterface
 						// Data only the manual node has: compare before removing it.
 						$extra = array_values(array_diff(array_keys($node), array_keys($match), [ '@context' ]));
 						$remove[] = $extra === []
-							? sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('%s «%s» (AEG has it)', 'aeg-for-wordpress'), $label, $name)
-							: sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('%s «%s» (AEG has it; only in the manual node: %s)', 'aeg-for-wordpress'), $label, $name, implode(', ', array_slice($extra, 0, 6)) . (count($extra) > 6 ? '…' : ''));
+							? sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('%1$s «%2$s» (AEG has it)', 'aeg-ai-entity-graph'), $label, $name)
+							: sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('%1$s «%2$s» (AEG has it; only in the manual node: %3$s)', 'aeg-ai-entity-graph'), $label, $name, implode(', ', array_slice($extra, 0, 6)) . (count($extra) > 6 ? '…' : ''));
 					}
 				} else {
 					$other[ $label ] = ($other[ $label ] ?? 0) + 1;
@@ -158,7 +158,7 @@ final class ManualMarkupValidator implements ValidatorInterface
 		}
 
 		if (0 === $manual) {
-			return self::result('PASS', __('No manual markup on the page', 'aeg-for-wordpress'));
+			return self::result('PASS', __('No manual markup on the page', 'aeg-ai-entity-graph'));
 		}
 
 		$otherList = [];
@@ -169,25 +169,25 @@ final class ManualMarkupValidator implements ValidatorInterface
 		if ($remove === [] && $add === [] && $faqEmpty === []) {
 			return self::result(
 				'PASS',
-				__('Manual markup — only what AEG does not do (fine-tuning): ', 'aeg-for-wordpress') . ($otherList !== [] ? implode(', ', $otherList) : __('no nodes', 'aeg-for-wordpress'))
+				__('Manual markup — only what AEG does not do (fine-tuning): ', 'aeg-ai-entity-graph') . ($otherList !== [] ? implode(', ', $otherList) : __('no nodes', 'aeg-ai-entity-graph'))
 			);
 		}
 
 		$parts = [];
 		if ($remove !== []) {
-			$parts[] = __('can be removed — ', 'aeg-for-wordpress') . self::listed($remove);
+			$parts[] = __('can be removed — ', 'aeg-ai-entity-graph') . self::listed($remove);
 		}
 		if ($add !== []) {
-			$parts[] = __('AEG did not find on this post (add to the AEG Site Dictionary or to the spelling variants of a Dictionary entry, then remove from the manual markup) — ', 'aeg-for-wordpress') . self::listed($add);
+			$parts[] = __('AEG did not find on this post (add to the AEG Site Dictionary or to the spelling variants of a Dictionary entry, then remove from the manual markup) — ', 'aeg-ai-entity-graph') . self::listed($add);
 		}
 		if ($faqEmpty !== []) {
-			$parts[] = __('FAQ that AEG did not find on the page (format the questions as a block headed “Frequently asked questions” with the questions in h3; if the page has no questions, remove the markup) — ', 'aeg-for-wordpress') . self::listed($faqEmpty);
+			$parts[] = __('FAQ that AEG did not find on the page (format the questions as a block headed “Frequently asked questions” with the questions in h3; if the page has no questions, remove the markup) — ', 'aeg-ai-entity-graph') . self::listed($faqEmpty);
 		}
 		if ($otherList !== []) {
-			$parts[] = __('AEG does not do this (keep as fine-tuning) — ', 'aeg-for-wordpress') . self::listed($otherList);
+			$parts[] = __('AEG does not do this (keep as fine-tuning) — ', 'aeg-ai-entity-graph') . self::listed($otherList);
 		}
 
-		return self::result('FAIL', __('Manual markup: ', 'aeg-for-wordpress') . implode('; ', $parts));
+		return self::result('FAIL', __('Manual markup: ', 'aeg-ai-entity-graph') . implode('; ', $parts));
 	}
 
 	/**
@@ -344,7 +344,7 @@ final class ManualMarkupValidator implements ValidatorInterface
 	 */
 	private static function nameKey(string $name): string
 	{
-		$name  = mb_strtolower(strip_tags(html_entity_decode($name, ENT_QUOTES | ENT_HTML5, 'UTF-8')), 'UTF-8');
+		$name  = mb_strtolower(wp_strip_all_tags(html_entity_decode($name, ENT_QUOTES | ENT_HTML5, 'UTF-8')), 'UTF-8');
 		$name  = str_replace('ё', 'е', $name);
 		$name  = (string) preg_replace('/[^\p{L}\p{N}]+/u', ' ', $name);
 		$words = array_filter(explode(' ', trim($name)), static fn (string $word): bool => $word !== '');
@@ -363,7 +363,7 @@ final class ManualMarkupValidator implements ValidatorInterface
 	{
 		foreach ([ 'name', 'headline', '@id' ] as $property) {
 			if (isset($node[ $property ]) && is_string($node[ $property ]) && trim($node[ $property ]) !== '') {
-				$text = trim(strip_tags($node[ $property ]));
+				$text = trim(wp_strip_all_tags($node[ $property ]));
 				return mb_strlen($text, 'UTF-8') > 60 ? mb_substr($text, 0, 60, 'UTF-8') . '…' : $text;
 			}
 		}
@@ -398,7 +398,7 @@ final class ManualMarkupValidator implements ValidatorInterface
 		$items = array_values(array_unique($items));
 		$shown = array_slice($items, 0, self::LIST_MAX);
 		$rest  = count($items) - count($shown);
-		return implode(', ', $shown) . ($rest > 0 ? sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __(' and %d more', 'aeg-for-wordpress'), $rest) : '');
+		return implode(', ', $shown) . ($rest > 0 ? sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __(' and %d more', 'aeg-ai-entity-graph'), $rest) : '');
 	}
 
 	/**

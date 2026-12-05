@@ -84,7 +84,7 @@ final class GraphValidator
 			if ($count > 1) {
 				$issues[] = $this->issue(
 					'AEG-GRAPH-007',
-					sprintf(/* translators: %s: node ID, %d: number of occurrences. */ __('Duplicate node_id "%s" (%d occurrences).', 'aeg-for-wordpress'), $nodeId, $count),
+					sprintf(/* translators: %s: node ID, %d: number of occurrences. */ __('Duplicate node_id "%1$s" (%2$d occurrences).', 'aeg-ai-entity-graph'), $nodeId, $count),
 					$nodeId
 				);
 			}
@@ -95,7 +95,7 @@ final class GraphValidator
 		if (!isset($nodeIdCounts[$articleId])) {
 			$issues[] = $this->issue(
 				'AEG-GRAPH-009',
-				sprintf(/* translators: %s: node ID. */ __('Missing Article system node "%s".', 'aeg-for-wordpress'), $articleId),
+				sprintf(/* translators: %s: node ID. */ __('Missing Article system node "%s".', 'aeg-ai-entity-graph'), $articleId),
 				$articleId
 			);
 		}
@@ -109,14 +109,14 @@ final class GraphValidator
 			if (!isset($nodeIdCounts[$edge->source_id])) {
 				$issues[] = $this->issue(
 					'AEG-GRAPH-001',
-					sprintf(/* translators: %d: edge number, %s: node ID. */ __('Edge #%d source "%s" not present in nodes.', 'aeg-for-wordpress'), $index, $edge->source_id),
+					sprintf(/* translators: %d: edge number, %s: node ID. */ __('Edge #%1$d source "%2$s" not present in nodes.', 'aeg-ai-entity-graph'), $index, $edge->source_id),
 					$edge->source_id
 				);
 			}
 			if (!isset($nodeIdCounts[$edge->target_id])) {
 				$issues[] = $this->issue(
 					'AEG-GRAPH-001',
-					sprintf(/* translators: %d: edge number, %s: node ID. */ __('Edge #%d target "%s" not present in nodes.', 'aeg-for-wordpress'), $index, $edge->target_id),
+					sprintf(/* translators: %d: edge number, %s: node ID. */ __('Edge #%1$d target "%2$s" not present in nodes.', 'aeg-ai-entity-graph'), $index, $edge->target_id),
 					$edge->target_id
 				);
 			}
@@ -131,7 +131,7 @@ final class GraphValidator
 			if ($count > 1) {
 				$issues[] = $this->issue(
 					'AEG-GRAPH-008',
-					sprintf(/* translators: %s: edge key, %d: number of occurrences. */ __('Duplicate edge "%s" (%d occurrences).', 'aeg-for-wordpress'), $key, $count),
+					sprintf(/* translators: %s: edge key, %d: number of occurrences. */ __('Duplicate edge "%1$s" (%2$d occurrences).', 'aeg-ai-entity-graph'), $key, $count),
 					$key
 				);
 			}
@@ -146,7 +146,7 @@ final class GraphValidator
 			) {
 				$issues[] = $this->issue(
 					'AEG-GRAPH-002',
-					sprintf(/* translators: %s: node ID. */ __('Node "%s" has no edges.', 'aeg-for-wordpress'), $node->node_id),
+					sprintf(/* translators: %s: node ID. */ __('Node "%s" has no edges.', 'aeg-ai-entity-graph'), $node->node_id),
 					$node->node_id
 				);
 			}
@@ -158,7 +158,7 @@ final class GraphValidator
 			) {
 				$issues[] = $this->issue(
 					'AEG-GRAPH-003',
-					sprintf(/* translators: first %s: node ID, second %s: entity status code. */ __('Entity node "%s" carries excluded status "%s".', 'aeg-for-wordpress'), $node->node_id, (string) $node->status),
+					sprintf(/* translators: first %s: node ID, second %s: entity status code. */ __('Entity node "%1$s" carries excluded status "%2$s".', 'aeg-ai-entity-graph'), $node->node_id, (string) $node->status),
 					$node->node_id
 				);
 			}
@@ -169,7 +169,7 @@ final class GraphValidator
 			) {
 				$issues[] = $this->issue(
 					'AEG-GRAPH-006',
-					sprintf(/* translators: first %s: node ID, second %s: type, third %s: category. */ __('Node "%s" type "%s" not consistent with category "%s".', 'aeg-for-wordpress'), $node->node_id, $node->type, $node->category),
+					sprintf(/* translators: first %s: node ID, second %s: type, third %s: category. */ __('Node "%1$s" type "%2$s" not consistent with category "%3$s".', 'aeg-ai-entity-graph'), $node->node_id, $node->type, $node->category),
 					$node->node_id
 				);
 			}
@@ -178,13 +178,13 @@ final class GraphValidator
 			if ('' === trim($node->provenance->source)) {
 				$issues[] = $this->issue(
 					'AEG-GRAPH-004',
-					sprintf(/* translators: %s: node ID. */ __('Node "%s" provenance source is empty.', 'aeg-for-wordpress'), $node->node_id),
+					sprintf(/* translators: %s: node ID. */ __('Node "%s" provenance source is empty.', 'aeg-ai-entity-graph'), $node->node_id),
 					$node->node_id
 				);
 			} elseif ('detected' === $node->provenance->source) {
 				$issues[] = $this->issue(
 					'AEG-GRAPH-005',
-					sprintf(/* translators: %s: node ID. */ __('Node "%s" provenance source is generic "detected".', 'aeg-for-wordpress'), $node->node_id),
+					sprintf(/* translators: %s: node ID. */ __('Node "%s" provenance source is generic "detected".', 'aeg-ai-entity-graph'), $node->node_id),
 					$node->node_id
 				);
 			}
@@ -196,7 +196,7 @@ final class GraphValidator
 			if (!EdgeType::isValid($edge->type)) {
 				$issues[] = $this->issue(
 					'AEG-GRAPH-006',
-					sprintf(/* translators: %d: edge number, %s: edge type. */ __('Edge #%d type "%s" not in controlled dictionary.', 'aeg-for-wordpress'), $index, $edge->type),
+					sprintf(/* translators: %d: edge number, %s: edge type. */ __('Edge #%1$d type "%2$s" not in controlled dictionary.', 'aeg-ai-entity-graph'), $index, $edge->type),
 					$edge->type
 				);
 			}
@@ -205,13 +205,13 @@ final class GraphValidator
 			if ('' === trim($edge->provenance->source)) {
 				$issues[] = $this->issue(
 					'AEG-GRAPH-004',
-					sprintf(/* translators: %d: edge number. */ __('Edge #%d provenance source is empty.', 'aeg-for-wordpress'), $index),
+					sprintf(/* translators: %d: edge number. */ __('Edge #%d provenance source is empty.', 'aeg-ai-entity-graph'), $index),
 					$edge->type
 				);
 			} elseif ('detected' === $edge->provenance->source) {
 				$issues[] = $this->issue(
 					'AEG-GRAPH-005',
-					sprintf(/* translators: %d: edge number. */ __('Edge #%d provenance source is generic "detected".', 'aeg-for-wordpress'), $index),
+					sprintf(/* translators: %d: edge number. */ __('Edge #%d provenance source is generic "detected".', 'aeg-ai-entity-graph'), $index),
 					$edge->type
 				);
 			}

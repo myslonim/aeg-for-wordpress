@@ -59,7 +59,7 @@ final class LeadPlacementValidator implements ValidatorInterface
 			return [
 				'result'   => 'NOT_APPLICABLE',
 				'target'   => 'content',
-				'evidence' => __('no lead section in the post content', 'aeg-for-wordpress'),
+				'evidence' => __('no lead section in the post content', 'aeg-ai-entity-graph'),
 			];
 		}
 
@@ -67,7 +67,7 @@ final class LeadPlacementValidator implements ValidatorInterface
 			return [
 				'result'   => 'FAIL',
 				'target'   => 'content',
-				'evidence' => sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('Several lead sections (%d) — one is needed (section order: %s)', 'aeg-for-wordpress'), $leads, implode(', ', $sections)),
+				'evidence' => sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('Several lead sections (%1$d) — one is needed (section order: %2$s)', 'aeg-ai-entity-graph'), $leads, implode(', ', $sections)),
 			];
 		}
 
@@ -75,14 +75,14 @@ final class LeadPlacementValidator implements ValidatorInterface
 			return [
 				'result'   => 'FAIL',
 				'target'   => 'content',
-				'evidence' => sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('The lead section is not the first one (section order: %s) — move it to the beginning', 'aeg-for-wordpress'), implode(', ', $sections)),
+				'evidence' => sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('The lead section is not the first one (section order: %s) — move it to the beginning', 'aeg-ai-entity-graph'), implode(', ', $sections)),
 			];
 		}
 
 		return [
 			'result'   => 'PASS',
 			'target'   => 'content',
-			'evidence' => sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('One lead section opens the post (section order: %s)', 'aeg-for-wordpress'), implode(', ', $sections)),
+			'evidence' => sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('One lead section opens the post (section order: %s)', 'aeg-ai-entity-graph'), implode(', ', $sections)),
 		];
 	}
 }

@@ -47,7 +47,7 @@ final class HeadingHierarchyValidator implements ValidatorInterface
             return [
                 'result'   => 'NOT_APPLICABLE',
                 'target'   => 'html',
-                'evidence' => __('empty post_content', 'aeg-for-wordpress'),
+                'evidence' => __('empty post_content', 'aeg-ai-entity-graph'),
             ];
         }
 
@@ -57,7 +57,7 @@ final class HeadingHierarchyValidator implements ValidatorInterface
             return [
                 'result'   => 'PASS',
                 'target'   => 'html',
-                'evidence' => __('no headings in post_content (hierarchy vacuously valid)', 'aeg-for-wordpress'),
+                'evidence' => __('no headings in post_content (hierarchy vacuously valid)', 'aeg-ai-entity-graph'),
             ];
         }
 
@@ -69,7 +69,7 @@ final class HeadingHierarchyValidator implements ValidatorInterface
             return [
                 'result'   => 'FAIL',
                 'target'   => 'html',
-                'evidence' => sprintf(/* translators: %d: heading level. */ __('first heading in content is h%d (expected h2)', 'aeg-for-wordpress'), $firstLevel),
+                'evidence' => sprintf(/* translators: %d: heading level. */ __('first heading in content is h%d (expected h2)', 'aeg-ai-entity-graph'), $firstLevel),
             ];
         }
 
@@ -80,7 +80,7 @@ final class HeadingHierarchyValidator implements ValidatorInterface
                 return [
                     'result'   => 'FAIL',
                     'target'   => 'html',
-                    'evidence' => sprintf(/* translators: first %d: previous heading level, second %d: next heading level. */ __('heading level skipped in content: h%d followed by h%d', 'aeg-for-wordpress'), $previous, $level),
+                    'evidence' => sprintf(/* translators: first %d: previous heading level, second %d: next heading level. */ __('heading level skipped in content: h%1$d followed by h%2$d', 'aeg-ai-entity-graph'), $previous, $level),
                 ];
             }
             $previous = $level;
@@ -89,7 +89,7 @@ final class HeadingHierarchyValidator implements ValidatorInterface
         return [
             'result'   => 'PASS',
             'target'   => 'html',
-            'evidence' => sprintf(/* translators: %d: number of headings in the post content. */ __('heading hierarchy valid across %d content headings', 'aeg-for-wordpress'), $count),
+            'evidence' => sprintf(/* translators: %d: number of headings in the post content. */ __('heading hierarchy valid across %d content headings', 'aeg-ai-entity-graph'), $count),
         ];
     }
 }

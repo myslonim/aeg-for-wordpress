@@ -13,6 +13,14 @@
  */
 declare(strict_types=1);
 
+/*
+ * Justified exception (SECURITY-AUDIT.md §8): the GET parameters read here only choose what the
+ * admin screen shows (tab, filter, page, the notice after a redirect, the start of a run whose
+ * AJAX steps check their own nonce). Every change of data is a POST checked with a nonce and
+ * current_user_can().
+ */
+// phpcs:disable WordPress.Security.NonceVerification.Recommended
+
 namespace AEG\Admin;
 
 use AEG\Validator\BulkValidator;
@@ -44,7 +52,7 @@ final class ValidatorReportPage
     public static function render(): void
     {
         if (! current_user_can(AdminMenu::CAPABILITY)) {
-            wp_die(esc_html__('You do not have permission to access this page.', 'aeg-for-wordpress'));
+            wp_die(esc_html__('You do not have permission to access this page.', 'aeg-ai-entity-graph'));
         }
 
         $report       = null;
@@ -62,7 +70,7 @@ final class ValidatorReportPage
                 if (! get_post($postId) instanceof \WP_Post) {
                     throw new \RuntimeException(sprintf(
                         /* translators: %d: post ID. */
-                        __('there is no post or page with ID %d on this site.', 'aeg-for-wordpress'),
+                        __('there is no post or page with ID %d on this site.', 'aeg-ai-entity-graph'),
                         $postId
                     ));
                 }
@@ -125,8 +133,8 @@ final class ValidatorReportPage
             include $template;
             return;
         }
-        echo '<div class="wrap"><h1>' . esc_html__('AEG Validator', 'aeg-for-wordpress') . '</h1>'
-            . '<p>' . esc_html__('Template missing: templates/validator-report.php', 'aeg-for-wordpress') . '</p></div>';
+        echo '<div class="wrap"><h1>' . esc_html__('AEG Validator', 'aeg-ai-entity-graph') . '</h1>'
+            . '<p>' . esc_html__('Template missing: templates/validator-report.php', 'aeg-ai-entity-graph') . '</p></div>';
     }
 
     /**

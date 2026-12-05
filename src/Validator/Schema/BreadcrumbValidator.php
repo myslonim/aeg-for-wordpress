@@ -46,13 +46,13 @@ final class BreadcrumbValidator implements ValidatorInterface
 				return [
 					'result'   => 'FAIL',
 					'target'   => 'json-ld',
-					'evidence' => __('JSON-LD BreadcrumbList found but itemListElement empty or missing', 'aeg-for-wordpress'),
+					'evidence' => __('JSON-LD BreadcrumbList found but itemListElement empty or missing', 'aeg-ai-entity-graph'),
 				];
 			}
 			return [
 				'result'   => 'PASS',
 				'target'   => 'json-ld',
-				'evidence' => sprintf(/* translators: %d: number of breadcrumb items. */ __('JSON-LD BreadcrumbList with %d items', 'aeg-for-wordpress'), count($items)),
+				'evidence' => sprintf(/* translators: %d: number of breadcrumb items. */ __('JSON-LD BreadcrumbList with %d items', 'aeg-ai-entity-graph'), count($items)),
 			];
 		}
 
@@ -63,13 +63,13 @@ final class BreadcrumbValidator implements ValidatorInterface
 				return [
 					'result'   => 'FAIL',
 					'target'   => 'html',
-					'evidence' => __('microdata BreadcrumbList found but no itemprop=itemListElement entries', 'aeg-for-wordpress'),
+					'evidence' => __('microdata BreadcrumbList found but no itemprop=itemListElement entries', 'aeg-ai-entity-graph'),
 				];
 			}
 			return [
 				'result'   => 'PASS',
 				'target'   => 'html',
-				'evidence' => sprintf(/* translators: %d: number of breadcrumb items. */ __('microdata BreadcrumbList with %d itemListElement entries', 'aeg-for-wordpress'), $itemCount),
+				'evidence' => sprintf(/* translators: %d: number of breadcrumb items. */ __('microdata BreadcrumbList with %d itemListElement entries', 'aeg-ai-entity-graph'), $itemCount),
 			];
 		}
 
@@ -78,14 +78,14 @@ final class BreadcrumbValidator implements ValidatorInterface
 			return [
 				'result'   => 'PASS',
 				'target'   => 'html',
-				'evidence' => __('RDFa BreadcrumbList detected', 'aeg-for-wordpress'),
+				'evidence' => __('RDFa BreadcrumbList detected', 'aeg-ai-entity-graph'),
 			];
 		}
 
 		return [
 			'result'   => 'FAIL',
 			'target'   => 'html',
-			'evidence' => __('no BreadcrumbList schema found in JSON-LD, microdata or RDFa', 'aeg-for-wordpress'),
+			'evidence' => __('no BreadcrumbList schema found in JSON-LD, microdata or RDFa', 'aeg-ai-entity-graph'),
 		];
 	}
 } 

@@ -53,7 +53,7 @@ final class AiBlockValidator implements ValidatorInterface
 			return [
 				'result'   => 'NOT_APPLICABLE',
 				'target'   => 'content',
-				'evidence' => __('no data-ai-block sections in the post content', 'aeg-for-wordpress'),
+				'evidence' => __('no data-ai-block sections in the post content', 'aeg-ai-entity-graph'),
 			];
 		}
 
@@ -67,7 +67,7 @@ final class AiBlockValidator implements ValidatorInterface
 				'result'   => 'FAIL',
 				'target'   => 'content',
 				'evidence' => sprintf(
-					/* translators: %s / %d: values filled in by the check, in this order. */ __('data-ai-block values outside the vocabulary: %s (allowed: %s) — AEG ignores such sections', 'aeg-for-wordpress'),
+					/* translators: %s / %d: values filled in by the check, in this order. */ __('data-ai-block values outside the vocabulary: %1$s (allowed: %2$s) — AEG ignores such sections', 'aeg-ai-entity-graph'),
 					implode(', ', $unknown),
 					implode(', ', self::VOCABULARY)
 				),
@@ -78,7 +78,7 @@ final class AiBlockValidator implements ValidatorInterface
 			'result'   => 'PASS',
 			'target'   => 'content',
 			'evidence' => sprintf(
-				/* translators: %s / %d: values filled in by the check, in this order. */ __('data-ai-block sections from the vocabulary: %s', 'aeg-for-wordpress'),
+				/* translators: %s / %d: values filled in by the check, in this order. */ __('data-ai-block sections from the vocabulary: %s', 'aeg-ai-entity-graph'),
 				implode(', ', array_values(array_unique($values)))
 			),
 		];

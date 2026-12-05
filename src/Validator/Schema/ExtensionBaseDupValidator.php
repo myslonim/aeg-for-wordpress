@@ -76,13 +76,13 @@ final class ExtensionBaseDupValidator implements ValidatorInterface
 		$html = (string) ($asset['html'] ?? '');
 
 		if ($html === '') {
-			return self::result('NOT_APPLICABLE', __('rendered HTML not available', 'aeg-for-wordpress'));
+			return self::result('NOT_APPLICABLE', __('rendered HTML not available', 'aeg-ai-entity-graph'));
 		}
 
 		$blocks = JsonLdExtractor::decodeBlocks($html);
 
 		if (count($blocks) < 2) {
-			return self::result('NOT_APPLICABLE', __('single JSON-LD block on the page', 'aeg-for-wordpress'));
+			return self::result('NOT_APPLICABLE', __('single JSON-LD block on the page', 'aeg-ai-entity-graph'));
 		}
 
 		$postId = (int) ($asset['post_id'] ?? 0);
@@ -90,7 +90,7 @@ final class ExtensionBaseDupValidator implements ValidatorInterface
 		[ $baseBlock, $base ] = self::baseNode($blocks, $postId, $url);
 
 		if (null === $base) {
-			return self::result('NOT_APPLICABLE', __('AEG article / page node not found in JSON-LD', 'aeg-for-wordpress'));
+			return self::result('NOT_APPLICABLE', __('AEG article / page node not found in JSON-LD', 'aeg-ai-entity-graph'));
 		}
 
 		$checked    = 0;
@@ -121,19 +121,19 @@ final class ExtensionBaseDupValidator implements ValidatorInterface
 		}
 
 		if ($checked === 0) {
-			return self::result('NOT_APPLICABLE', __('no content-type nodes in the other JSON-LD blocks (page / site nodes are not checked)', 'aeg-for-wordpress'));
+			return self::result('NOT_APPLICABLE', __('no content-type nodes in the other JSON-LD blocks (page / site nodes are not checked)', 'aeg-ai-entity-graph'));
 		}
 
 		if ($duplicates !== []) {
 			return self::result(
 				'FAIL',
-				sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('Additional markup repeats properties of the AEG article — %s', 'aeg-for-wordpress'), implode('; ', $duplicates))
+				sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('Additional markup repeats properties of the AEG article — %s', 'aeg-ai-entity-graph'), implode('; ', $duplicates))
 			);
 		}
 
 		return self::result(
 			'PASS',
-			sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('Additional markup (%d nodes) does not repeat properties of the AEG article', 'aeg-for-wordpress'), $checked)
+			sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('Additional markup (%d nodes) does not repeat properties of the AEG article', 'aeg-ai-entity-graph'), $checked)
 		);
 	}
 

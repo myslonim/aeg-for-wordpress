@@ -21,6 +21,14 @@
 
 declare(strict_types=1);
 
+/*
+ * Justified exception (SECURITY-AUDIT.md §8): the GET parameters read here only choose what the
+ * admin screen shows (tab, filter, page, the notice after a redirect, the start of a run whose
+ * AJAX steps check their own nonce). Every change of data is a POST checked with a nonce and
+ * current_user_can().
+ */
+// phpcs:disable WordPress.Security.NonceVerification.Recommended
+
 namespace AEG\Repair;
 
 use AEG\Admin\RepairActionHandler;
@@ -60,12 +68,12 @@ final class RepairUi
 			$domain = (string) $definition->domain;
 			if ( in_array( $domain, [ 'SCHEMA', 'GRAPH' ], true ) ) {
 				$links[] = '<a href="' . esc_url( admin_url( 'admin.php?page=aeg-entities' ) ) . '">'
-					. esc_html__( 'Entity Browser', 'aeg-for-wordpress' ) . '</a>';
+					. esc_html__( 'Entity Browser', 'aeg-ai-entity-graph' ) . '</a>';
 			}
 			$editLink = get_edit_post_link( $postId );
 			if ( $editLink ) {
 				$links[] = '<a href="' . esc_url( (string) $editLink ) . '">'
-					. esc_html__( 'Edit post', 'aeg-for-wordpress' ) . '</a>';
+					. esc_html__( 'Edit post', 'aeg-ai-entity-graph' ) . '</a>';
 			}
 
 			return $badge . $instruction
@@ -78,8 +86,8 @@ final class RepairUi
 			? RepairActionHandler::ACTION_PREVIEW
 			: RepairActionHandler::ACTION;
 		$label      = $isAssisted
-			? __( 'Preview', 'aeg-for-wordpress' )
-			: __( 'Apply', 'aeg-for-wordpress' );
+			? __( 'Preview', 'aeg-ai-entity-graph' )
+			: __( 'Apply', 'aeg-ai-entity-graph' );
 
 		$nonce = wp_create_nonce( 'aeg_repair_' . $ruleId . '_' . $postId );
 		$form  = sprintf(
@@ -112,11 +120,11 @@ final class RepairUi
 		if ( ! isset( $_GET['aeg_repair'] ) ) {
 			return '';
 		}
-		$status  = sanitize_text_field( (string) $_GET['aeg_repair'] );
+		$status  = sanitize_text_field( wp_unslash( (string) $_GET['aeg_repair'] ) );
 		$message = isset( $_GET['aeg_repair_message'] )
-			? sanitize_text_field( rawurldecode( (string) $_GET['aeg_repair_message'] ) )
+			? sanitize_text_field( rawurldecode( wp_unslash( (string) $_GET['aeg_repair_message'] ) ) ) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitize_text_field() is the outer call; rawurldecode() only undoes the redirect encoding.
 			: '';
-		$ruleId  = isset( $_GET['aeg_repair_rule'] ) ? sanitize_text_field( (string) $_GET['aeg_repair_rule'] ) : '';
+		$ruleId  = isset( $_GET['aeg_repair_rule'] ) ? sanitize_text_field( wp_unslash( (string) $_GET['aeg_repair_rule'] ) ) : '';
 
 		$class = match ( $status ) {
 			RepairResult::STATUS_APPLIED         => 'notice-success',
@@ -129,7 +137,7 @@ final class RepairUi
 		return sprintf(
 			'<div class="notice %s is-dismissible"><p><strong>%s</strong>: %s <code>%s</code></p></div>',
 			esc_attr( $class ),
-			esc_html__( 'AEG Repair', 'aeg-for-wordpress' ),
+			esc_html__( 'AEG Repair', 'aeg-ai-entity-graph' ),
 			esc_html( $message ?: $status ),
 			esc_html( $ruleId )
 		);

@@ -47,7 +47,7 @@ final class ProductSchemaValidator implements ValidatorInterface
             return [
                 'result'   => 'NOT_APPLICABLE',
                 'target'   => 'json-ld',
-                'evidence' => __('rendered HTML not available', 'aeg-for-wordpress'),
+                'evidence' => __('rendered HTML not available', 'aeg-ai-entity-graph'),
             ];
         }
 
@@ -60,7 +60,7 @@ final class ProductSchemaValidator implements ValidatorInterface
             return [
                 'result'   => 'NOT_APPLICABLE',
                 'target'   => 'json-ld',
-                'evidence' => __('no Product nodes found in JSON-LD', 'aeg-for-wordpress'),
+                'evidence' => __('no Product nodes found in JSON-LD', 'aeg-ai-entity-graph'),
             ];
         }
 
@@ -71,7 +71,7 @@ final class ProductSchemaValidator implements ValidatorInterface
                 return [
                     'result'   => 'FAIL',
                     'target'   => 'json-ld',
-                    'evidence' => sprintf(/* translators: %d: node number, %s: reason. */ __('Product #%d invalid: %s', 'aeg-for-wordpress'), $index, $defect),
+                    'evidence' => sprintf(/* translators: %d: node number, %s: reason. */ __('Product #%1$d invalid: %2$s', 'aeg-ai-entity-graph'), $index, $defect),
                 ];
             }
         }
@@ -79,7 +79,7 @@ final class ProductSchemaValidator implements ValidatorInterface
         return [
             'result'   => 'PASS',
             'target'   => 'json-ld',
-            'evidence' => sprintf(/* translators: %d: number of Product nodes. */ __('all Product nodes valid (%d node(s))', 'aeg-for-wordpress'), count($products)),
+            'evidence' => sprintf(/* translators: %d: number of Product nodes. */ __('all Product nodes valid (%d node(s))', 'aeg-ai-entity-graph'), count($products)),
         ];
     }
 
@@ -99,28 +99,28 @@ final class ProductSchemaValidator implements ValidatorInterface
     {
         // Check name.
         if (!isset($product['name']) || !is_string($product['name']) || '' === trim($product['name'])) {
-            return __('name missing or empty', 'aeg-for-wordpress');
+            return __('name missing or empty', 'aeg-ai-entity-graph');
         }
 
         // Check offers.
         if (!isset($product['offers'])) {
-            return __('offers missing', 'aeg-for-wordpress');
+            return __('offers missing', 'aeg-ai-entity-graph');
         }
 
         $offers = is_array($product['offers']) ? $product['offers'] : [$product['offers']];
         foreach ($offers as $offerIndex => $offer) {
             if (!is_array($offer)) {
-                return sprintf(/* translators: %d: offer index. */ __('offers[%d] is not an object', 'aeg-for-wordpress'), $offerIndex);
+                return sprintf(/* translators: %d: offer index. */ __('offers[%d] is not an object', 'aeg-ai-entity-graph'), $offerIndex);
             }
 
             // Check price.
             if (!isset($offer['price']) || !is_numeric($offer['price'])) {
-                return sprintf(/* translators: %d: offer index. */ __('offers[%d].price missing or invalid', 'aeg-for-wordpress'), $offerIndex);
+                return sprintf(/* translators: %d: offer index. */ __('offers[%d].price missing or invalid', 'aeg-ai-entity-graph'), $offerIndex);
             }
 
             // Check priceCurrency.
             if (!isset($offer['priceCurrency']) || !is_string($offer['priceCurrency']) || '' === trim($offer['priceCurrency'])) {
-                return sprintf(/* translators: %d: offer index. */ __('offers[%d].priceCurrency missing or empty', 'aeg-for-wordpress'), $offerIndex);
+                return sprintf(/* translators: %d: offer index. */ __('offers[%d].priceCurrency missing or empty', 'aeg-ai-entity-graph'), $offerIndex);
             }
         }
 
@@ -135,7 +135,7 @@ final class ProductSchemaValidator implements ValidatorInterface
         }
 
         if (!$hasIdentifier) {
-            return __('no product identifier found (sku, gtin13, gtin14, isbn, or mpn required)', 'aeg-for-wordpress');
+            return __('no product identifier found (sku, gtin13, gtin14, isbn, or mpn required)', 'aeg-ai-entity-graph');
         }
 
         return null;

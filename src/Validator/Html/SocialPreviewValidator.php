@@ -52,7 +52,7 @@ final class SocialPreviewValidator implements ValidatorInterface
             return [
                 'result'   => 'NOT_APPLICABLE',
                 'target'   => 'html',
-                'evidence' => __('rendered HTML not available', 'aeg-for-wordpress'),
+                'evidence' => __('rendered HTML not available', 'aeg-ai-entity-graph'),
             ];
         }
 
@@ -75,7 +75,7 @@ final class SocialPreviewValidator implements ValidatorInterface
             return [
                 'result'   => 'PASS',
                 'target'   => 'html',
-                'evidence' => __('Twitter Card meta tags present (twitter:card, title, description, image)', 'aeg-for-wordpress'),
+                'evidence' => __('Twitter Card meta tags present (twitter:card, title, description, image)', 'aeg-ai-entity-graph'),
             ];
         }
 
@@ -83,30 +83,30 @@ final class SocialPreviewValidator implements ValidatorInterface
             return [
                 'result'   => 'PASS',
                 'target'   => 'html',
-                'evidence' => __('Open Graph meta tags present (og:title, og:description, og:image); used as fallback by most messengers', 'aeg-for-wordpress'),
+                'evidence' => __('Open Graph meta tags present (og:title, og:description, og:image); used as fallback by most messengers', 'aeg-ai-entity-graph'),
             ];
         }
 
         // Partial presence — report what is missing.
         $missing = [];
         if (!$hasTwitterTitle && !$hasOgTitle) {
-            $missing[] = __('title (twitter:title or og:title)', 'aeg-for-wordpress');
+            $missing[] = __('title (twitter:title or og:title)', 'aeg-ai-entity-graph');
         }
         if (!$hasTwitterDescription && !$hasOgDescription) {
-            $missing[] = __('description (twitter:description or og:description)', 'aeg-for-wordpress');
+            $missing[] = __('description (twitter:description or og:description)', 'aeg-ai-entity-graph');
         }
         if (!$hasTwitterImage && !$hasOgImage) {
-            $missing[] = __('image (twitter:image or og:image)', 'aeg-for-wordpress');
+            $missing[] = __('image (twitter:image or og:image)', 'aeg-ai-entity-graph');
         }
         if (!$hasTwitterCard) {
-            $missing[] = __('twitter:card type', 'aeg-for-wordpress');
+            $missing[] = __('twitter:card type', 'aeg-ai-entity-graph');
         }
 
         return [
             'result'   => 'FAIL',
             'target'   => 'html',
             'evidence' => sprintf(
-                /* translators: %s: list of missing tags. */ __('Social preview tags incomplete: missing %s', 'aeg-for-wordpress'),
+                /* translators: %s: list of missing tags. */ __('Social preview tags incomplete: missing %s', 'aeg-ai-entity-graph'),
                 implode(', ', $missing)
             ),
         ];

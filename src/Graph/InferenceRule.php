@@ -36,12 +36,12 @@ final class InferenceRule
 		}
 		if (!EdgeType::isValid($output_edge_type)) {
 			throw new \InvalidArgumentException(
-				sprintf('InferenceRule::output_edge_type "%s" is not in the controlled dictionary.', $output_edge_type)
+				sprintf('InferenceRule::output_edge_type "%s" is not in the controlled dictionary.', $output_edge_type) // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- internal message, never echoed raw: shown only through esc_html() in the admin screens and the log.
 			);
 		}
 		if (!in_array($status, [self::STATUS_ACTIVE, self::STATUS_REGISTERED], true)) {
 			throw new \InvalidArgumentException(
-				sprintf('InferenceRule::status "%s" is not allowed.', $status)
+				sprintf('InferenceRule::status "%s" is not allowed.', $status) // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- internal message, never echoed raw: shown only through esc_html() in the admin screens and the log.
 			);
 		}
 

@@ -23,6 +23,16 @@
 
 declare(strict_types=1);
 
+/*
+ * Justified exceptions (SECURITY-AUDIT.md §8), checked by hand:
+ * - direct queries: the plugin's own aeg_* tables and set-based reads of core tables that the
+ *   WordPress API cannot express; results are used once per request or batch, not cached;
+ * - interpolated SQL: only table names ($wpdb->prefix . 'aeg_*', $wpdb->posts, ...) and
+ *   placeholder lists built as implode(',', array_fill(..., '%s')); every value goes through
+ *   $wpdb->prepare(), so the placeholder-count sniffs misread the spread arguments.
+ */
+// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, PluginCheck.Security.DirectDB.UnescapedDBParameter
+
 namespace AEG\Audit;
 
 final class SiteAudit
@@ -199,7 +209,7 @@ final class SiteAudit
 
 		if (file_exists($file)) {
 			$out['source'] = 'file';
-			$read          = is_readable($file) ? file_get_contents($file, false, null, 0, LlmsTxt::MAX_BYTES) : false;
+			$read          = is_readable($file) ? file_get_contents($file, false, null, 0, LlmsTxt::MAX_BYTES) : false; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- a local file in the site root (ABSPATH), read-only and limited to MAX_BYTES; not a remote URL.
 			if (false === $read) {
 				return $out + [ 'result' => 'ERROR', 'error' => 'file_unreadable' ];
 			}
@@ -246,7 +256,7 @@ final class SiteAudit
 	{
 		$file = rtrim(ABSPATH, '/\\') . '/robots.txt';
 		if (is_file($file) && is_readable($file)) {
-			$text = file_get_contents($file, false, null, 0, RobotsTxt::MAX_BYTES + 1);
+			$text = file_get_contents($file, false, null, 0, RobotsTxt::MAX_BYTES + 1); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- a local file in the site root (ABSPATH), read-only and limited to MAX_BYTES; not a remote URL.
 			return [ 'file', false === $text ? '' : $text ];
 		}
 

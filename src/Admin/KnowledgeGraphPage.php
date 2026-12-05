@@ -33,7 +33,7 @@ final class KnowledgeGraphPage
 	public static function render(): void
 	{
 		if (! current_user_can('manage_options')) {
-			wp_die(esc_html__('You do not have permission to access this page.', 'aeg-for-wordpress'));
+			wp_die(esc_html__('You do not have permission to access this page.', 'aeg-ai-entity-graph'));
 		}
 
 		self::handlePost();
@@ -41,9 +41,9 @@ final class KnowledgeGraphPage
 		$report = KnowledgeGraphAudit::report();
 
 		echo '<div class="wrap">';
-		echo '<h1>' . esc_html__('Knowledge graph', 'aeg-for-wordpress') . '</h1>';
+		echo '<h1>' . esc_html__('Knowledge graph', 'aeg-ai-entity-graph') . '</h1>';
 		settings_errors('aeg_kg');
-		echo '<p>' . esc_html__('A diagnosis of the knowledge graph of the whole site: the entities AEG found in the posts, how complete they are and how they are linked. It is not a Score and does not change the Score of posts. AEG merges, deletes and creates nothing here: every finding links to the entity, and the editor decides.', 'aeg-for-wordpress') . '</p>';
+		echo '<p>' . esc_html__('A diagnosis of the knowledge graph of the whole site: the entities AEG found in the posts, how complete they are and how they are linked. It is not a Score and does not change the Score of posts. AEG merges, deletes and creates nothing here: every finding links to the entity, and the editor decides.', 'aeg-ai-entity-graph') . '</p>';
 
 		self::renderState($report);
 
@@ -54,9 +54,9 @@ final class KnowledgeGraphPage
 
 		self::renderIndicators($report);
 		self::renderSummaries($report);
-		self::renderRule($report, 'AEG-KNOW-950', __('AEG-KNOW-950 — entities without published posts (orphans)', 'aeg-for-wordpress'), __('The entity is not linked to any published post or page. If it no longer occurs in the texts, set it to deprecated on its card; if it should be found, add a spelling to the Site Dictionary and run «Find entities in all posts».', 'aeg-for-wordpress'));
-		self::renderRule($report, 'AEG-KNOW-951', __('AEG-KNOW-951 — frequent entities without Wikidata', 'aeg-for-wordpress'), __('A statistic, not an error: entities in 3 or more posts without a wikidata.org link. Find the item on wikidata.org and add it to the links of the Site Dictionary entry; if there is no item (for example a local term of the editors), mark «Wikidata not expected».', 'aeg-for-wordpress'));
-		self::renderRule($report, 'AEG-KNOW-952', __('AEG-KNOW-952 — frequent entities with incomplete data', 'aeg-for-wordpress'), __('Entities in 3 or more posts, by type: what is missing in the Site Dictionary entry. The description is shown in the markup where the entity is the main topic.', 'aeg-for-wordpress'));
+		self::renderRule($report, 'AEG-KNOW-950', __('AEG-KNOW-950 — entities without published posts (orphans)', 'aeg-ai-entity-graph'), __('The entity is not linked to any published post or page. If it no longer occurs in the texts, set it to deprecated on its card; if it should be found, add a spelling to the Site Dictionary and run «Find entities in all posts».', 'aeg-ai-entity-graph'));
+		self::renderRule($report, 'AEG-KNOW-951', __('AEG-KNOW-951 — frequent entities without Wikidata', 'aeg-ai-entity-graph'), __('A statistic, not an error: entities in 3 or more posts without a wikidata.org link. Find the item on wikidata.org and add it to the links of the Site Dictionary entry; if there is no item (for example a local term of the editors), mark «Wikidata not expected».', 'aeg-ai-entity-graph'));
+		self::renderRule($report, 'AEG-KNOW-952', __('AEG-KNOW-952 — frequent entities with incomplete data', 'aeg-ai-entity-graph'), __('Entities in 3 or more posts, by type: what is missing in the Site Dictionary entry. The description is shown in the markup where the entity is the main topic.', 'aeg-ai-entity-graph'));
 		self::renderSameWikidata($report);
 		self::renderSimilarNames($report);
 		self::renderCandidates($report);
@@ -86,7 +86,7 @@ final class KnowledgeGraphPage
 				'done',
 				sprintf(
 					/* translators: 1: entities, 2: findings. */
-					__('Audit finished: entities checked — %1$d, findings — %2$d.', 'aeg-for-wordpress'),
+					__('Audit finished: entities checked — %1$d, findings — %2$d.', 'aeg-ai-entity-graph'),
 					(int) ($report['indicators']['active'] ?? 0),
 					count((array) ($report['findings'] ?? []))
 				),
@@ -98,10 +98,10 @@ final class KnowledgeGraphPage
 		$key = isset($_POST['aeg_kg_key']) ? sanitize_text_field(wp_unslash($_POST['aeg_kg_key'])) : '';
 		if (isset($_POST['aeg_kg_decide']) && '' !== $key) {
 			KnowledgeGraphAudit::decide($key, KnowledgeGraphAudit::DECISION_NO_WIKIDATA);
-			add_settings_error('aeg_kg', 'decided', __('Marked «Wikidata not expected». The entity is left out of AEG-KNOW-951 from the next run.', 'aeg-for-wordpress'), 'success');
+			add_settings_error('aeg_kg', 'decided', __('Marked «Wikidata not expected». The entity is left out of AEG-KNOW-951 from the next run.', 'aeg-ai-entity-graph'), 'success');
 		} elseif (isset($_POST['aeg_kg_different']) && '' !== $key) {
 			KnowledgeGraphAudit::decide($key, KnowledgeGraphAudit::DECISION_DIFFERENT);
-			add_settings_error('aeg_kg', 'different', __('Marked «These are different entities». The pair is left out of AEG-KNOW-954 from the next run.', 'aeg-for-wordpress'), 'success');
+			add_settings_error('aeg_kg', 'different', __('Marked «These are different entities». The pair is left out of AEG-KNOW-954 from the next run.', 'aeg-ai-entity-graph'), 'success');
 		} elseif (isset($_POST['aeg_kg_not_dictionary']) && '' !== $key && class_exists('\AEG\Audit\DictionaryCandidates')) {
 			// Name and posts from the stored report, not from the form.
 			$report  = KnowledgeGraphAudit::report();
@@ -111,11 +111,11 @@ final class KnowledgeGraphPage
 					'name'  => (string) ($finding['name'] ?? ''),
 					'posts' => (int) ($finding['posts'] ?? 0),
 				]);
-				add_settings_error('aeg_kg', 'not_dictionary', __('Marked «Not for the Dictionary». The candidate is left out of AEG-KNOW-955 until its posts double.', 'aeg-for-wordpress'), 'success');
+				add_settings_error('aeg_kg', 'not_dictionary', __('Marked «Not for the Dictionary». The candidate is left out of AEG-KNOW-955 until its posts double.', 'aeg-ai-entity-graph'), 'success');
 			}
 		} elseif (isset($_POST['aeg_kg_undo']) && '' !== $key) {
 			KnowledgeGraphAudit::decide($key, '');
-			add_settings_error('aeg_kg', 'undone', __('Decision removed. It takes effect from the next run.', 'aeg-for-wordpress'), 'success');
+			add_settings_error('aeg_kg', 'undone', __('Decision removed. It takes effect from the next run.', 'aeg-ai-entity-graph'), 'success');
 		}
 	}
 
@@ -130,24 +130,24 @@ final class KnowledgeGraphPage
 	{
 		echo '<div class="card" style="max-width: 900px; padding: 8px 16px;">';
 		if (null === $report) {
-			echo '<p>' . esc_html__('The audit has not been run yet.', 'aeg-for-wordpress') . '</p>';
+			echo '<p>' . esc_html__('The audit has not been run yet.', 'aeg-ai-entity-graph') . '</p>';
 		} else {
 			echo '<p>' . esc_html(sprintf(
 				/* translators: 1: date, 2: entities, 3: posts, 4: findings. */
-				__('Last run: %1$s (UTC) — entities checked: %2$d, published posts with entities: %3$d, findings: %4$d.', 'aeg-for-wordpress'),
+				__('Last run: %1$s (UTC) — entities checked: %2$d, published posts with entities: %3$d, findings: %4$d.', 'aeg-ai-entity-graph'),
 				(string) ($report['finished_gmt'] ?? ''),
 				(int) ($report['indicators']['active'] ?? 0),
 				(int) ($report['checked_posts'] ?? 0),
 				count((array) ($report['findings'] ?? []))
 			)) . '</p>';
 			if (KnowledgeGraphAudit::isStale($report)) {
-				echo '<p><strong>' . esc_html__('Entities or the Site Dictionary changed after this run: the report may be out of date — run the audit again.', 'aeg-for-wordpress') . '</strong></p>';
+				echo '<p><strong>' . esc_html__('Entities or the Site Dictionary changed after this run: the report may be out of date — run the audit again.', 'aeg-ai-entity-graph') . '</strong></p>';
 			}
 		}
 		echo '<form method="post">';
 		wp_nonce_field(self::NONCE_ACTION, self::NONCE_FIELD);
-		submit_button(__('Run the audit', 'aeg-for-wordpress'), 'primary', 'aeg_kg_run', false);
-		echo ' <span class="description">' . esc_html__('Reads the AEG tables and the posts in the database, no request to the site.', 'aeg-for-wordpress') . '</span>';
+		submit_button(__('Run the audit', 'aeg-ai-entity-graph'), 'primary', 'aeg_kg_run', false);
+		echo ' <span class="description">' . esc_html__('Reads the AEG tables and the posts in the database, no request to the site.', 'aeg-ai-entity-graph') . '</span>';
 		echo '</form></div>';
 	}
 
@@ -163,23 +163,23 @@ final class KnowledgeGraphPage
 		$now  = (array) ($report['indicators'] ?? []);
 		$prev = is_array($report['previous'] ?? null) ? $report['previous'] : null;
 		$rows = [
-			'active'           => __('Active entities (verified / detected)', 'aeg-for-wordpress'),
-			'linked'           => __('Linked to published posts', 'aeg-for-wordpress'),
-			'with_wikidata'    => __('With Wikidata', 'aeg-for-wordpress'),
-			'without_wikidata' => __('Without Wikidata (except «Wikidata not expected»)', 'aeg-for-wordpress'),
-			'with_description' => __('With a description', 'aeg-for-wordpress'),
-			'duplicates'       => __('Possible duplicates (AEG-KNOW-953 + 954)', 'aeg-for-wordpress'),
-			'candidates'       => __('Dictionary candidates (AEG-KNOW-955)', 'aeg-for-wordpress'),
+			'active'           => __('Active entities (verified / detected)', 'aeg-ai-entity-graph'),
+			'linked'           => __('Linked to published posts', 'aeg-ai-entity-graph'),
+			'with_wikidata'    => __('With Wikidata', 'aeg-ai-entity-graph'),
+			'without_wikidata' => __('Without Wikidata (except «Wikidata not expected»)', 'aeg-ai-entity-graph'),
+			'with_description' => __('With a description', 'aeg-ai-entity-graph'),
+			'duplicates'       => __('Possible duplicates (AEG-KNOW-953 + 954)', 'aeg-ai-entity-graph'),
+			'candidates'       => __('Dictionary candidates (AEG-KNOW-955)', 'aeg-ai-entity-graph'),
 		];
 
-		echo '<h2>' . esc_html__('Indicators', 'aeg-for-wordpress') . '</h2>';
+		echo '<h2>' . esc_html__('Indicators', 'aeg-ai-entity-graph') . '</h2>';
 		echo '<table class="widefat striped" style="max-width: 900px;"><thead><tr><th>'
-			. esc_html__('Indicator', 'aeg-for-wordpress') . '</th><th>' . esc_html__('Now', 'aeg-for-wordpress') . '</th><th>'
+			. esc_html__('Indicator', 'aeg-ai-entity-graph') . '</th><th>' . esc_html__('Now', 'aeg-ai-entity-graph') . '</th><th>'
 			. esc_html(null !== $prev ? sprintf(
 				/* translators: %s: date. */
-				__('Previous run (%s)', 'aeg-for-wordpress'),
+				__('Previous run (%s)', 'aeg-ai-entity-graph'),
 				(string) ($report['previous_at'] ?? '')
-			) : __('Previous run', 'aeg-for-wordpress'))
+			) : __('Previous run', 'aeg-ai-entity-graph'))
 			. '</th></tr></thead><tbody>';
 		foreach ($rows as $key => $label) {
 			$value = $now[$key] ?? null;
@@ -191,10 +191,10 @@ final class KnowledgeGraphPage
 
 		$byType = (array) ($report['by_type'] ?? []);
 		if ($byType !== []) {
-			echo '<h3>' . esc_html__('Wikidata by type', 'aeg-for-wordpress') . '</h3>';
-			echo '<table class="widefat striped" style="max-width: 600px;"><thead><tr><th>' . esc_html__('Type', 'aeg-for-wordpress')
-				. '</th><th>' . esc_html__('Active entities', 'aeg-for-wordpress') . '</th><th>' . esc_html__('With Wikidata', 'aeg-for-wordpress')
-				. '</th><th>' . esc_html__('Share', 'aeg-for-wordpress') . '</th></tr></thead><tbody>';
+			echo '<h3>' . esc_html__('Wikidata by type', 'aeg-ai-entity-graph') . '</h3>';
+			echo '<table class="widefat striped" style="max-width: 600px;"><thead><tr><th>' . esc_html__('Type', 'aeg-ai-entity-graph')
+				. '</th><th>' . esc_html__('Active entities', 'aeg-ai-entity-graph') . '</th><th>' . esc_html__('With Wikidata', 'aeg-ai-entity-graph')
+				. '</th><th>' . esc_html__('Share', 'aeg-ai-entity-graph') . '</th></tr></thead><tbody>';
 			ksort($byType);
 			foreach ($byType as $type => $row) {
 				$active = (int) ($row['active'] ?? 0);
@@ -220,19 +220,19 @@ final class KnowledgeGraphPage
 		if ($top === [] && $central === []) {
 			return;
 		}
-		echo '<h2>' . esc_html__('Summaries', 'aeg-for-wordpress') . '</h2>';
+		echo '<h2>' . esc_html__('Summaries', 'aeg-ai-entity-graph') . '</h2>';
 		echo '<div style="display: flex; gap: 24px; flex-wrap: wrap;">';
 		if ($top !== []) {
-			echo '<div><h3>' . esc_html__('Most frequent entities (posts)', 'aeg-for-wordpress') . '</h3><ol>';
+			echo '<div><h3>' . esc_html__('Most frequent entities (posts)', 'aeg-ai-entity-graph') . '</h3><ol>';
 			foreach ($top as $row) {
-				echo '<li>' . self::entityLink((array) $row) . ' — ' . esc_html((string) (int) ($row['posts'] ?? 0)) . '</li>';
+				echo '<li>' . self::entityLink((array) $row) . ' — ' . esc_html((string) (int) ($row['posts'] ?? 0)) . '</li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from esc_html() / esc_url() parts: entityLink(), mergeLink() and the lists above.
 			}
 			echo '</ol></div>';
 		}
 		if ($central !== []) {
-			echo '<div><h3>' . esc_html__('Central entities (other entities in the same posts)', 'aeg-for-wordpress') . '</h3><ol>';
+			echo '<div><h3>' . esc_html__('Central entities (other entities in the same posts)', 'aeg-ai-entity-graph') . '</h3><ol>';
 			foreach ($central as $row) {
-				echo '<li>' . self::entityLink((array) $row) . ' — ' . esc_html((string) (int) ($row['neighbours'] ?? 0)) . '</li>';
+				echo '<li>' . self::entityLink((array) $row) . ' — ' . esc_html((string) (int) ($row['neighbours'] ?? 0)) . '</li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from esc_html() / esc_url() parts: entityLink(), mergeLink() and the lists above.
 			}
 			echo '</ol></div>';
 		}
@@ -261,13 +261,13 @@ final class KnowledgeGraphPage
 		echo '<h2>' . esc_html($title) . ' — ' . esc_html((string) count($rows)) . '</h2>';
 		echo '<p class="description">' . esc_html($help) . '</p>';
 		if ($rows === []) {
-			echo '<p>' . esc_html__('No findings.', 'aeg-for-wordpress') . '</p>';
+			echo '<p>' . esc_html__('No findings.', 'aeg-ai-entity-graph') . '</p>';
 			return;
 		}
 
-		echo '<table class="widefat striped" style="max-width: 1100px;"><thead><tr><th>' . esc_html__('Entity', 'aeg-for-wordpress')
-			. '</th><th>' . esc_html__('Type', 'aeg-for-wordpress') . '</th><th>' . esc_html__('Posts', 'aeg-for-wordpress')
-			. '</th><th>' . esc_html__('Details', 'aeg-for-wordpress') . '</th><th>' . esc_html__('State', 'aeg-for-wordpress')
+		echo '<table class="widefat striped" style="max-width: 1100px;"><thead><tr><th>' . esc_html__('Entity', 'aeg-ai-entity-graph')
+			. '</th><th>' . esc_html__('Type', 'aeg-ai-entity-graph') . '</th><th>' . esc_html__('Posts', 'aeg-ai-entity-graph')
+			. '</th><th>' . esc_html__('Details', 'aeg-ai-entity-graph') . '</th><th>' . esc_html__('State', 'aeg-ai-entity-graph')
 			. '</th></tr></thead><tbody>';
 		foreach ($rows as $key => $finding) {
 			$details = '';
@@ -276,17 +276,17 @@ final class KnowledgeGraphPage
 			} elseif ('AEG-KNOW-950' === $rule) {
 				$details = sprintf(
 					/* translators: %s: date. */
-					__('created %s', 'aeg-for-wordpress'),
+					__('created %s', 'aeg-ai-entity-graph'),
 					(string) ($finding['created'] ?? '')
 				);
 			}
-			echo '<tr><td>' . self::entityLink($finding) . '</td><td>' . esc_html((string) ($finding['type'] ?? '')) . '</td><td>'
+			echo '<tr><td>' . self::entityLink($finding) . '</td><td>' . esc_html((string) ($finding['type'] ?? '')) . '</td><td>' // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from esc_html() / esc_url() parts: entityLink(), mergeLink() and the lists above.
 				. esc_html((string) (int) ($finding['posts'] ?? 0)) . '</td><td>' . esc_html($details);
 			if ('AEG-KNOW-951' === $rule) {
 				echo ' <form method="post" style="display: inline;">';
 				wp_nonce_field(self::NONCE_ACTION, self::NONCE_FIELD);
 				echo '<input type="hidden" name="aeg_kg_key" value="' . esc_attr($key) . '" />';
-				submit_button(__('Wikidata not expected', 'aeg-for-wordpress'), 'small', 'aeg_kg_decide', false);
+				submit_button(__('Wikidata not expected', 'aeg-ai-entity-graph'), 'small', 'aeg_kg_decide', false);
 				echo '</form>';
 			}
 			echo '</td><td>' . esc_html(self::stateLabel((string) ($finding['state'] ?? ''))) . '</td></tr>';
@@ -305,16 +305,16 @@ final class KnowledgeGraphPage
 	{
 		$rows = self::findingsOf($report, 'AEG-KNOW-953');
 
-		echo '<h2>' . esc_html__('AEG-KNOW-953 — duplicates with the same Wikidata item', 'aeg-for-wordpress') . ' — ' . esc_html((string) count($rows)) . '</h2>';
-		echo '<p class="description">' . esc_html__('Active entities with a link to one and the same Wikidata item: strong candidates for merging. If they are the same, merge them; if not, fix the wrong Wikidata link in the Site Dictionary.', 'aeg-for-wordpress') . '</p>';
+		echo '<h2>' . esc_html__('AEG-KNOW-953 — duplicates with the same Wikidata item', 'aeg-ai-entity-graph') . ' — ' . esc_html((string) count($rows)) . '</h2>';
+		echo '<p class="description">' . esc_html__('Active entities with a link to one and the same Wikidata item: strong candidates for merging. If they are the same, merge them; if not, fix the wrong Wikidata link in the Site Dictionary.', 'aeg-ai-entity-graph') . '</p>';
 		if ($rows === []) {
-			echo '<p>' . esc_html__('No findings.', 'aeg-for-wordpress') . '</p>';
+			echo '<p>' . esc_html__('No findings.', 'aeg-ai-entity-graph') . '</p>';
 			return;
 		}
 
-		echo '<table class="widefat striped" style="max-width: 1100px;"><thead><tr><th>Wikidata</th><th>' . esc_html__('Entities', 'aeg-for-wordpress')
-			. '</th><th>' . esc_html__('Already merged / deprecated', 'aeg-for-wordpress') . '</th><th>' . esc_html__('Action', 'aeg-for-wordpress')
-			. '</th><th>' . esc_html__('State', 'aeg-for-wordpress') . '</th></tr></thead><tbody>';
+		echo '<table class="widefat striped" style="max-width: 1100px;"><thead><tr><th>Wikidata</th><th>' . esc_html__('Entities', 'aeg-ai-entity-graph')
+			. '</th><th>' . esc_html__('Already merged / deprecated', 'aeg-ai-entity-graph') . '</th><th>' . esc_html__('Action', 'aeg-ai-entity-graph')
+			. '</th><th>' . esc_html__('State', 'aeg-ai-entity-graph') . '</th></tr></thead><tbody>';
 		foreach ($rows as $finding) {
 			$members = (array) ($finding['members'] ?? []);
 			$names   = [];
@@ -324,7 +324,7 @@ final class KnowledgeGraphPage
 				$names[] = self::entityLink((array) $member) . ' <code>#' . esc_html((string) (int) ($member['entity_id'] ?? 0)) . '</code> ('
 					. esc_html((string) ($member['type'] ?? '')) . ', ' . esc_html(sprintf(
 						/* translators: %d: number of posts. */
-						__('posts: %d', 'aeg-for-wordpress'),
+						__('posts: %d', 'aeg-ai-entity-graph'),
 						(int) ($member['posts'] ?? 0)
 					)) . ')';
 			}
@@ -336,7 +336,7 @@ final class KnowledgeGraphPage
 			// Merge into the entity with most posts; entities of different types cannot be merged.
 			$merge = '';
 			if (count($types) > 1) {
-				$merge = '<strong>' . esc_html__('Different types: they cannot be merged. Check the type in the Site Dictionary and the Wikidata link.', 'aeg-for-wordpress') . '</strong>';
+				$merge = '<strong>' . esc_html__('Different types: they cannot be merged. Check the type in the Site Dictionary and the Wikidata link.', 'aeg-ai-entity-graph') . '</strong>';
 			} elseif (count($members) >= 2) {
 				$sorted = $members;
 				usort($sorted, static fn (array $a, array $b): int => [ -(int) ($a['posts'] ?? 0), (int) ($a['entity_id'] ?? 0) ] <=> [ -(int) ($b['posts'] ?? 0), (int) ($b['entity_id'] ?? 0) ]);
@@ -344,7 +344,7 @@ final class KnowledgeGraphPage
 			}
 			$q = (string) ($finding['q'] ?? '');
 			echo '<tr><td><a href="' . esc_url('https://www.wikidata.org/wiki/' . $q) . '" target="_blank" rel="noopener">' . esc_html($q) . '</a></td><td>'
-				. implode('<br>', $names) . '</td><td>' . ($archived === [] ? '—' : implode('<br>', $archived)) . '</td><td>' . $merge
+				. implode('<br>', $names) . '</td><td>' . ($archived === [] ? '—' : implode('<br>', $archived)) . '</td><td>' . $merge // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from esc_html() / esc_url() parts: entityLink(), mergeLink() and the lists above.
 				. '</td><td>' . esc_html(self::stateLabel((string) ($finding['state'] ?? ''))) . '</td></tr>';
 		}
 		echo '</tbody></table>';
@@ -362,34 +362,34 @@ final class KnowledgeGraphPage
 		$rows = self::findingsOf($report, 'AEG-KNOW-954');
 		uasort($rows, static fn (array $a, array $b): int => [ 'check' === ($a['level'] ?? '') ? 0 : 1, -(int) ($a['posts'] ?? 0) ] <=> [ 'check' === ($b['level'] ?? '') ? 0 : 1, -(int) ($b['posts'] ?? 0) ]);
 
-		echo '<h2>' . esc_html__('AEG-KNOW-954 — possible duplicates by name', 'aeg-for-wordpress') . ' — ' . esc_html((string) count($rows)) . '</h2>';
-		echo '<p class="description">' . esc_html__('Pairs of entities with similar names (same words in another order, one name inside the other, or 1–2 letters apart). «Check» — the same type and one more match (a spelling of one is the name of the other, a common link, common posts); «For information» — the names only. Different Wikidata items are never shown as duplicates. Compare the two: if they are the same, merge them; if not, mark «These are different entities».', 'aeg-for-wordpress') . '</p>';
+		echo '<h2>' . esc_html__('AEG-KNOW-954 — possible duplicates by name', 'aeg-ai-entity-graph') . ' — ' . esc_html((string) count($rows)) . '</h2>';
+		echo '<p class="description">' . esc_html__('Pairs of entities with similar names (same words in another order, one name inside the other, or 1–2 letters apart). «Check» — the same type and one more match (a spelling of one is the name of the other, a common link, common posts); «For information» — the names only. Different Wikidata items are never shown as duplicates. Compare the two: if they are the same, merge them; if not, mark «These are different entities».', 'aeg-ai-entity-graph') . '</p>';
 		if ($rows === []) {
-			echo '<p>' . esc_html__('No findings.', 'aeg-for-wordpress') . '</p>';
+			echo '<p>' . esc_html__('No findings.', 'aeg-ai-entity-graph') . '</p>';
 			return;
 		}
 
-		echo '<table class="widefat striped" style="max-width: 1200px;"><thead><tr><th>' . esc_html__('Level', 'aeg-for-wordpress') . '</th><th>'
-			. esc_html__('Entity', 'aeg-for-wordpress') . '</th><th>' . esc_html__('Entity', 'aeg-for-wordpress') . '</th><th>'
-			. esc_html__('Why', 'aeg-for-wordpress') . '</th><th>' . esc_html__('Action', 'aeg-for-wordpress') . '</th><th>'
-			. esc_html__('State', 'aeg-for-wordpress') . '</th></tr></thead><tbody>';
+		echo '<table class="widefat striped" style="max-width: 1200px;"><thead><tr><th>' . esc_html__('Level', 'aeg-ai-entity-graph') . '</th><th>'
+			. esc_html__('Entity', 'aeg-ai-entity-graph') . '</th><th>' . esc_html__('Entity', 'aeg-ai-entity-graph') . '</th><th>'
+			. esc_html__('Why', 'aeg-ai-entity-graph') . '</th><th>' . esc_html__('Action', 'aeg-ai-entity-graph') . '</th><th>'
+			. esc_html__('State', 'aeg-ai-entity-graph') . '</th></tr></thead><tbody>';
 		foreach ($rows as $key => $finding) {
 			$other = (array) ($finding['other'] ?? []);
 			$why   = [ self::reasonLabel((string) ($finding['reason'] ?? '')) ];
 			foreach ((array) ($finding['extra'] ?? []) as $extra) {
 				$why[] = self::reasonLabel((string) $extra);
 			}
-			echo '<tr><td>' . esc_html('check' === ($finding['level'] ?? '') ? __('Check', 'aeg-for-wordpress') : __('For information', 'aeg-for-wordpress')) . '</td><td>'
-				. self::entityLink($finding) . ' <code>#' . esc_html((string) (int) ($finding['entity_id'] ?? 0)) . '</code> (' . esc_html((string) ($finding['type'] ?? '')) . ', '
+			echo '<tr><td>' . esc_html('check' === ($finding['level'] ?? '') ? __('Check', 'aeg-ai-entity-graph') : __('For information', 'aeg-ai-entity-graph')) . '</td><td>'
+				. self::entityLink($finding) . ' <code>#' . esc_html((string) (int) ($finding['entity_id'] ?? 0)) . '</code> (' . esc_html((string) ($finding['type'] ?? '')) . ', ' // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from esc_html() / esc_url() parts: entityLink(), mergeLink() and the lists above.
 				. esc_html(sprintf(
 					/* translators: %d: number of posts. */
-					__('posts: %d', 'aeg-for-wordpress'),
+					__('posts: %d', 'aeg-ai-entity-graph'),
 					(int) ($finding['posts_self'] ?? $finding['posts'] ?? 0)
 				)) . ')</td><td>'
-				. self::entityLink($other) . ' <code>#' . esc_html((string) (int) ($other['entity_id'] ?? 0)) . '</code> (' . esc_html((string) ($other['type'] ?? '')) . ', '
+				. self::entityLink($other) . ' <code>#' . esc_html((string) (int) ($other['entity_id'] ?? 0)) . '</code> (' . esc_html((string) ($other['type'] ?? '')) . ', ' // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from esc_html() / esc_url() parts: entityLink(), mergeLink() and the lists above.
 				. esc_html(sprintf(
 					/* translators: %d: number of posts. */
-					__('posts: %d', 'aeg-for-wordpress'),
+					__('posts: %d', 'aeg-ai-entity-graph'),
 					(int) ($other['posts'] ?? 0)
 				)) . ')</td><td>'
 				. esc_html(implode('; ', $why)) . '</td><td>';
@@ -397,13 +397,13 @@ final class KnowledgeGraphPage
 				// Keep the entity with more posts (tie: the older one).
 				$keepFirst = (int) ($finding['posts_self'] ?? $finding['posts'] ?? 0) >= (int) ($other['posts'] ?? 0);
 				echo ($keepFirst
-					? self::mergeLink((int) ($other['entity_id'] ?? 0), (int) ($finding['entity_id'] ?? 0))
+					? self::mergeLink((int) ($other['entity_id'] ?? 0), (int) ($finding['entity_id'] ?? 0)) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from esc_html() / esc_url() parts: entityLink(), mergeLink() and the lists above.
 					: self::mergeLink((int) ($finding['entity_id'] ?? 0), (int) ($other['entity_id'] ?? 0))) . ' ';
 			}
 			echo '<form method="post" style="display: inline;">';
 			wp_nonce_field(self::NONCE_ACTION, self::NONCE_FIELD);
 			echo '<input type="hidden" name="aeg_kg_key" value="' . esc_attr((string) $key) . '" />';
-			submit_button(__('These are different entities', 'aeg-for-wordpress'), 'small', 'aeg_kg_different', false);
+			submit_button(__('These are different entities', 'aeg-ai-entity-graph'), 'small', 'aeg_kg_different', false);
 			echo '</form></td><td>' . esc_html(self::stateLabel((string) ($finding['state'] ?? ''))) . '</td></tr>';
 		}
 		echo '</tbody></table>';
@@ -422,18 +422,18 @@ final class KnowledgeGraphPage
 		$stats = is_array($report['candidates'] ?? null) ? $report['candidates'] : null;
 		uasort($rows, static fn (array $a, array $b): int => [ -(int) ($a['posts'] ?? 0), mb_strtolower((string) ($a['name'] ?? ''), 'UTF-8') ] <=> [ -(int) ($b['posts'] ?? 0), mb_strtolower((string) ($b['name'] ?? ''), 'UTF-8') ]);
 
-		echo '<h2>' . esc_html__('AEG-KNOW-955 — candidates for the Site Dictionary', 'aeg-for-wordpress') . ' — '
+		echo '<h2>' . esc_html__('AEG-KNOW-955 — candidates for the Site Dictionary', 'aeg-ai-entity-graph') . ' — '
 			. esc_html((string) (int) ($stats['total'] ?? count($rows))) . '</h2>';
-		echo '<p class="description">' . esc_html__('Names that occur on the site but are not in the Site Dictionary: candidates, not entities. Sources: manual JSON-LD markup in the text of posts (from 1 post) and post titles (from 2 posts). The type is a guess. If it is an entity, add it to the Site Dictionary (or as a spelling of an existing entry) and run «Find entities in all posts»; if not, mark «Not for the Dictionary». AEG creates nothing.', 'aeg-for-wordpress') . '</p>';
+		echo '<p class="description">' . esc_html__('Names that occur on the site but are not in the Site Dictionary: candidates, not entities. Sources: manual JSON-LD markup in the text of posts (from 1 post) and post titles (from 2 posts). The type is a guess. If it is an entity, add it to the Site Dictionary (or as a spelling of an existing entry) and run «Find entities in all posts»; if not, mark «Not for the Dictionary». AEG creates nothing.', 'aeg-ai-entity-graph') . '</p>';
 
 		if (null === $stats) {
-			echo '<p>' . esc_html__('Run the audit to find the candidates.', 'aeg-for-wordpress') . '</p>';
+			echo '<p>' . esc_html__('Run the audit to find the candidates.', 'aeg-ai-entity-graph') . '</p>';
 			return;
 		}
 		if (isset($stats['error'])) {
 			echo '<p><strong>' . esc_html(sprintf(
 				/* translators: %s: error message. */
-				__('The candidates could not be found: %s. The rest of the audit is not affected.', 'aeg-for-wordpress'),
+				__('The candidates could not be found: %s. The rest of the audit is not affected.', 'aeg-ai-entity-graph'),
 				(string) $stats['error']
 			)) . '</strong></p>';
 			return;
@@ -441,7 +441,7 @@ final class KnowledgeGraphPage
 
 		echo '<p>' . esc_html(sprintf(
 			/* translators: 1: found, 2: shown, 3: hidden by decision, 4: posts with markup, 5: titles. */
-			__('Found: %1$d, shown: %2$d, hidden by «Not for the Dictionary»: %3$d. Posts with manual JSON-LD in the text: %4$d; titles checked: %5$d.', 'aeg-for-wordpress'),
+			__('Found: %1$d, shown: %2$d, hidden by «Not for the Dictionary»: %3$d. Posts with manual JSON-LD in the text: %4$d; titles checked: %5$d.', 'aeg-ai-entity-graph'),
 			(int) ($stats['total'] ?? 0),
 			(int) ($stats['shown'] ?? 0),
 			(int) ($stats['hidden'] ?? 0),
@@ -450,14 +450,14 @@ final class KnowledgeGraphPage
 		)) . '</p>';
 
 		if ($rows === []) {
-			echo '<p>' . esc_html__('No findings.', 'aeg-for-wordpress') . '</p>';
+			echo '<p>' . esc_html__('No findings.', 'aeg-ai-entity-graph') . '</p>';
 			return;
 		}
 
-		echo '<table class="widefat striped" style="max-width: 1300px;"><thead><tr><th>' . esc_html__('Candidate', 'aeg-for-wordpress')
-			. '</th><th>' . esc_html__('Type (guess)', 'aeg-for-wordpress') . '</th><th>' . esc_html__('Posts', 'aeg-for-wordpress')
-			. '</th><th>' . esc_html__('Sources', 'aeg-for-wordpress') . '</th><th>' . esc_html__('Where it occurs', 'aeg-for-wordpress')
-			. '</th><th>' . esc_html__('Action', 'aeg-for-wordpress') . '</th><th>' . esc_html__('State', 'aeg-for-wordpress')
+		echo '<table class="widefat striped" style="max-width: 1300px;"><thead><tr><th>' . esc_html__('Candidate', 'aeg-ai-entity-graph')
+			. '</th><th>' . esc_html__('Type (guess)', 'aeg-ai-entity-graph') . '</th><th>' . esc_html__('Posts', 'aeg-ai-entity-graph')
+			. '</th><th>' . esc_html__('Sources', 'aeg-ai-entity-graph') . '</th><th>' . esc_html__('Where it occurs', 'aeg-ai-entity-graph')
+			. '</th><th>' . esc_html__('Action', 'aeg-ai-entity-graph') . '</th><th>' . esc_html__('State', 'aeg-ai-entity-graph')
 			. '</th></tr></thead><tbody>';
 		foreach ($rows as $key => $finding) {
 			$name     = '<strong>' . esc_html((string) ($finding['name'] ?? '')) . '</strong>';
@@ -465,18 +465,18 @@ final class KnowledgeGraphPage
 			if ($variants !== []) {
 				$name .= '<br><span class="description">' . esc_html(sprintf(
 					/* translators: %s: spellings. */
-					__('forms: %s', 'aeg-for-wordpress'),
+					__('forms: %s', 'aeg-ai-entity-graph'),
 					implode('; ', $variants)
 				)) . '</span>';
 			}
 			foreach ((array) ($finding['deprecated'] ?? []) as $old) {
-				$name .= '<br><strong>' . esc_html__('A deprecated entity has this name — restore it instead of a new Dictionary entry:', 'aeg-for-wordpress')
+				$name .= '<br><strong>' . esc_html__('A deprecated entity has this name — restore it instead of a new Dictionary entry:', 'aeg-ai-entity-graph')
 					. '</strong> ' . self::entityLink((array) $old) . ' <code>#' . esc_html((string) (int) ($old['entity_id'] ?? 0)) . '</code>';
 			}
 
 			$sources = [];
 			foreach ((array) ($finding['sources'] ?? []) as $source) {
-				$sources[] = 'markup' === $source ? __('markup', 'aeg-for-wordpress') : __('title', 'aeg-for-wordpress');
+				$sources[] = 'markup' === $source ? __('markup', 'aeg-ai-entity-graph') : __('title', 'aeg-ai-entity-graph');
 			}
 
 			$where = [];
@@ -487,7 +487,7 @@ final class KnowledgeGraphPage
 				if ('text' === ($context['where'] ?? '')) {
 					$where[] = $link . '<br><span class="description">' . esc_html($text) . '</span>';
 				} elseif ('markup' === ($context['where'] ?? '') && '' === $text) {
-					$where[] = $link . ' <span class="description">(' . esc_html__('only in the markup', 'aeg-for-wordpress') . ')</span>';
+					$where[] = $link . ' <span class="description">(' . esc_html__('only in the markup', 'aeg-ai-entity-graph') . ')</span>';
 				} else {
 					$where[] = $link;
 				}
@@ -500,19 +500,19 @@ final class KnowledgeGraphPage
 			if (null !== $review) {
 				$state = sprintf(
 					/* translators: 1: posts at the decision, 2: date. */
-					__('review: new posts (was %1$d on %2$s, «Not for the Dictionary»)', 'aeg-for-wordpress'),
+					__('review: new posts (was %1$d on %2$s, «Not for the Dictionary»)', 'aeg-ai-entity-graph'),
 					(int) ($review['posts'] ?? 0),
 					(string) ($review['at'] ?? '')
 				);
 			}
 
-			echo '<tr><td>' . $name . '</td><td>' . esc_html('' !== $type ? $type : '—') . '</td><td>' . esc_html((string) (int) ($finding['posts'] ?? 0))
-				. '</td><td>' . esc_html(implode(', ', $sources)) . '</td><td>' . implode('<br>', $where) . '</td><td>'
-				. '<a class="button button-small" href="' . esc_url(admin_url('admin.php?page=aeg-dictionary&type=' . $dictType)) . '">' . esc_html__('Open the Dictionary', 'aeg-for-wordpress') . '</a> '
+			echo '<tr><td>' . $name . '</td><td>' . esc_html('' !== $type ? $type : '—') . '</td><td>' . esc_html((string) (int) ($finding['posts'] ?? 0)) // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from esc_html() / esc_url() parts: entityLink(), mergeLink() and the lists above.
+				. '</td><td>' . esc_html(implode(', ', $sources)) . '</td><td>' . implode('<br>', $where) . '</td><td>' // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from esc_html() / esc_url() parts: entityLink(), mergeLink() and the lists above.
+				. '<a class="button button-small" href="' . esc_url(admin_url('admin.php?page=aeg-dictionary&type=' . $dictType)) . '">' . esc_html__('Open the Dictionary', 'aeg-ai-entity-graph') . '</a> '
 				. '<form method="post" style="display: inline;">';
 			wp_nonce_field(self::NONCE_ACTION, self::NONCE_FIELD);
 			echo '<input type="hidden" name="aeg_kg_key" value="' . esc_attr((string) $key) . '" />';
-			submit_button(__('Not for the Dictionary', 'aeg-for-wordpress'), 'small', 'aeg_kg_not_dictionary', false);
+			submit_button(__('Not for the Dictionary', 'aeg-ai-entity-graph'), 'small', 'aeg_kg_not_dictionary', false);
 			echo '</form></td><td>' . esc_html($state) . '</td></tr>';
 		}
 		echo '</tbody></table>';
@@ -551,7 +551,7 @@ final class KnowledgeGraphPage
 			return '';
 		}
 		return '<a class="button button-small" href="' . esc_url(admin_url('admin.php?page=' . EntityMergePage::PAGE_SLUG . '&source=' . $source . '&target=' . $target)) . '">'
-			. esc_html__('Compare and merge', 'aeg-for-wordpress') . '</a>';
+			. esc_html__('Compare and merge', 'aeg-ai-entity-graph') . '</a>';
 	}
 
 	/**
@@ -563,17 +563,17 @@ final class KnowledgeGraphPage
 	{
 		switch ($reason) {
 			case 'same_tokens':
-				return __('the same words', 'aeg-for-wordpress');
+				return __('the same words', 'aeg-ai-entity-graph');
 			case 'contained':
-				return __('one name inside the other', 'aeg-for-wordpress');
+				return __('one name inside the other', 'aeg-ai-entity-graph');
 			case 'typo':
-				return __('1–2 letters apart', 'aeg-for-wordpress');
+				return __('1–2 letters apart', 'aeg-ai-entity-graph');
 			case 'alias':
-				return __('a spelling of one is the name of the other', 'aeg-for-wordpress');
+				return __('a spelling of one is the name of the other', 'aeg-ai-entity-graph');
 			case 'same_as':
-				return __('a common link', 'aeg-for-wordpress');
+				return __('a common link', 'aeg-ai-entity-graph');
 			case 'posts':
-				return __('common posts', 'aeg-for-wordpress');
+				return __('common posts', 'aeg-ai-entity-graph');
 			default:
 				return $reason;
 		}
@@ -592,9 +592,9 @@ final class KnowledgeGraphPage
 		if ($resolved === []) {
 			return;
 		}
-		echo '<h2>' . esc_html__('Resolved since the previous run', 'aeg-for-wordpress') . ' — ' . esc_html((string) count($resolved)) . '</h2><ul>';
+		echo '<h2>' . esc_html__('Resolved since the previous run', 'aeg-ai-entity-graph') . ' — ' . esc_html((string) count($resolved)) . '</h2><ul>';
 		foreach ($resolved as $row) {
-			echo '<li>' . esc_html((string) ($row['rule'] ?? '')) . ': ' . self::entityLink((array) $row) . '</li>';
+			echo '<li>' . esc_html((string) ($row['rule'] ?? '')) . ': ' . self::entityLink((array) $row) . '</li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from esc_html() / esc_url() parts: entityLink(), mergeLink() and the lists above.
 		}
 		echo '</ul>';
 	}
@@ -610,7 +610,7 @@ final class KnowledgeGraphPage
 		if ($decisions === []) {
 			return;
 		}
-		echo '<h2>' . esc_html__('Editor decisions', 'aeg-for-wordpress') . ' — ' . esc_html((string) count($decisions)) . '</h2>';
+		echo '<h2>' . esc_html__('Editor decisions', 'aeg-ai-entity-graph') . ' — ' . esc_html((string) count($decisions)) . '</h2>';
 		echo '<table class="widefat striped" style="max-width: 900px;"><tbody>';
 		foreach ($decisions as $key => $decision) {
 			$parts = explode(':', (string) $key, 2);
@@ -619,7 +619,7 @@ final class KnowledgeGraphPage
 				// A candidate, not an entity: its name and posts at the decision.
 				$links[] = esc_html(sprintf(
 					/* translators: 1: name, 2: posts. */
-					__('%1$s (posts: %2$d)', 'aeg-for-wordpress'),
+					__('%1$s (posts: %2$d)', 'aeg-ai-entity-graph'),
 					(string) ($decision['name'] ?? ''),
 					(int) ($decision['posts'] ?? 0)
 				));
@@ -635,21 +635,21 @@ final class KnowledgeGraphPage
 			}
 			$label = (string) ($decision['decision'] ?? '');
 			if (KnowledgeGraphAudit::DECISION_NO_WIKIDATA === $label) {
-				$label = __('Wikidata not expected', 'aeg-for-wordpress');
+				$label = __('Wikidata not expected', 'aeg-ai-entity-graph');
 			} elseif (KnowledgeGraphAudit::DECISION_DIFFERENT === $label) {
-				$label = __('These are different entities', 'aeg-for-wordpress');
+				$label = __('These are different entities', 'aeg-ai-entity-graph');
 			} elseif ('not_for_dictionary' === $label) {
-				$label = __('Not for the Dictionary', 'aeg-for-wordpress');
+				$label = __('Not for the Dictionary', 'aeg-ai-entity-graph');
 			}
 			$user   = get_userdata((int) ($decision['user'] ?? 0));
 			$label .= $user instanceof \WP_User ? ', ' . $user->display_name : '';
 			echo '<tr><td>AEG-KNOW-' . esc_html((string) $parts[0]) . '</td><td>'
-				. implode(' — ', $links) . '</td><td>'
+				. implode(' — ', $links) . '</td><td>' // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from esc_html() / esc_url() parts: entityLink(), mergeLink() and the lists above.
 				. esc_html($label)
 				. ' (' . esc_html((string) ($decision['at'] ?? '')) . ')</td><td><form method="post">';
 			wp_nonce_field(self::NONCE_ACTION, self::NONCE_FIELD);
 			echo '<input type="hidden" name="aeg_kg_key" value="' . esc_attr((string) $key) . '" />';
-			submit_button(__('Remove', 'aeg-for-wordpress'), 'small', 'aeg_kg_undo', false);
+			submit_button(__('Remove', 'aeg-ai-entity-graph'), 'small', 'aeg_kg_undo', false);
 			echo '</form></td></tr>';
 		}
 		echo '</tbody></table>';
@@ -681,9 +681,9 @@ final class KnowledgeGraphPage
 	{
 		switch ($state) {
 			case 'new':
-				return __('new', 'aeg-for-wordpress');
+				return __('new', 'aeg-ai-entity-graph');
 			case 'kept':
-				return __('kept', 'aeg-for-wordpress');
+				return __('kept', 'aeg-ai-entity-graph');
 			default:
 				return '—';
 		}
@@ -698,21 +698,21 @@ final class KnowledgeGraphPage
 	{
 		switch ((string) $key) {
 			case 'description':
-				return __('description', 'aeg-for-wordpress');
+				return __('description', 'aeg-ai-entity-graph');
 			case 'definition':
-				return __('definition', 'aeg-for-wordpress');
+				return __('definition', 'aeg-ai-entity-graph');
 			case 'links':
-				return __('links (sameAs)', 'aeg-for-wordpress');
+				return __('links (sameAs)', 'aeg-ai-entity-graph');
 			case 'org_kind':
-				return __('organization type', 'aeg-for-wordpress');
+				return __('organization type', 'aeg-ai-entity-graph');
 			case 'place_kind':
-				return __('place type', 'aeg-for-wordpress');
+				return __('place type', 'aeg-ai-entity-graph');
 			case 'iso_alpha2':
-				return __('country code', 'aeg-for-wordpress');
+				return __('country code', 'aeg-ai-entity-graph');
 			case 'geo':
-				return __('coordinates or parent place', 'aeg-for-wordpress');
+				return __('coordinates or parent place', 'aeg-ai-entity-graph');
 			case 'thing_kind':
-				return __('kind of object', 'aeg-for-wordpress');
+				return __('kind of object', 'aeg-ai-entity-graph');
 			default:
 				return (string) $key;
 		}

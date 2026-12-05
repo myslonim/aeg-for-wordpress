@@ -51,8 +51,8 @@ final class RepairActionHandler
 	 */
 	public function handle(): void
 	{
-		$ruleId = isset($_POST['rule_id']) && is_string($_POST['rule_id']) ? sanitize_text_field(wp_unslash($_POST['rule_id'])) : '';
-		$postId = isset($_POST['post_id']) && is_scalar($_POST['post_id']) ? (int) wp_unslash($_POST['post_id']) : 0;
+		$ruleId = isset($_POST['rule_id']) && is_string($_POST['rule_id']) ? sanitize_text_field(wp_unslash($_POST['rule_id'])) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- the nonce action contains the rule and the post, so they are read first; RepairEngine::verifyRequest() checks it below.
+		$postId = isset($_POST['post_id']) && is_scalar($_POST['post_id']) ? absint(wp_unslash($_POST['post_id'])) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- the nonce action contains the rule and the post, so they are read first; RepairEngine::verifyRequest() checks it below.
 
 		$redirect = $this->resolveRedirect($postId);
 
@@ -97,20 +97,20 @@ final class RepairActionHandler
 	public function handlePreview(): void
 	{
 		$ruleId = isset($_POST['rule_id']) && is_string($_POST['rule_id']) ? sanitize_text_field(wp_unslash($_POST['rule_id'])) : '';
-		$postId = isset($_POST['post_id']) && is_scalar($_POST['post_id']) ? (int) wp_unslash($_POST['post_id']) : 0;
+		$postId = isset($_POST['post_id']) && is_scalar($_POST['post_id']) ? absint(wp_unslash($_POST['post_id'])) : 0;
 
 		if ('' === $ruleId || $postId <= 0 || ! current_user_can('manage_options')) {
-			wp_die(esc_html__('Invalid repair preview request.', 'aeg-for-wordpress'));
+			wp_die(esc_html__('Invalid repair preview request.', 'aeg-ai-entity-graph'));
 		}
 
 		$nonce = isset($_POST['aeg_repair_nonce']) && is_string($_POST['aeg_repair_nonce']) ? sanitize_text_field(wp_unslash($_POST['aeg_repair_nonce'])) : '';
 		if (! wp_verify_nonce($nonce, 'aeg_repair_' . $ruleId . '_' . $postId)) {
-			wp_die(esc_html__('Nonce verification failed.', 'aeg-for-wordpress'));
+			wp_die(esc_html__('Nonce verification failed.', 'aeg-ai-entity-graph'));
 		}
 
 		$instruction = $this->findInstruction($ruleId, $postId);
 		if (null === $instruction) {
-			wp_die(esc_html__('No repair proposal for this rule.', 'aeg-for-wordpress'));
+			wp_die(esc_html__('No repair proposal for this rule.', 'aeg-ai-entity-graph'));
 		}
 
 		$redirectTo = $this->resolveRedirect($postId);
@@ -132,7 +132,7 @@ final class RepairActionHandler
 	 */
 	private function resolveRedirect(int $postId): string
 	{
-		$raw = isset($_POST['redirect_to']) && is_string($_POST['redirect_to']) ? wp_unslash($_POST['redirect_to']) : ''; // validated by wp_validate_redirect() below
+		$raw = isset($_POST['redirect_to']) && is_string($_POST['redirect_to']) ? wp_unslash($_POST['redirect_to']) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- only the return address, also for a denied request; nothing is changed with it and wp_validate_redirect() keeps it on this site.
 		if ('' !== $raw) {
 			$validated = wp_validate_redirect($raw, false);
 			if (false !== $validated) {

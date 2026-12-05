@@ -72,11 +72,11 @@ final class EntityMetaBox
 	private static function pageTypeLabels(): array
 	{
 		return [
-			''               => __('Regular page', 'aeg-for-wordpress'),
-			'Article'        => __('Article', 'aeg-for-wordpress'),
-			'AboutPage'      => __('About us, about the company', 'aeg-for-wordpress'),
-			'ContactPage'    => __('Contacts', 'aeg-for-wordpress'),
-			'CollectionPage' => __('Section, list', 'aeg-for-wordpress'),
+			''               => __('Regular page', 'aeg-ai-entity-graph'),
+			'Article'        => __('Article', 'aeg-ai-entity-graph'),
+			'AboutPage'      => __('About us, about the company', 'aeg-ai-entity-graph'),
+			'ContactPage'    => __('Contacts', 'aeg-ai-entity-graph'),
+			'CollectionPage' => __('Section, list', 'aeg-ai-entity-graph'),
 		];
 	}
 
@@ -102,9 +102,9 @@ final class EntityMetaBox
 	private static function contextLabels(): array
 	{
 		return [
-			'about'                => __('about (main topic)', 'aeg-for-wordpress'),
-			'mentions'             => __('mentions (referenced)', 'aeg-for-wordpress'),
-			self::EXCLUDED_CONTEXT => __('do not link to this post', 'aeg-for-wordpress'),
+			'about'                => __('about (main topic)', 'aeg-ai-entity-graph'),
+			'mentions'             => __('mentions (referenced)', 'aeg-ai-entity-graph'),
+			self::EXCLUDED_CONTEXT => __('do not link to this post', 'aeg-ai-entity-graph'),
 		];
 	}
 
@@ -135,7 +135,7 @@ final class EntityMetaBox
 		foreach (self::postTypes() as $postType) {
 			add_meta_box(
 				self::BOX_ID,
-				__('AEG Entity Summary', 'aeg-for-wordpress'),
+				__('AEG Entity Summary', 'aeg-ai-entity-graph'),
 				[self::class, 'render'],
 				$postType,
 				'side',
@@ -160,40 +160,40 @@ final class EntityMetaBox
 
 		// If no cached data, show placeholder with link to run validation.
 		if (null === $data) {
-			echo '<p>' . esc_html__('No validation data yet. Save the post to see AEG analysis.', 'aeg-for-wordpress') . '</p>';
-			echo '<p><a href="' . esc_url(self::getReportUrl($postId)) . '" class="button button-small">' . esc_html__('Run Validator Report', 'aeg-for-wordpress') . '</a></p>';
+			echo '<p>' . esc_html__('No validation data yet. Save the post to see AEG analysis.', 'aeg-ai-entity-graph') . '</p>';
+			echo '<p><a href="' . esc_url(self::getReportUrl($postId)) . '" class="button button-small">' . esc_html__('Run Validator Report', 'aeg-ai-entity-graph') . '</a></p>';
 			self::renderContextFields($postId);
 			return;
 		}
 
 		// Entities count.
 		$entityCount = (int) ($data['entity_count'] ?? 0);
-		echo '<p><strong>' . esc_html__('Detected Entities:', 'aeg-for-wordpress') . '</strong> ' . esc_html((string) $entityCount) . '</p>';
+		echo '<p><strong>' . esc_html__('Detected Entities:', 'aeg-ai-entity-graph') . '</strong> ' . esc_html((string) $entityCount) . '</p>';
 
 		// TECH-003 status (Meta Description).
 		$tech003Status = $data['tech_003'] ?? 'N/A';
 		$tech003Class  = $tech003Status === 'PASS' ? 'aeg-status-pass' : ($tech003Status === 'FAIL' ? 'aeg-status-fail' : 'aeg-status-na');
-		echo '<p><strong>' . esc_html__('TECH-003 (Meta Description):', 'aeg-for-wordpress') . '</strong> <span class="' . esc_attr($tech003Class) . '">' . esc_html($tech003Status) . '</span></p>';
+		echo '<p><strong>' . esc_html__('TECH-003 (Meta Description):', 'aeg-ai-entity-graph') . '</strong> <span class="' . esc_attr($tech003Class) . '">' . esc_html($tech003Status) . '</span></p>';
 
 		// TECH-007 status (FAQ).
 		$tech007Status = $data['tech_007'] ?? 'N/A';
 		$tech007Class  = $tech007Status === 'PASS' ? 'aeg-status-pass' : ($tech007Status === 'FAIL' ? 'aeg-status-fail' : 'aeg-status-na');
-		echo '<p><strong>' . esc_html__('TECH-007 (FAQ):', 'aeg-for-wordpress') . '</strong> <span class="' . esc_attr($tech007Class) . '">' . esc_html($tech007Status) . '</span></p>';
+		echo '<p><strong>' . esc_html__('TECH-007 (FAQ):', 'aeg-ai-entity-graph') . '</strong> <span class="' . esc_attr($tech007Class) . '">' . esc_html($tech007Status) . '</span></p>';
 
 		// TECH-011 status (Heading Hierarchy).
 		$tech011Status = $data['tech_011'] ?? 'N/A';
 		$tech011Class  = $tech011Status === 'PASS' ? 'aeg-status-pass' : ($tech011Status === 'FAIL' ? 'aeg-status-fail' : 'aeg-status-na');
-		echo '<p><strong>' . esc_html__('TECH-011 (Heading Hierarchy):', 'aeg-for-wordpress') . '</strong> <span class="' . esc_attr($tech011Class) . '">' . esc_html($tech011Status) . '</span></p>';
+		echo '<p><strong>' . esc_html__('TECH-011 (Heading Hierarchy):', 'aeg-ai-entity-graph') . '</strong> <span class="' . esc_attr($tech011Class) . '">' . esc_html($tech011Status) . '</span></p>';
 
 		// Quality score.
 		$quality = (int) ($data['quality'] ?? 0);
 		$qualityClass = $quality >= 90 ? 'aeg-quality-high' : ($quality >= 80 ? 'aeg-quality-medium' : 'aeg-quality-low');
-		echo '<p><strong>' . esc_html__('Quality:', 'aeg-for-wordpress') . '</strong> <span class="' . esc_attr($qualityClass) . '">' . esc_html($quality . '/100') . '</span></p>';
+		echo '<p><strong>' . esc_html__('Quality:', 'aeg-ai-entity-graph') . '</strong> <span class="' . esc_attr($qualityClass) . '">' . esc_html($quality . '/100') . '</span></p>';
 
 		// Quick links.
 		echo '<p style="margin-top: 12px;">';
-		echo '<a href="' . esc_url(self::getReportUrl($postId)) . '" class="button button-small">' . esc_html__('Full Report', 'aeg-for-wordpress') . '</a> ';
-		echo '<a href="' . esc_url(admin_url('admin.php?page=aeg-dictionary')) . '" class="button button-small">' . esc_html__('Dictionary', 'aeg-for-wordpress') . '</a>';
+		echo '<a href="' . esc_url(self::getReportUrl($postId)) . '" class="button button-small">' . esc_html__('Full Report', 'aeg-ai-entity-graph') . '</a> ';
+		echo '<a href="' . esc_url(admin_url('admin.php?page=aeg-dictionary')) . '" class="button button-small">' . esc_html__('Dictionary', 'aeg-ai-entity-graph') . '</a>';
 		echo '</p>';
 
 		// M10.8.1: editorial about/mentions selectors.
@@ -240,7 +240,7 @@ final class EntityMetaBox
 		wp_nonce_field(self::PAGE_TYPE_NONCE_ACTION . $post->ID, self::PAGE_TYPE_NONCE_FIELD, false);
 
 		echo '<p style="margin: 0 0 4px 0;"><label for="' . esc_attr(self::PAGE_TYPE_FIELD) . '"><strong>'
-			. esc_html__('Page type', 'aeg-for-wordpress') . '</strong></label></p>';
+			. esc_html__('Page type', 'aeg-ai-entity-graph') . '</strong></label></p>';
 		echo '<select id="' . esc_attr(self::PAGE_TYPE_FIELD) . '" name="' . esc_attr(self::PAGE_TYPE_FIELD) . '" style="width: 100%;">';
 		foreach (self::pageTypeLabels() as $value => $label) {
 			echo '<option value="' . esc_attr($value) . '"' . selected($current, $value, false) . '>'
@@ -248,7 +248,7 @@ final class EntityMetaBox
 		}
 		echo '</select>';
 		echo '<p class="description" style="margin: 4px 0 12px 0;">'
-			. esc_html__('How search engines and AI systems should understand this page. Saved when you click Update.', 'aeg-for-wordpress')
+			. esc_html__('How search engines and AI systems should understand this page. Saved when you click Update.', 'aeg-ai-entity-graph')
 			. '</p>';
 	}
 
@@ -274,9 +274,9 @@ final class EntityMetaBox
 		wp_nonce_field(self::PAGE_TYPE_NONCE_ACTION . $post->ID, self::PAGE_TYPE_NONCE_FIELD, false);
 
 		echo '<p style="margin: 0 0 4px 0;"><label for="' . esc_attr(self::ARTICLE_TYPE_FIELD) . '"><strong>'
-			. esc_html__('Article type', 'aeg-for-wordpress') . '</strong></label></p>';
+			. esc_html__('Article type', 'aeg-ai-entity-graph') . '</strong></label></p>';
 		echo '<select id="' . esc_attr(self::ARTICLE_TYPE_FIELD) . '" name="' . esc_attr(self::ARTICLE_TYPE_FIELD) . '" style="width: 100%;">';
-		echo '<option value=""' . selected($current, '', false) . '>' . esc_html__('By category (automatic)', 'aeg-for-wordpress') . '</option>';
+		echo '<option value=""' . selected($current, '', false) . '>' . esc_html__('By category (automatic)', 'aeg-ai-entity-graph') . '</option>';
 		foreach (\AEG\Support\ArticleType::TYPES as $type) {
 			echo '<option value="' . esc_attr($type) . '"' . selected($current, $type, false) . '>'
 				. esc_html(\AEG\Support\ArticleType::label($type)) . '</option>';
@@ -287,11 +287,11 @@ final class EntityMetaBox
 		echo '<p class="description" style="margin: 4px 0 12px 0;">'
 			. esc_html(sprintf(
 				/* translators: 1: article type, 2: why. */
-				__('Now: %1$s — %2$s.', 'aeg-for-wordpress'),
+				__('Now: %1$s — %2$s.', 'aeg-ai-entity-graph'),
 				\AEG\Support\ArticleType::label($resolved['type']),
 				self::articleTypeReason($resolved['source'])
 			))
-			. ' ' . esc_html__('A choice here wins over the categories and applies to this post only. Saved when you click Update.', 'aeg-for-wordpress')
+			. ' ' . esc_html__('A choice here wins over the categories and applies to this post only. Saved when you click Update.', 'aeg-ai-entity-graph')
 			. '</p>';
 	}
 
@@ -305,18 +305,18 @@ final class EntityMetaBox
 	{
 		switch ($source) {
 			case 'post':
-				return __('chosen for this post', 'aeg-for-wordpress');
+				return __('chosen for this post', 'aeg-ai-entity-graph');
 			case 'seo_post':
-				return __('chosen for this post in the SEO plugin (Yoast SEO: "Schema" tab)', 'aeg-for-wordpress');
+				return __('chosen for this post in the SEO plugin (Yoast SEO: "Schema" tab)', 'aeg-ai-entity-graph');
 			case 'primary':
-				return __('by the primary category', 'aeg-for-wordpress');
+				return __('by the primary category', 'aeg-ai-entity-graph');
 			case 'single':
 			case 'common':
-				return __('by the category', 'aeg-for-wordpress');
+				return __('by the category', 'aeg-ai-entity-graph');
 			case 'ambiguous':
-				return __('the categories give different types and there is no primary category: choose the type here or set the primary category', 'aeg-for-wordpress');
+				return __('the categories give different types and there is no primary category: choose the type here or set the primary category', 'aeg-ai-entity-graph');
 			default:
-				return __('default (AEG → Site Organization → Article types)', 'aeg-for-wordpress');
+				return __('default (AEG → Site Organization → Article types)', 'aeg-ai-entity-graph');
 		}
 	}
 
@@ -463,9 +463,9 @@ final class EntityMetaBox
 		}
 
 		echo '<hr style="margin: 12px 0; border: none; border-top: 1px solid #ddd;">';
-		echo '<p style="margin: 0 0 4px 0;"><strong>' . esc_html__('Entity Contexts', 'aeg-for-wordpress') . '</strong></p>';
+		echo '<p style="margin: 0 0 4px 0;"><strong>' . esc_html__('Entity Contexts', 'aeg-ai-entity-graph') . '</strong></p>';
 		echo '<p class="description" style="margin: 0 0 8px 0;">'
-			. esc_html__('Role of each entity in this article: about = main topic, mentions = referenced, "do not link" = a wrong find, removed from this post only. Saved when you click Update.', 'aeg-for-wordpress')
+			. esc_html__('Role of each entity in this article: about = main topic, mentions = referenced, "do not link" = a wrong find, removed from this post only. Saved when you click Update.', 'aeg-ai-entity-graph')
 			. '</p>';
 
 		// Own nonce name; referer field disabled so the editor's own stays intact.
@@ -479,13 +479,13 @@ final class EntityMetaBox
 
 			// alpha26: a role stored by the editor is marked; an automatic one is not.
 			$manualMark = isset($editorial[$entityId])
-				? ' <span class="description">(' . esc_html__('chosen manually', 'aeg-for-wordpress') . ')</span>'
+				? ' <span class="description">(' . esc_html__('chosen manually', 'aeg-ai-entity-graph') . ')</span>'
 				: '';
 
 			echo '<p style="margin: 0 0 8px 0;">';
 			echo '<label for="' . esc_attr($fieldId) . '" style="display: block; margin-bottom: 2px;">'
 				. '<a href="' . esc_url($editorUrl) . '" target="_blank" rel="noopener" title="' . esc_attr($name) . '">'
-				. esc_html($shortName) . '</a>' . $manualMark . '</label>';
+				. esc_html($shortName) . '</a>' . $manualMark . '</label>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $manualMark is a fixed span with esc_html__() text.
 			echo '<select id="' . esc_attr($fieldId) . '" name="' . esc_attr(self::CONTEXT_FIELD . '[' . $entityId . ']') . '" style="width: 100%;">';
 			foreach (self::contextLabels() as $value => $label) {
 				echo '<option value="' . esc_attr($value) . '"' . selected($row['context'], $value, false) . '>'
@@ -533,11 +533,11 @@ final class EntityMetaBox
 		}
 
 		$raw = isset($_POST[self::CONTEXT_FIELD]) && is_array($_POST[self::CONTEXT_FIELD])
-			? wp_unslash($_POST[self::CONTEXT_FIELD])
+			? wp_unslash($_POST[self::CONTEXT_FIELD]) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- array: keys are cast to int and values go through sanitize_key() in the loop below.
 			: [];
 
 		$shown = isset($_POST[self::CONTEXT_SHOWN_FIELD]) && is_array($_POST[self::CONTEXT_SHOWN_FIELD])
-			? wp_unslash($_POST[self::CONTEXT_SHOWN_FIELD])
+			? wp_unslash($_POST[self::CONTEXT_SHOWN_FIELD]) // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- array: values go through sanitize_key() in the loop below.
 			: [];
 
 		$linkRepo = new EntityLinkRepository();

@@ -45,7 +45,7 @@ final class HeadingDepthValidator implements ValidatorInterface
 			return [
 				'result'   => 'NOT_APPLICABLE',
 				'target'   => 'content',
-				'evidence' => __('empty post content', 'aeg-for-wordpress'),
+				'evidence' => __('empty post content', 'aeg-ai-entity-graph'),
 			];
 		}
 
@@ -57,7 +57,7 @@ final class HeadingDepthValidator implements ValidatorInterface
 				'result'   => 'FAIL',
 				'target'   => 'content',
 				'evidence' => sprintf(
-					/* translators: %s / %d: values filled in by the check, in this order. */ __('Headings deeper than H4: H5 — %d, H6 — %d (the article hierarchy is H2–H4)', 'aeg-for-wordpress'),
+					/* translators: %s / %d: values filled in by the check, in this order. */ __('Headings deeper than H4: H5 — %1$d, H6 — %2$d (the article hierarchy is H2–H4)', 'aeg-ai-entity-graph'),
 					(int) $h5,
 					(int) $h6
 				),
@@ -67,7 +67,7 @@ final class HeadingDepthValidator implements ValidatorInterface
 		return [
 			'result'   => 'PASS',
 			'target'   => 'content',
-			'evidence' => __('No headings deeper than H4', 'aeg-for-wordpress'),
+			'evidence' => __('No headings deeper than H4', 'aeg-ai-entity-graph'),
 		];
 	}
 }

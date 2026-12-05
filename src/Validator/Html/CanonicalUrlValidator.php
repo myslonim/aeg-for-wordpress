@@ -51,7 +51,7 @@ final class CanonicalUrlValidator implements ValidatorInterface
             return [
                 'result'   => 'NOT_APPLICABLE',
                 'target'   => 'html',
-                'evidence' => sprintf(/* translators: %s: content of the robots meta tag. */ __('page is closed from indexing (meta %s); canonical not required', 'aeg-for-wordpress'), $robots),
+                'evidence' => sprintf(/* translators: %s: content of the robots meta tag. */ __('page is closed from indexing (meta %s); canonical not required', 'aeg-ai-entity-graph'), $robots),
             ];
         }
 

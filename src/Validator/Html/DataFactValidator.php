@@ -57,7 +57,7 @@ final class DataFactValidator implements ValidatorInterface
 			return [
 				'result'   => 'NOT_APPLICABLE',
 				'target'   => 'content',
-				'evidence' => __('no data-fact in the post content', 'aeg-for-wordpress'),
+				'evidence' => __('no data-fact in the post content', 'aeg-ai-entity-graph'),
 			];
 		}
 
@@ -71,8 +71,8 @@ final class DataFactValidator implements ValidatorInterface
 				'result'   => 'FAIL',
 				'target'   => 'content',
 				'evidence' => sprintf(
-					/* translators: %s / %d: values filled in by the check, in this order. */ __('data-fact values outside the vocabulary: %s (allowed: %s)', 'aeg-for-wordpress'),
-					implode(', ', array_map(static fn (string $v): string => '' === $v ? __('(empty)', 'aeg-for-wordpress') : $v, $unknown)),
+					/* translators: %s / %d: values filled in by the check, in this order. */ __('data-fact values outside the vocabulary: %1$s (allowed: %2$s)', 'aeg-ai-entity-graph'),
+					implode(', ', array_map(static fn (string $v): string => '' === $v ? __('(empty)', 'aeg-ai-entity-graph') : $v, $unknown)),
 					implode(', ', self::VOCABULARY)
 				),
 			];
@@ -81,7 +81,7 @@ final class DataFactValidator implements ValidatorInterface
 		return [
 			'result'   => 'PASS',
 			'target'   => 'content',
-			'evidence' => sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('data-fact from the vocabulary: %d (%s)', 'aeg-for-wordpress'), count($values), implode(', ', array_values(array_unique($values)))),
+			'evidence' => sprintf(/* translators: %s / %d: values filled in by the check, in this order. */ __('data-fact from the vocabulary: %1$d (%2$s)', 'aeg-ai-entity-graph'), count($values), implode(', ', array_values(array_unique($values)))),
 		];
 	}
 }
